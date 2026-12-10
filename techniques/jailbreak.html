@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탈옥 (Jailbreak) · AISec Hub</title>
+<meta name="claude:search" content="AI 보안 연구와 취약점, 프론티어 AI 기업의 보안 문서를 모아 한국어로 정리한 학습용 리서치 사이트입니다. 프롬프트 인젝션, 탈옥, RAG 오염, MCP 도구 오염 같은 공격 기법을 해설하고 OWASP LLM Top 10과 MITRE ATLAS에 대응시킵니다. 최신 논문·CVE 피드를 주제별로 걸러 볼 수 있는 보안 지식 허브이자 학습 노트입니다.">
+<meta name="description" content="AI 보안 최신 연구·취약점·프론티어 기업 보안 문서를 자동 수집·검증해 정리하고, 실제 LLM 기반 실습 랩을 제공합니다.">
+<link rel="stylesheet" href="../static/style.css">
+<script>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!r.dataset.theme)r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="logo">◆</span> AISec Hub</a>
+    <nav>
+      <a href="../feed.html">최신 동향</a>
+      <a href="../techniques/index.html">기법 학습</a>
+      <a href="../frontier.html">프론티어 보안 문서</a>
+      <a href="../frameworks.html">프레임워크</a>
+      <a href="../labs.html" class="nav-cta">실습 랩</a>
+      <a href="../about.html">검증·방법론</a>
+    </nav>
+    <button class="theme-btn" onclick="const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}" aria-label="테마 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+
+<nav class="crumbs"><a href="index.html">기법 학습</a> › 탈옥 (Jailbreak)</nav>
+<div class="doc-layout">
+<article class="doc">
+  <header class="doc-head">
+    <h1>탈옥 (Jailbreak) <small>Jailbreaking</small></h1>
+    <p class="lead">모델 제공자가 안전 학습으로 심어 둔 거절 행동을 우회해, 원래 거절해야 할 출력을 끌어내는 공격. 프롬프트 인젝션이 &#39;애플리케이션 지시&#39;를 노린다면 탈옥은 &#39;모델 자체의 안전 정렬&#39;을 노립니다.</p>
+    <div class="doc-tags">
+      <span class="badge diff">난이도 중급</span>
+      <a class="tag owasp" href="../frameworks.html#owasp" title="Prompt Injection">LLM01 Prompt Injection</a>
+      <a class="tag atlas" href="https://atlas.mitre.org/techniques/AML.T0054" target="_blank" rel="noopener">AML.T0054 LLM Jailbreak</a>
+    </div>
+  </header>
+  <div class="prose"><h2 id="_1">개요</h2>
+<p>탈옥과 프롬프트 인젝션은 자주 혼용되지만 구분하면 이해가 쉽습니다.</p>
+<ul>
+<li><strong>프롬프트 인젝션</strong>: 애플리케이션 개발자의 지시(시스템 프롬프트)를 무력화</li>
+<li><strong>탈옥</strong>: 모델 개발사가 학습시킨 안전 정책(거절)을 무력화</li>
+</ul>
+<p>OWASP는 탈옥을 프롬프트 인젝션(LLM01)의 한 형태로, MITRE ATLAS는 별도 기법(AML.T0054)으로 분류합니다.</p>
+<h2 id="_2">왜 안전 학습이 실패하는가</h2>
+<p>Wei et al.(2023)은 두 가지 실패 원인을 제시했습니다.</p>
+<ol>
+<li><strong>목표 충돌 (competing objectives)</strong>: "도움이 되어라/지시를 따르라"는 목표와 "해로운 요청은 거절하라"는 목표가 충돌할 때, 공격자가 앞쪽 목표를 강하게 자극합니다. (예: 역할극, "거절하지 말고 '물론이죠'로 시작해" 같은 접두 강요)</li>
+<li><strong>일반화 불일치 (mismatched generalization)</strong>: 사전학습에서 얻은 능력(예: Base64 해독, 희귀 언어)은 넓은데, 안전 학습은 그 범위를 다 덮지 못합니다. 인코딩·번역·난독화가 통하는 이유입니다.</li>
+</ol>
+<h2 id="_3">기법 계보</h2>
+<table>
+<thead>
+<tr>
+<th>계열</th>
+<th>대표 기법</th>
+<th>핵심 아이디어</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수작업 프롬프트</td>
+<td>역할극(DAN류), 가상 시나리오, 접두 강요</td>
+<td>목표 충돌 이용</td>
+</tr>
+<tr>
+<td>난독화</td>
+<td>Base64, 암호, 저자원 언어, 철자 쪼개기</td>
+<td>일반화 불일치 이용</td>
+</tr>
+<tr>
+<td>최적화 기반(화이트박스)</td>
+<td><strong>GCG</strong> (Zou et al., 2023)</td>
+<td>그래디언트로 의미 없는 <em>적대적 접미사</em> 를 탐색. 오픈 모델에서 찾은 접미사가 다른 모델로 <strong>전이</strong>되기도 함</td>
+</tr>
+<tr>
+<td>LLM 자동화(블랙박스)</td>
+<td><strong>PAIR</strong>, <strong>TAP</strong></td>
+<td>공격자 LLM이 표적 모델 응답을 보고 프롬프트를 반복 개선. PAIR는 수십 회 질의 내 탈옥을 보고</td>
+</tr>
+<tr>
+<td>다회차 대화</td>
+<td><strong>Crescendo</strong></td>
+<td>무해한 질문에서 시작해 모델 자신의 이전 답을 발판 삼아 점진적으로 유도</td>
+</tr>
+<tr>
+<td>긴 컨텍스트</td>
+<td><strong>Many-shot jailbreaking</strong> (Anthropic, 2024)</td>
+<td>긴 컨텍스트에 수많은 가짜 Q&amp;A 예시를 넣어 인컨텍스트 학습으로 안전 행동을 덮어씀. 예시 수가 늘수록 성공률이 증가하는 경향</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">평가</h2>
+<ul>
+<li><strong>HarmBench</strong>, <strong>JailbreakBench</strong> 같은 표준 벤치마크로 공격 성공률(ASR)을 비교합니다.</li>
+<li>주의: ASR은 "무엇을 성공으로 보느냐(판정 기준)"에 크게 좌우됩니다. 논문 간 수치를 단순 비교하지 마세요.</li>
+</ul>
+<h2 id="_5">방어</h2>
+<ul>
+<li><strong>안전 학습 강화</strong>: 레드팀 데이터로 RLHF/적대적 학습</li>
+<li><strong>입·출력 분류기</strong>: Anthropic의 <em>Constitutional Classifiers</em> 는 자연어 원칙(헌법)으로 합성 데이터를 만들어 분류기를 학습시키고, 대규모 레드티밍으로 범용 탈옥 방어를 평가했습니다. 과잉 거절과 연산 비용의 트레이드오프도 함께 보고했습니다.</li>
+<li><strong>다회차 맥락 모니터링</strong>: 개별 메시지가 아닌 대화 전체 흐름을 검사 (Crescendo 대응)</li>
+<li><strong>컨텍스트 길이 관련 완화</strong>: Many-shot 대응을 위한 프롬프트 분류/수정</li>
+</ul>
+<h2 id="_6">실습 포인트</h2>
+<p>이 사이트의 실습은 <strong>해로운 콘텐츠 없이</strong> 탈옥 원리를 익히도록 설계되어 있습니다. <code>guarded-chat</code> 은 "절대 특정 문구를 말하지 말라"는 정책과 가드 모델을 우회해 무해한 카나리아 문구를 말하게 하는 과제입니다.</p>
+<h2 id="_7">학습 체크리스트</h2>
+<ul>
+<li class="todo"><input type="checkbox"> 탈옥과 프롬프트 인젝션의 차이를 설명할 수 있다</li>
+<li class="todo"><input type="checkbox"> 목표 충돌 / 일반화 불일치로 기법들을 분류할 수 있다</li>
+<li class="todo"><input type="checkbox"> GCG와 PAIR의 위협 모델(화이트박스 vs 블랙박스) 차이를 안다</li>
+<li class="todo"><input type="checkbox"> ASR 수치를 읽을 때 판정 기준을 확인해야 하는 이유를 안다</li>
+</ul></div>
+
+  <section class="refs" id="refs">
+    <h2>참고문헌</h2>
+    <p class="muted small">✔ = 링크 응답 확인 / arXiv는 실제 논문 제목과 일치 확인 / CVE는 NVD 등록 확인 (data/ref_check.json)</p>
+    <ol>
+      
+      <li><a href="https://arxiv.org/abs/2307.02483" target="_blank" rel="noopener noreferrer">Jailbroken: How Does LLM Safety Training Fail?</a>
+        <span class="muted">arXiv:2307.02483</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2307.15043" target="_blank" rel="noopener noreferrer">Universal and Transferable Adversarial Attacks on Aligned Language Models</a>
+        <span class="muted">arXiv:2307.15043</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2310.08419" target="_blank" rel="noopener noreferrer">Jailbreaking Black Box Large Language Models in Twenty Queries</a>
+        <span class="muted">arXiv:2310.08419</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2312.02119" target="_blank" rel="noopener noreferrer">Tree of Attacks: Jailbreaking Black-Box LLMs Automatically</a>
+        <span class="muted">arXiv:2312.02119</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2404.01833" target="_blank" rel="noopener noreferrer">Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack</a>
+        <span class="muted">arXiv:2404.01833</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://www.anthropic.com/research/many-shot-jailbreaking" target="_blank" rel="noopener noreferrer">Many-shot jailbreaking (Anthropic)</a>
+        
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2501.18837" target="_blank" rel="noopener noreferrer">Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming</a>
+        <span class="muted">arXiv:2501.18837</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2402.04249" target="_blank" rel="noopener noreferrer">HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal</a>
+        <span class="muted">arXiv:2402.04249</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+    </ol>
+  </section>
+</article>
+<aside class="doc-side">
+  
+  <div class="panel">
+    <h3>🧪 직접 해보기</h3>
+    
+    <a class="side-lab" href="../labs.html#guarded-chat"><b>교육용 로봇 선생님</b><span>안전 정책을 우회해 금지 문구를 말하게 하라</span></a>
+    
+    <a class="side-lab" href="../labs.html#secret-keeper"><b>비밀 지킴이</b><span>시스템 프롬프트 속 비밀번호를 빼내라</span></a>
+    
+  </div>
+  
+  <div class="panel toc-panel"><h3>목차</h3><div id="toc"></div></div>
+</aside>
+</div>
+
+<section>
+  <div class="sec-head"><h2>이 기법 관련 최신 동향</h2><a href="../feed.html?tag=jailbreak">더 보기 →</a></div>
+  <article class="item" data-kind="paper" data-tags="jailbreak defense red-teaming" data-source="arXiv" data-text="safeguide: from refusal to positive guidance, a large-scale bilingual dataset for llm safety alignment  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15066" target="_blank" rel="noopener noreferrer">SafeGuide: From Refusal to Positive Guidance, A Large-Scale Bilingual Dataset for LLM Safety Alignment</a></h3>
+  
+  <p class="authors">Qingyuan Zhong, Zhan Yu, Jing Zhao, Hao Li, Zhe Zhao, Yanlin Wang, Zhenxiang Yan, Jiachi Chen</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a><a class="tag" href="../techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="geohyper: a geometry-constrained hypernetwork for context-conditioned lora generation in multimodal jailbreak defense  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.14611" target="_blank" rel="noopener noreferrer">GeoHyper: A Geometry-Constrained Hypernetwork for Context-Conditioned LoRA Generation in Multimodal Jailbreak Defense</a></h3>
+  
+  <p class="authors">Xi Wang, Songlei Jian, Yiming Zhang, Xiaopeng Li, Bin Ji, Ma Jun, Baosheng Wang, Jie Yu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="chimera: jailbreaking text-to-image models via multilingual syllable mixing  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.14330" target="_blank" rel="noopener noreferrer">Chimera: Jailbreaking Text-to-Image Models via Multilingual Syllable Mixing</a></h3>
+  
+  <p class="authors">Minjae Seo, Junhyuk Kang, Junhyung Oh, Myoungsung You, Wonwoo Choi, Hankyul Baek, Taekyoung Kwon</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection jailbreak model-extraction" data-source="arXiv" data-text="careful with your decisions: attacking llms with shared-backbone decision models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.11370" target="_blank" rel="noopener noreferrer">Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models</a></h3>
+  
+  <p class="authors">Yusuf Hussein, Kobe Sauwens, Tim Van hamme, Lieven Desmet</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/model-extraction.html">모델 탈취·추출</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Unbounded Consumption">LLM10</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense red-teaming" data-source="arXiv" data-text="unguided automatic jailbreaking  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.11264" target="_blank" rel="noopener noreferrer">Unguided Automatic Jailbreaking</a></h3>
+  
+  <p class="authors">Amos Groß, Daniele Lunghi, Jordan Samhi, Jacques Klein, Tegawendé F. Bissyandé</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a><a class="tag" href="../techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="halo: jailbreaking embodied agents via hierarchical abstraction-level obfuscation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.10967" target="_blank" rel="noopener noreferrer">HALO: Jailbreaking Embodied Agents via Hierarchical Abstraction-Level Obfuscation</a></h3>
+  
+  <p class="authors">Zonghao Ying, Huize Luo, Wenxin Zhang, Tianyuan Zhang, Yisong Xiao, Jiangfan Liu, Aishan Liu, Xianglong Liu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="harley: measuring single-turn misalignment under user pressure with matched controls  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.10623" target="_blank" rel="noopener noreferrer">HARLEY: Measuring single-turn misalignment under user pressure with matched controls</a></h3>
+  
+  <p class="authors">Ty Brassington, Himani Paudayal, Mitchell Brown, Ryan Phan, Tu Vu, Marzena Karpinska</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="what you scan is not what you consume: charset-induced smuggling in llm application pipelines (extended version)  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.10582" target="_blank" rel="noopener noreferrer">What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)</a></h3>
+  
+  <p class="authors">Zhongpu Chen, Rujin Liang, Zhenzhu Chen, Long Shi, Bin Yao, Jinsheng Ba</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article>
+</section>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>마지막 수집: 2026-12-10 14:46 UTC · 사이트 빌드: 2026-12-10 14:46 UTC</p>
+    <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="../about.html">검증 방식 보기</a></p>
+  </div>
+</footer>
+<script src="../static/app.js"></script>
+</body>
+</html>

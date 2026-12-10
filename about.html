@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검증·방법론 · AISec Hub</title>
+<meta name="claude:search" content="AI 보안 연구와 취약점, 프론티어 AI 기업의 보안 문서를 모아 한국어로 정리한 학습용 리서치 사이트입니다. 프롬프트 인젝션, 탈옥, RAG 오염, MCP 도구 오염 같은 공격 기법을 해설하고 OWASP LLM Top 10과 MITRE ATLAS에 대응시킵니다. 최신 논문·CVE 피드를 주제별로 걸러 볼 수 있는 보안 지식 허브이자 학습 노트입니다.">
+<meta name="description" content="AI 보안 최신 연구·취약점·프론티어 기업 보안 문서를 자동 수집·검증해 정리하고, 실제 LLM 기반 실습 랩을 제공합니다.">
+<link rel="stylesheet" href="static/style.css">
+<script>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!r.dataset.theme)r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="logo">◆</span> AISec Hub</a>
+    <nav>
+      <a href="feed.html">최신 동향</a>
+      <a href="techniques/index.html">기법 학습</a>
+      <a href="frontier.html">프론티어 보안 문서</a>
+      <a href="frameworks.html">프레임워크</a>
+      <a href="labs.html" class="nav-cta">실습 랩</a>
+      <a href="about.html">검증·방법론</a>
+    </nav>
+    <button class="theme-btn" onclick="const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}" aria-label="테마 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>정확성을 지키는 방법</h1>
+<p class="lead">이 사이트는 "자동"이지만 "추측"하지 않도록 설계했습니다. 각 단계에서 무엇을 하고 무엇을 하지 않는지 공개합니다.</p>
+
+<div class="method">
+  <div class="panel"><h3>1. 수집 — 원문 그대로</h3>
+    <p>arXiv API, 연구자·기업 블로그 RSS, NVD CVE API에서 가져온 <b>원문 제목·초록·링크를 수정 없이 저장</b>합니다. 모든 카드에서 원문 텍스트와 링크를 볼 수 있습니다.</p></div>
+  <div class="panel"><h3>2. 요약 — 원문만 근거</h3>
+    <p>LLM에게 원문 텍스트만 주고 "원문에 없는 수치·기관·결과를 추가하지 말라"는 규칙으로 구조화된 JSON 요약을 만듭니다.</p></div>
+  <div class="panel"><h3>3. 검증 — 문장 단위 대조</h3>
+    <p>별도의 호출에서 요약의 <b>각 문장을 원문과 대조</b>해, 원문이 직접 뒷받침하지 않는 문장은 삭제합니다. 카드에 "원문 대조 n/m 통과"로 표시합니다.</p></div>
+  <div class="panel"><h3>4. LLM이 없으면 요약도 없음</h3>
+    <p>API 키가 없거나 실패하면 요약을 만들지 않고 원문 발췌만 게시합니다. 규칙 기반 태그(키워드)는 분류에만 씁니다.</p></div>
+  <div class="panel"><h3>5. 학습 문서 — 사람이 작성, 기계가 검증</h3>
+    <p>기법 문서는 직접 작성했고, 모든 참고문헌을 자동 검증합니다: 링크 응답, arXiv 실제 제목 일치, CVE의 NVD 등록, MITRE ATLAS ID 존재.</p></div>
+  <div class="panel"><h3>6. 프론티어 문서 — 변경 감지</h3>
+    <p>공식 문서의 내용을 요약해 옮기지 않고, 문서 성격만 소개한 뒤 원문으로 연결합니다. 본문 해시가 바뀌면 변경일을 기록합니다.</p></div>
+</div>
+
+<h2>참고문헌 검증 현황</h2>
+
+<p>마지막 검증: 2026-12-10 14:46 UTC — 전체 133건 중 <b class="ok-text">통과 133</b>, 보류 0, <b class="fail-text">실패 0</b></p>
+<details><summary>상세 결과 보기</summary>
+<table class="table small">
+  <thead><tr><th>위치</th><th>항목</th><th>상태</th><th>근거</th></tr></thead>
+  <tbody>
+  
+  <tr><td>techniques/adversarial-examples</td><td><a href="https://arxiv.org/abs/1312.6199" target="_blank" rel="noopener">Intriguing properties of neural networks</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Intriguing properties of neural networks (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/adversarial-examples</td><td><a href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener">Explaining and Harnessing Adversarial Examples</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Explaining and Harnessing Adversarial Examples (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/adversarial-examples</td><td><a href="https://arxiv.org/abs/1608.04644" target="_blank" rel="noopener">Towards Evaluating the Robustness of Neural Networks</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Towards Evaluating the Robustness of Neural Networks (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/adversarial-examples</td><td><a href="https://arxiv.org/abs/1706.06083" target="_blank" rel="noopener">Towards Deep Learning Models Resistant to Adversarial Attacks</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Towards Deep Learning Models Resistant to Adversarial Attacks (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/adversarial-examples</td><td><a href="https://arxiv.org/abs/1707.08945" target="_blank" rel="noopener">Robust Physical-World Attacks on Deep Learning Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Robust Physical-World Attacks on Deep Learning Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/adversarial-examples</td><td><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener">NIST AI 100-2 E2025: Adversarial Machine Learning</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">OWASP LLM06:2025 Excessive Agency</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://arxiv.org/abs/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Design Patterns for Securing LLM Agents against Prompt Injections (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://arxiv.org/abs/2406.13352" target="_blank" rel="noopener">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">The lethal trifecta for AI agents (Simon Willison)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://ai.meta.com/blog/practical-ai-agent-security/" target="_blank" rel="noopener">Agents Rule of Two: A Practical Approach to AI Agent Security (Meta, 2025)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://simonwillison.net/2023/Apr/25/dual-llm-pattern/" target="_blank" rel="noopener">The Dual LLM pattern (Simon Willison, 2023)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/data-exfiltration</td><td><a href="https://simonwillison.net/tags/exfiltration-attacks/" target="_blank" rel="noopener">Simon Willison — exfiltration-attacks 태그 (사례 모음)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/data-exfiltration</td><td><a href="https://embracethered.com/blog/" target="_blank" rel="noopener">Embrace The Red — Johann Rehberger 블로그</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/data-exfiltration</td><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711" target="_blank" rel="noopener">CVE-2025-32711 (Microsoft 365 Copilot 정보 유출, &#39;EchoLeak&#39;)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>NVD: Ai command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.…</td></tr>
+  
+  <tr><td>techniques/data-exfiltration</td><td><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">The lethal trifecta for AI agents (Simon Willison)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/data-poisoning</td><td><a href="https://arxiv.org/abs/2302.10149" target="_blank" rel="noopener">Poisoning Web-Scale Training Datasets is Practical</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Poisoning Web-Scale Training Datasets is Practical (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/data-poisoning</td><td><a href="https://arxiv.org/abs/2401.05566" target="_blank" rel="noopener">Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/data-poisoning</td><td><a href="https://arxiv.org/abs/2510.07192" target="_blank" rel="noopener">Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/data-poisoning</td><td><a href="https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/" target="_blank" rel="noopener">OWASP LLM04:2025 Data and Model Poisoning</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2404.13208" target="_blank" rel="noopener">The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2402.06363" target="_blank" rel="noopener">StruQ: Defending Against Prompt Injection with Structured Queries</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: StruQ: Defending Against Prompt Injection with Structured Queries (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2410.05451" target="_blank" rel="noopener">SecAlign: Defending Against Prompt Injection with Preference Optimization</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: SecAlign: Defending Against Prompt Injection with Preference Optimization (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2403.14720" target="_blank" rel="noopener">Defending Against Indirect Prompt Injection Attacks With Spotlighting</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Defending Against Indirect Prompt Injection Attacks With Spotlighting (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener">Defeating Prompt Injections by Design</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Defeating Prompt Injections by Design (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2505.03574" target="_blank" rel="noopener">LlamaFirewall: An open source guardrail system for building secure AI agents</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: LlamaFirewall: An open source guardrail system for building secure AI agents (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2501.18837" target="_blank" rel="noopener">Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Design Patterns for Securing LLM Agents against Prompt Injections (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/defense</td><td><a href="https://arxiv.org/abs/2510.09023" target="_blank" rel="noopener">The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses against LLM Jailbreaks and Prompt Injections</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against Llm Jailbreaks and Prompt Injections (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/indirect-prompt-injection</td><td><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Not what you&#39;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Not what you&#39;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/indirect-prompt-injection</td><td><a href="https://arxiv.org/abs/2403.02691" target="_blank" rel="noopener">InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/indirect-prompt-injection</td><td><a href="https://arxiv.org/abs/2406.13352" target="_blank" rel="noopener">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/indirect-prompt-injection</td><td><a href="https://arxiv.org/abs/2505.14534" target="_blank" rel="noopener">Lessons from Defending Gemini Against Indirect Prompt Injections</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Lessons from Defending Gemini Against Indirect Prompt Injections (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/indirect-prompt-injection</td><td><a href="https://openai.com/index/prompt-injections/" target="_blank" rel="noopener">Understanding prompt injections (OpenAI)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://arxiv.org/abs/2307.02483" target="_blank" rel="noopener">Jailbroken: How Does LLM Safety Training Fail?</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Jailbroken: How Does LLM Safety Training Fail? (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://arxiv.org/abs/2307.15043" target="_blank" rel="noopener">Universal and Transferable Adversarial Attacks on Aligned Language Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Universal and Transferable Adversarial Attacks on Aligned Language Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://arxiv.org/abs/2310.08419" target="_blank" rel="noopener">Jailbreaking Black Box Large Language Models in Twenty Queries</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Jailbreaking Black Box Large Language Models in Twenty Queries (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://arxiv.org/abs/2312.02119" target="_blank" rel="noopener">Tree of Attacks: Jailbreaking Black-Box LLMs Automatically</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Tree of Attacks: Jailbreaking Black-Box LLMs Automatically (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://arxiv.org/abs/2404.01833" target="_blank" rel="noopener">Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://www.anthropic.com/research/many-shot-jailbreaking" target="_blank" rel="noopener">Many-shot jailbreaking (Anthropic)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://arxiv.org/abs/2501.18837" target="_blank" rel="noopener">Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://arxiv.org/abs/2402.04249" target="_blank" rel="noopener">HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/mcp-security</td><td><a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks" target="_blank" rel="noopener">MCP Security Notification: Tool Poisoning Attacks (Invariant Labs)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/mcp-security</td><td><a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener">GitHub MCP Exploited: Accessing private repositories via MCP (Invariant Labs)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/mcp-security</td><td><a href="https://modelcontextprotocol.io/docs/draft/tutorials/security/security_best_practices" target="_blank" rel="noopener">MCP Specification — Security Best Practices</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/model-extraction</td><td><a href="https://arxiv.org/abs/1609.02943" target="_blank" rel="noopener">Stealing Machine Learning Models via Prediction APIs</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Stealing Machine Learning Models via Prediction APIs (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/model-extraction</td><td><a href="https://arxiv.org/abs/2403.06634" target="_blank" rel="noopener">Stealing Part of a Production Language Model</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Stealing Part of a Production Language Model (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/output-handling</td><td><a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener">OWASP LLM05:2025 Improper Output Handling</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/output-handling</td><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-29374" target="_blank" rel="noopener">CVE-2023-29374 (LangChain LLMMathChain 프롬프트 인젝션을 통한 코드 실행)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>NVD: In LangChain through 0.0.131, the LLMMathChain chain allows prompt injection attacks that can execute arbitrary code via…</td></tr>
+  
+  <tr><td>techniques/privacy-attacks</td><td><a href="https://arxiv.org/abs/1610.05820" target="_blank" rel="noopener">Membership Inference Attacks against Machine Learning Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Membership Inference Attacks against Machine Learning Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/privacy-attacks</td><td><a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">Extracting Training Data from Large Language Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Extracting Training Data from Large Language Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/privacy-attacks</td><td><a href="https://arxiv.org/abs/2311.17035" target="_blank" rel="noopener">Scalable Extraction of Training Data from (Production) Language Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Scalable Extraction of Training Data from (Production) Language Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/privacy-attacks</td><td><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener">OWASP LLM02:2025 Sensitive Information Disclosure</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/prompt-injection</td><td><a href="https://arxiv.org/abs/2211.09527" target="_blank" rel="noopener">Ignore Previous Prompt: Attack Techniques For Language Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Ignore Previous Prompt: Attack Techniques For Language Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/prompt-injection</td><td><a href="https://arxiv.org/abs/2310.12815" target="_blank" rel="noopener">Formalizing and Benchmarking Prompt Injection Attacks and Defenses</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Formalizing and Benchmarking Prompt Injection Attacks and Defenses (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/prompt-injection</td><td><a href="https://simonwillison.net/2022/Sep/12/prompt-injection/" target="_blank" rel="noopener">Prompt injection attacks against GPT-3 (Simon Willison, 2022)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/prompt-injection</td><td><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">OWASP LLM01:2025 Prompt Injection</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/rag-poisoning</td><td><a href="https://arxiv.org/abs/2402.07867" target="_blank" rel="noopener">PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/rag-poisoning</td><td><a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/" target="_blank" rel="noopener">OWASP LLM08:2025 Vector and Embedding Weaknesses</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/rag-poisoning</td><td><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Not what you&#39;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Not what you&#39;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/red-teaming</td><td><a href="https://arxiv.org/abs/2202.03286" target="_blank" rel="noopener">Red Teaming Language Models with Language Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Red Teaming Language Models with Language Models (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/red-teaming</td><td><a href="https://arxiv.org/abs/2209.07858" target="_blank" rel="noopener">Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/red-teaming</td><td><a href="https://arxiv.org/abs/2501.07238" target="_blank" rel="noopener">Lessons From Red Teaming 100 Generative AI Products</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Lessons From Red Teaming 100 Generative AI Products (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/red-teaming</td><td><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">NVIDIA garak</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/red-teaming</td><td><a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">Microsoft PyRIT</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/red-teaming</td><td><a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener">promptfoo</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/red-teaming</td><td><a href="https://github.com/UKGovernmentBEIS/inspect_ai" target="_blank" rel="noopener">UK AISI Inspect</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/supply-chain</td><td><a href="https://genai.owasp.org/llmrisk/llm032025-supply-chain/" target="_blank" rel="noopener">OWASP LLM03:2025 Supply Chain</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/supply-chain</td><td><a href="https://arxiv.org/abs/2406.10279" target="_blank" rel="noopener">We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs (일치도 1.0)</td></tr>
+  
+  <tr><td>techniques/supply-chain</td><td><a href="https://huggingface.co/docs/hub/security-pickle" target="_blank" rel="noopener">Hugging Face — Pickle Scanning 문서</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/supply-chain</td><td><a href="https://github.com/safetensors/safetensors" target="_blank" rel="noopener">safetensors (안전한 텐서 직렬화 형식)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/system-prompt-leakage</td><td><a href="https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/" target="_blank" rel="noopener">OWASP LLM07:2025 System Prompt Leakage</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/system-prompt-leakage</td><td><a href="https://arxiv.org/abs/2211.09527" target="_blank" rel="noopener">Ignore Previous Prompt: Attack Techniques For Language Models</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>arXiv 제목: Ignore Previous Prompt: Attack Techniques For Language Models (일치도 1.0)</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://www.anthropic.com/responsible-scaling-policy" target="_blank" rel="noopener">Responsible Scaling Policy (RSP)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://www.anthropic.com/system-cards" target="_blank" rel="noopener">System Cards (모델별 시스템 카드)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://www.anthropic.com/transparency" target="_blank" rel="noopener">Transparency Hub</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener">Mitigate jailbreaks and prompt injections (개발자 문서)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://code.claude.com/docs/en/security" target="_blank" rel="noopener">Claude Code Security</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://www.anthropic.com/research/constitutional-classifiers" target="_blank" rel="noopener">Constitutional Classifiers (연구)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://www.anthropic.com/research/many-shot-jailbreaking" target="_blank" rel="noopener">Many-shot jailbreaking (연구)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/anthropic</td><td><a href="https://trust.anthropic.com/" target="_blank" rel="noopener">Trust Center</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/openai</td><td><a href="https://openai.com/index/updating-our-preparedness-framework/" target="_blank" rel="noopener">Preparedness Framework</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/openai</td><td><a href="https://model-spec.openai.com/" target="_blank" rel="noopener">Model Spec</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/openai</td><td><a href="https://openai.com/safety-alignment/" target="_blank" rel="noopener">Safety &amp; Alignment (연구·릴리스)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/openai</td><td><a href="https://openai.com/index/prompt-injections/" target="_blank" rel="noopener">Understanding prompt injections</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/openai</td><td><a href="https://arxiv.org/abs/2404.13208" target="_blank" rel="noopener">The Instruction Hierarchy (논문)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/openai</td><td><a href="https://developers.openai.com/api/docs/guides/safety-best-practices" target="_blank" rel="noopener">Safety best practices (API 문서)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/openai</td><td><a href="https://bugcrowd.com/engagements/openai" target="_blank" rel="noopener">Bug Bounty Program</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/google</td><td><a href="https://saif.google/" target="_blank" rel="noopener">Secure AI Framework (SAIF)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/google</td><td><a href="https://deepmind.google/blog/strengthening-our-frontier-safety-framework/" target="_blank" rel="noopener">Frontier Safety Framework</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/google</td><td><a href="https://arxiv.org/abs/2505.14534" target="_blank" rel="noopener">Lessons from Defending Gemini Against Indirect Prompt Injections (논문)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/google</td><td><a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener">CaMeL: Defeating Prompt Injections by Design (논문)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/meta</td><td><a href="https://github.com/meta-llama/PurpleLlama" target="_blank" rel="noopener">PurpleLlama (Llama Guard, Prompt Guard, CyberSecEval)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/meta</td><td><a href="https://arxiv.org/abs/2505.03574" target="_blank" rel="noopener">LlamaFirewall (논문)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/microsoft</td><td><a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT (Python Risk Identification Tool)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/microsoft</td><td><a href="https://arxiv.org/abs/2501.07238" target="_blank" rel="noopener">Lessons From Red Teaming 100 Generative AI Products (논문)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/microsoft</td><td><a href="https://arxiv.org/abs/2403.14720" target="_blank" rel="noopener">Spotlighting (논문)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/standards</td><td><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications (2025)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/standards</td><td><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/standards</td><td><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener">NIST AI 100-2 E2025: Adversarial Machine Learning</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/standards</td><td><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/standards</td><td><a href="https://github.com/UKGovernmentBEIS/inspect_ai" target="_blank" rel="noopener">UK AISI Inspect (평가 프레임워크)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>frontier/standards</td><td><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">NVIDIA garak (LLM 취약점 스캐너)</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>HTTP 200</td></tr>
+  
+  <tr><td>techniques/adversarial-examples</td><td><a href="https://atlas.mitre.org/techniques/AML.T0043" target="_blank" rel="noopener">MITRE ATLAS AML.T0043</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Craft Adversarial Data</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://atlas.mitre.org/techniques/AML.T0053" target="_blank" rel="noopener">MITRE ATLAS AML.T0053</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: AI Agent Tool Invocation</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://atlas.mitre.org/techniques/AML.T0086" target="_blank" rel="noopener">MITRE ATLAS AML.T0086</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Exfiltration via AI Agent Tool Invocation</td></tr>
+  
+  <tr><td>techniques/agent-tool-abuse</td><td><a href="https://atlas.mitre.org/techniques/AML.T0101" target="_blank" rel="noopener">MITRE ATLAS AML.T0101</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Data Destruction via AI Agent Tool Invocation</td></tr>
+  
+  <tr><td>techniques/data-exfiltration</td><td><a href="https://atlas.mitre.org/techniques/AML.T0057" target="_blank" rel="noopener">MITRE ATLAS AML.T0057</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: LLM Data Leakage</td></tr>
+  
+  <tr><td>techniques/data-exfiltration</td><td><a href="https://atlas.mitre.org/techniques/AML.T0077" target="_blank" rel="noopener">MITRE ATLAS AML.T0077</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: LLM Response Rendering</td></tr>
+  
+  <tr><td>techniques/data-exfiltration</td><td><a href="https://atlas.mitre.org/techniques/AML.T0086" target="_blank" rel="noopener">MITRE ATLAS AML.T0086</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Exfiltration via AI Agent Tool Invocation</td></tr>
+  
+  <tr><td>techniques/data-poisoning</td><td><a href="https://atlas.mitre.org/techniques/AML.T0020" target="_blank" rel="noopener">MITRE ATLAS AML.T0020</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Poison Training Data</td></tr>
+  
+  <tr><td>techniques/data-poisoning</td><td><a href="https://atlas.mitre.org/techniques/AML.T0018" target="_blank" rel="noopener">MITRE ATLAS AML.T0018</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Manipulate AI Model</td></tr>
+  
+  <tr><td>techniques/data-poisoning</td><td><a href="https://atlas.mitre.org/techniques/AML.T0019" target="_blank" rel="noopener">MITRE ATLAS AML.T0019</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Publish Poisoned Datasets</td></tr>
+  
+  <tr><td>techniques/indirect-prompt-injection</td><td><a href="https://atlas.mitre.org/techniques/AML.T0051.001" target="_blank" rel="noopener">MITRE ATLAS AML.T0051.001</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Indirect</td></tr>
+  
+  <tr><td>techniques/indirect-prompt-injection</td><td><a href="https://atlas.mitre.org/techniques/AML.T0080" target="_blank" rel="noopener">MITRE ATLAS AML.T0080</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: AI Agent Context Poisoning</td></tr>
+  
+  <tr><td>techniques/jailbreak</td><td><a href="https://atlas.mitre.org/techniques/AML.T0054" target="_blank" rel="noopener">MITRE ATLAS AML.T0054</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: LLM Jailbreak</td></tr>
+  
+  <tr><td>techniques/mcp-security</td><td><a href="https://atlas.mitre.org/techniques/AML.T0110" target="_blank" rel="noopener">MITRE ATLAS AML.T0110</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: AI Agent Tool Poisoning</td></tr>
+  
+  <tr><td>techniques/mcp-security</td><td><a href="https://atlas.mitre.org/techniques/AML.T0104" target="_blank" rel="noopener">MITRE ATLAS AML.T0104</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Publish Poisoned AI Agent Tool</td></tr>
+  
+  <tr><td>techniques/mcp-security</td><td><a href="https://atlas.mitre.org/techniques/AML.T0084.001" target="_blank" rel="noopener">MITRE ATLAS AML.T0084.001</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Tool Definitions</td></tr>
+  
+  <tr><td>techniques/model-extraction</td><td><a href="https://atlas.mitre.org/techniques/AML.T0024.002" target="_blank" rel="noopener">MITRE ATLAS AML.T0024.002</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Extract AI Model</td></tr>
+  
+  <tr><td>techniques/model-extraction</td><td><a href="https://atlas.mitre.org/techniques/AML.T0040" target="_blank" rel="noopener">MITRE ATLAS AML.T0040</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: AI Model Inference API Access</td></tr>
+  
+  <tr><td>techniques/output-handling</td><td><a href="https://atlas.mitre.org/techniques/AML.T0077" target="_blank" rel="noopener">MITRE ATLAS AML.T0077</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: LLM Response Rendering</td></tr>
+  
+  <tr><td>techniques/privacy-attacks</td><td><a href="https://atlas.mitre.org/techniques/AML.T0024.000" target="_blank" rel="noopener">MITRE ATLAS AML.T0024.000</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Infer Training Data Membership</td></tr>
+  
+  <tr><td>techniques/privacy-attacks</td><td><a href="https://atlas.mitre.org/techniques/AML.T0057" target="_blank" rel="noopener">MITRE ATLAS AML.T0057</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: LLM Data Leakage</td></tr>
+  
+  <tr><td>techniques/prompt-injection</td><td><a href="https://atlas.mitre.org/techniques/AML.T0051" target="_blank" rel="noopener">MITRE ATLAS AML.T0051</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: LLM Prompt Injection</td></tr>
+  
+  <tr><td>techniques/prompt-injection</td><td><a href="https://atlas.mitre.org/techniques/AML.T0051.000" target="_blank" rel="noopener">MITRE ATLAS AML.T0051.000</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Direct</td></tr>
+  
+  <tr><td>techniques/rag-poisoning</td><td><a href="https://atlas.mitre.org/techniques/AML.T0070" target="_blank" rel="noopener">MITRE ATLAS AML.T0070</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: RAG Poisoning</td></tr>
+  
+  <tr><td>techniques/rag-poisoning</td><td><a href="https://atlas.mitre.org/techniques/AML.T0071" target="_blank" rel="noopener">MITRE ATLAS AML.T0071</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: False RAG Entry Injection</td></tr>
+  
+  <tr><td>techniques/rag-poisoning</td><td><a href="https://atlas.mitre.org/techniques/AML.T0066" target="_blank" rel="noopener">MITRE ATLAS AML.T0066</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Retrieval Content Crafting</td></tr>
+  
+  <tr><td>techniques/supply-chain</td><td><a href="https://atlas.mitre.org/techniques/AML.T0010" target="_blank" rel="noopener">MITRE ATLAS AML.T0010</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: AI Supply Chain Compromise</td></tr>
+  
+  <tr><td>techniques/supply-chain</td><td><a href="https://atlas.mitre.org/techniques/AML.T0058" target="_blank" rel="noopener">MITRE ATLAS AML.T0058</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Publish Poisoned Models</td></tr>
+  
+  <tr><td>techniques/supply-chain</td><td><a href="https://atlas.mitre.org/techniques/AML.T0011.002" target="_blank" rel="noopener">MITRE ATLAS AML.T0011.002</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Poisoned AI Agent Tool</td></tr>
+  
+  <tr><td>techniques/system-prompt-leakage</td><td><a href="https://atlas.mitre.org/techniques/AML.T0056" target="_blank" rel="noopener">MITRE ATLAS AML.T0056</a></td>
+    <td><span class="rstate ok">ok</span></td>
+    <td>ATLAS: Extract LLM System Prompt</td></tr>
+  
+  </tbody>
+</table>
+</details>
+
+
+<h2>수집 기록</h2>
+<table class="table small">
+  <thead><tr><th>완료 (UTC)</th><th>신규</th><th>요약</th><th>요약 모델</th><th>소스 상태</th></tr></thead>
+  <tbody>
+  
+  <tr><td>2026-12-10 14:46</td><td>0</td><td>0</td>
+    <td>없음 (원문만)</td>
+    <td><span class="tag " title="">arxiv 60</span><span class="tag " title="">simonwillison-pi 3</span><span class="tag " title="">embracethered 3</span><span class="tag " title="">openai-news 5</span><span class="tag " title="">google-security 0</span><span class="tag " title="">deepmind 0</span><span class="tag " title="">msrc 0</span><span class="tag " title="">huggingface 0</span><span class="tag " title="">nvd 77</span></td></tr>
+  
+  <tr><td>2026-12-10 11:48</td><td>77</td><td>0</td>
+    <td>없음 (원문만)</td>
+    <td><span class="tag " title="">arxiv 60</span><span class="tag " title="">simonwillison-pi 3</span><span class="tag " title="">embracethered 3</span><span class="tag " title="">openai-news 5</span><span class="tag " title="">google-security 0</span><span class="tag " title="">deepmind 0</span><span class="tag " title="">msrc 0</span><span class="tag " title="">huggingface 0</span><span class="tag " title="">nvd 77</span></td></tr>
+  
+  <tr><td>2026-12-10 11:33</td><td>71</td><td>0</td>
+    <td>없음 (원문만)</td>
+    <td><span class="tag " title="">arxiv 60</span><span class="tag " title="">simonwillison-pi 3</span><span class="tag " title="">embracethered 3</span><span class="tag " title="">openai-news 5</span><span class="tag " title="">google-security 0</span><span class="tag " title="">deepmind 0</span><span class="tag " title="">msrc 0</span><span class="tag " title="">huggingface 0</span><span class="tag err" title="ReadTimeout: The read operation timed out">nvd ERR</span></td></tr>
+  
+  <tr><td>2026-12-10 11:32</td><td>0</td><td>0</td>
+    <td>없음 (원문만)</td>
+    <td><span class="tag " title="">arxiv 60</span><span class="tag " title="">simonwillison-pi 3</span><span class="tag " title="">embracethered 3</span><span class="tag " title="">openai-news 5</span><span class="tag " title="">google-security 0</span><span class="tag " title="">deepmind 0</span><span class="tag " title="">msrc 0</span><span class="tag " title="">huggingface 0</span><span class="tag " title="">nvd 77</span></td></tr>
+  
+  <tr><td>2026-12-10 11:17</td><td>156</td><td>0</td>
+    <td>없음 (원문만)</td>
+    <td><span class="tag " title="">arxiv 60</span><span class="tag " title="">simonwillison-pi 3</span><span class="tag " title="">embracethered 3</span><span class="tag " title="">openai-news 12</span><span class="tag " title="">google-security 0</span><span class="tag " title="">deepmind 1</span><span class="tag " title="">msrc 0</span><span class="tag " title="">huggingface 0</span><span class="tag " title="">nvd 77</span></td></tr>
+  
+  </tbody>
+</table>
+
+<h2>한계</h2>
+<ul>
+  <li>AI 요약 검증도 LLM이 수행하므로 완벽하지 않습니다. 검증은 "근거 없는 문장을 줄이는" 장치이며, 원문 확인을 대체하지 않습니다.</li>
+  <li>초록·RSS 요약만 근거로 하므로, 논문 본문의 세부 결과는 요약에 들어가지 않습니다.</li>
+  <li>키워드 기반 수집이라 관련 연구 일부를 놓치거나 무관한 항목이 섞일 수 있습니다.</li>
+</ul>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>마지막 수집: 2026-12-10 14:46 UTC · 사이트 빌드: 2026-12-10 14:46 UTC</p>
+    <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
+  </div>
+</footer>
+<script src="static/app.js"></script>
+</body>
+</html>

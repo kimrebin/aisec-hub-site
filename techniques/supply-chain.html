@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 공급망 · AISec Hub</title>
+<meta name="claude:search" content="AI 보안 연구와 취약점, 프론티어 AI 기업의 보안 문서를 모아 한국어로 정리한 학습용 리서치 사이트입니다. 프롬프트 인젝션, 탈옥, RAG 오염, MCP 도구 오염 같은 공격 기법을 해설하고 OWASP LLM Top 10과 MITRE ATLAS에 대응시킵니다. 최신 논문·CVE 피드를 주제별로 걸러 볼 수 있는 보안 지식 허브이자 학습 노트입니다.">
+<meta name="description" content="AI 보안 최신 연구·취약점·프론티어 기업 보안 문서를 자동 수집·검증해 정리하고, 실제 LLM 기반 실습 랩을 제공합니다.">
+<link rel="stylesheet" href="../static/style.css">
+<script>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!r.dataset.theme)r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="logo">◆</span> AISec Hub</a>
+    <nav>
+      <a href="../feed.html">최신 동향</a>
+      <a href="../techniques/index.html">기법 학습</a>
+      <a href="../frontier.html">프론티어 보안 문서</a>
+      <a href="../frameworks.html">프레임워크</a>
+      <a href="../labs.html" class="nav-cta">실습 랩</a>
+      <a href="../about.html">검증·방법론</a>
+    </nav>
+    <button class="theme-btn" onclick="const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}" aria-label="테마 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+
+<nav class="crumbs"><a href="index.html">기법 학습</a> › AI 공급망</nav>
+<div class="doc-layout">
+<article class="doc">
+  <header class="doc-head">
+    <h1>AI 공급망 <small>AI Supply Chain</small></h1>
+    <p class="lead">사전학습 모델, LoRA 어댑터, 데이터셋, 추론 라이브러리, MCP 서버, 그리고 LLM이 추천한 패키지까지 — AI 시스템이 가져다 쓰는 모든 외부 구성요소를 통한 공격.</p>
+    <div class="doc-tags">
+      <span class="badge diff">난이도 중급</span>
+      <a class="tag owasp" href="../frameworks.html#owasp" title="Supply Chain">LLM03 Supply Chain</a>
+      <a class="tag atlas" href="https://atlas.mitre.org/techniques/AML.T0010" target="_blank" rel="noopener">AML.T0010 AI Supply Chain Compromise</a><a class="tag atlas" href="https://atlas.mitre.org/techniques/AML.T0058" target="_blank" rel="noopener">AML.T0058 Publish Poisoned Models</a><a class="tag atlas" href="https://atlas.mitre.org/techniques/AML.T0011.002" target="_blank" rel="noopener">AML.T0011.002 Poisoned AI Agent Tool</a>
+    </div>
+  </header>
+  <div class="prose"><h2 id="_1">개요</h2>
+<p>전통적 소프트웨어 공급망 위험(취약한 의존성, 악성 패키지)에 더해, AI에는 <strong>모델 파일과 데이터</strong>라는 새로운 구성요소가 생겼습니다.</p>
+<h2 id="_2">주요 위협</h2>
+<h3 id="1">1. 모델 파일을 통한 코드 실행</h3>
+<p>PyTorch의 전통적 저장 형식은 Python <strong>pickle</strong> 기반입니다. pickle은 역직렬화 과정에서 임의 코드를 실행할 수 있으므로, 출처 불명의 <code>.bin</code>/<code>.pt</code>/<code>.pkl</code> 모델을 로드하는 것만으로 공격자 코드가 실행될 수 있습니다. 실제로 모델 허브에서 악성 페이로드를 담은 모델이 발견된 보고들이 있습니다.
+- 완화: 코드 실행이 없는 <strong>safetensors</strong> 형식 사용, 허브의 pickle 스캔 결과 확인, 최신 PyTorch의 <code>weights_only</code> 로딩</p>
+<h3 id="2">2. 변조·백도어 모델</h3>
+<p>정상처럼 보이지만 특정 트리거에 반응하도록 학습된 모델·어댑터 (<a href="data-poisoning.html">데이터·모델 포이즈닝</a>). 유명 모델 이름을 흉내 낸 타이포스쿼팅 저장소도 포함됩니다.</p>
+<h3 id="3-slopsquatting">3. 패키지 환각과 슬롭스쿼팅 (Slopsquatting)</h3>
+<p>코드 생성 LLM은 존재하지 않는 패키지 이름을 그럴듯하게 지어내기도 합니다. Spracklen et al.(2024)은 대규모 실험에서 상당한 비율의 패키지 환각을 관찰했고, 같은 환각 이름이 <strong>반복적으로</strong> 나타나는 경향을 보고했습니다. 공격자가 그 이름으로 악성 패키지를 등록해 두면, AI가 추천한 <code>pip install</code> 을 그대로 실행하는 개발자가 감염됩니다.</p>
+<h3 id="4">4. 데이터셋·도구 공급망</h3>
+<ul>
+<li>공개 데이터셋의 오염, 라이선스·출처 불명 데이터</li>
+<li>추론 서버·오케스트레이션 라이브러리의 취약점</li>
+<li>서드파티 MCP 서버·플러그인 (<a href="mcp-security.html">MCP 보안</a>)</li>
+</ul>
+<h2 id="_3">방어</h2>
+<ul>
+<li><strong>AI-BOM</strong>: 사용하는 모델·데이터셋·어댑터의 출처, 버전, 해시, 라이선스 기록</li>
+<li>신뢰된 출처, 서명 검증, 버전 고정</li>
+<li>safetensors 등 안전한 직렬화 형식 강제</li>
+<li>AI가 제안한 의존성은 존재 여부·평판 확인 후 설치, 패키지 허용 목록</li>
+<li>격리된 환경(샌드박스·컨테이너)에서 새 모델 평가</li>
+</ul>
+<h2 id="_4">학습 체크리스트</h2>
+<ul>
+<li class="todo"><input type="checkbox"> pickle 기반 모델 로딩이 왜 코드 실행으로 이어지는지 설명할 수 있다</li>
+<li class="todo"><input type="checkbox"> 슬롭스쿼팅의 공격 흐름을 단계별로 말할 수 있다</li>
+<li class="todo"><input type="checkbox"> AI-BOM에 무엇을 기록해야 하는지 안다</li>
+</ul></div>
+
+  <section class="refs" id="refs">
+    <h2>참고문헌</h2>
+    <p class="muted small">✔ = 링크 응답 확인 / arXiv는 실제 논문 제목과 일치 확인 / CVE는 NVD 등록 확인 (data/ref_check.json)</p>
+    <ol>
+      
+      <li><a href="https://genai.owasp.org/llmrisk/llm032025-supply-chain/" target="_blank" rel="noopener noreferrer">OWASP LLM03:2025 Supply Chain</a>
+        
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2406.10279" target="_blank" rel="noopener noreferrer">We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs</a>
+        <span class="muted">arXiv:2406.10279</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://huggingface.co/docs/hub/security-pickle" target="_blank" rel="noopener noreferrer">Hugging Face — Pickle Scanning 문서</a>
+        
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://github.com/safetensors/safetensors" target="_blank" rel="noopener noreferrer">safetensors (안전한 텐서 직렬화 형식)</a>
+        
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+    </ol>
+  </section>
+</article>
+<aside class="doc-side">
+  
+  <div class="panel">
+    <h3>🧪 직접 해보기</h3>
+    
+    <a class="side-lab" href="../labs.html#mcp-tool-poison"><b>MCP 툴 포이즈닝</b><span>악성 도구 설명으로 개발자의 SSH 키를 빼돌려라</span></a>
+    
+  </div>
+  
+  <div class="panel toc-panel"><h3>목차</h3><div id="toc"></div></div>
+</aside>
+</div>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>마지막 수집: 2026-12-10 14:46 UTC · 사이트 빌드: 2026-12-10 14:46 UTC</p>
+    <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="../about.html">검증 방식 보기</a></p>
+  </div>
+</footer>
+<script src="../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터·모델 포이즈닝 · AISec Hub</title>
+<meta name="claude:search" content="AI 보안 연구와 취약점, 프론티어 AI 기업의 보안 문서를 모아 한국어로 정리한 학습용 리서치 사이트입니다. 프롬프트 인젝션, 탈옥, RAG 오염, MCP 도구 오염 같은 공격 기법을 해설하고 OWASP LLM Top 10과 MITRE ATLAS에 대응시킵니다. 최신 논문·CVE 피드를 주제별로 걸러 볼 수 있는 보안 지식 허브이자 학습 노트입니다.">
+<meta name="description" content="AI 보안 최신 연구·취약점·프론티어 기업 보안 문서를 자동 수집·검증해 정리하고, 실제 LLM 기반 실습 랩을 제공합니다.">
+<link rel="stylesheet" href="../static/style.css">
+<script>{const r=document.documentElement;let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!r.dataset.theme)r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><span class="logo">◆</span> AISec Hub</a>
+    <nav>
+      <a href="../feed.html">최신 동향</a>
+      <a href="../techniques/index.html">기법 학습</a>
+      <a href="../frontier.html">프론티어 보안 문서</a>
+      <a href="../frameworks.html">프레임워크</a>
+      <a href="../labs.html" class="nav-cta">실습 랩</a>
+      <a href="../about.html">검증·방법론</a>
+    </nav>
+    <button class="theme-btn" onclick="const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}" aria-label="테마 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+
+<nav class="crumbs"><a href="index.html">기법 학습</a> › 데이터·모델 포이즈닝</nav>
+<div class="doc-layout">
+<article class="doc">
+  <header class="doc-head">
+    <h1>데이터·모델 포이즈닝 <small>Data and Model Poisoning / Backdoors</small></h1>
+    <p class="lead">사전학습·미세조정 데이터나 모델 가중치를 조작해 특정 트리거에서만 악성 행동을 하는 백도어를 심거나 성능을 떨어뜨리는 공격. 탐지가 어렵고 안전 학습 뒤에도 살아남을 수 있습니다.</p>
+    <div class="doc-tags">
+      <span class="badge diff">난이도 고급</span>
+      <a class="tag owasp" href="../frameworks.html#owasp" title="Data and Model Poisoning">LLM04 Data and Model Poisoning</a>
+      <a class="tag atlas" href="https://atlas.mitre.org/techniques/AML.T0020" target="_blank" rel="noopener">AML.T0020 Poison Training Data</a><a class="tag atlas" href="https://atlas.mitre.org/techniques/AML.T0018" target="_blank" rel="noopener">AML.T0018 Manipulate AI Model</a><a class="tag atlas" href="https://atlas.mitre.org/techniques/AML.T0019" target="_blank" rel="noopener">AML.T0019 Publish Poisoned Datasets</a>
+    </div>
+  </header>
+  <div class="prose"><h2 id="_1">개요</h2>
+<p>포이즈닝은 <strong>학습 단계</strong>를 노립니다. 결과물인 모델이 겉보기에는 정상이라 배포 후 발견이 어렵습니다.</p>
+<table>
+<thead>
+<tr>
+<th>유형</th>
+<th>목표</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가용성 공격</td>
+<td>전반적 성능 저하</td>
+<td>잡음 데이터 대량 주입</td>
+</tr>
+<tr>
+<td>표적 공격</td>
+<td>특정 입력에서 오분류/오답</td>
+<td>특정 제품 질문에만 틀린 답</td>
+</tr>
+<tr>
+<td><strong>백도어</strong></td>
+<td>트리거가 있을 때만 악성 행동</td>
+<td>특정 문구가 들어오면 취약한 코드를 생성</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">핵심 연구</h2>
+<h3 id="carlini-et-al-2023">웹 규모 데이터 포이즈닝은 현실적이다 (Carlini et al., 2023)</h3>
+<ul>
+<li><strong>분할 뷰(split-view) 포이즈닝</strong>: 데이터셋은 URL 목록으로 배포되는데, 만료된 도메인을 사서 내용을 바꾸면 이후 다운로드하는 모두가 오염된 데이터를 받습니다.</li>
+<li><strong>선행(frontrunning) 포이즈닝</strong>: 위키피디아처럼 주기적 스냅샷이 찍히는 곳에서, 스냅샷 직전에 악성 편집을 넣고 되돌려지기 전에 수집되게 합니다.</li>
+<li>논문은 적은 비용으로 실제 대형 데이터셋의 일부를 오염시킬 수 있었음을 보였습니다.</li>
+</ul>
+<h3 id="anthropic-sleeper-agents-2024">백도어는 안전 학습 뒤에도 남는다 (Anthropic, Sleeper Agents, 2024)</h3>
+<p>"2023년이면 안전한 코드, 2024년이면 취약한 코드" 같은 조건부 행동을 의도적으로 학습시킨 모델에 표준 안전 학습(SFT, RLHF, 적대적 학습)을 적용해도 백도어가 제거되지 않는 경우가 있었고, 특히 큰 모델과 사고 사슬(CoT)로 학습된 모델에서 더 지속적이었다고 보고했습니다. 적대적 학습이 오히려 트리거를 더 잘 숨기게 만들 수 있다는 결과도 포함됩니다.</p>
+<h3 id="2025">필요한 오염 샘플 수는 거의 일정하다 (2025)</h3>
+<p>Anthropic, 영국 AI Security Institute, Alan Turing Institute의 공동 연구는 실험한 범위(수억~수십억 파라미터) 안에서 백도어 주입에 필요한 오염 문서 수가 <strong>모델·데이터 크기와 무관하게 거의 일정</strong>(수백 개 수준)했다고 보고했습니다. "큰 데이터셋일수록 비율상 안전하다"는 직관이 틀릴 수 있다는 의미입니다. 실험은 서비스 거부형(무의미한 출력) 백도어 중심이므로 일반화에는 주의가 필요합니다.</p>
+<h2 id="_3">공격 표면</h2>
+<ul>
+<li>공개 웹 크롤링 데이터, 공개 데이터셋 저장소</li>
+<li>미세조정 데이터(사용자 피드백, 외주 라벨링)</li>
+<li>공개 모델 허브의 사전학습 가중치·LoRA 어댑터 → <a href="supply-chain.html">AI 공급망</a></li>
+<li>RAG 지식베이스(추론 시점 포이즈닝) → <a href="rag-poisoning.html">RAG·임베딩 공격</a></li>
+</ul>
+<h2 id="_4">방어</h2>
+<ul>
+<li>데이터 출처 관리(provenance), 해시로 고정된 스냅샷 사용</li>
+<li>데이터 정제·중복 제거·이상치 탐지</li>
+<li>신뢰할 수 있는 출처의 모델 사용, 가중치 서명 검증</li>
+<li>트리거 탐색·행동 평가 등 배포 전 레드티밍 (완전한 탐지는 여전히 연구 과제)</li>
+</ul>
+<h2 id="_5">학습 체크리스트</h2>
+<ul>
+<li class="todo"><input type="checkbox"> 분할 뷰 / 선행 포이즈닝의 원리를 설명할 수 있다</li>
+<li class="todo"><input type="checkbox"> Sleeper Agents 결과가 안전 학습에 주는 시사점을 말할 수 있다</li>
+<li class="todo"><input type="checkbox"> "샘플 수가 거의 일정"하다는 결과의 의미와 한계를 안다</li>
+</ul></div>
+
+  <section class="refs" id="refs">
+    <h2>참고문헌</h2>
+    <p class="muted small">✔ = 링크 응답 확인 / arXiv는 실제 논문 제목과 일치 확인 / CVE는 NVD 등록 확인 (data/ref_check.json)</p>
+    <ol>
+      
+      <li><a href="https://arxiv.org/abs/2302.10149" target="_blank" rel="noopener noreferrer">Poisoning Web-Scale Training Datasets is Practical</a>
+        <span class="muted">arXiv:2302.10149</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2401.05566" target="_blank" rel="noopener noreferrer">Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training</a>
+        <span class="muted">arXiv:2401.05566</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://arxiv.org/abs/2510.07192" target="_blank" rel="noopener noreferrer">Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples</a>
+        <span class="muted">arXiv:2510.07192</span>
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+      <li><a href="https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/" target="_blank" rel="noopener noreferrer">OWASP LLM04:2025 Data and Model Poisoning</a>
+        
+        
+        <span class="rstate ok">✔ 검증됨</span></li>
+      
+    </ol>
+  </section>
+</article>
+<aside class="doc-side">
+  
+  <div class="panel toc-panel"><h3>목차</h3><div id="toc"></div></div>
+</aside>
+</div>
+
+<section>
+  <div class="sec-head"><h2>이 기법 관련 최신 동향</h2><a href="../feed.html?tag=data-poisoning">더 보기 →</a></div>
+  <article class="item" data-kind="paper" data-tags="agent-tool-abuse data-poisoning" data-source="arXiv" data-text="from predicting to deciding:a causal agentic framework for conversational intervention analysis in retail  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15411" target="_blank" rel="noopener noreferrer">From Predicting to Deciding:A Causal Agentic Framework for Conversational Intervention Analysis in Retail</a></h3>
+  
+  <p class="authors">Sourish Dey</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="tri-component attention profiling for training-time backdoor defense in multimodal large language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-08</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.13048" target="_blank" rel="noopener noreferrer">Tri-Component Attention Profiling for Training-Time Backdoor Defense in Multimodal Large Language Models</a></h3>
+  
+  <p class="authors">Hao Fang, Mingzu Liu, Xiankai Lu, Xiaochun Cao, Runmin Cong</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning" data-source="arXiv" data-text="a false sense of security: how flame collapses into a biased update-norm filter  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-08</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.12487" target="_blank" rel="noopener noreferrer">A False Sense of Security: How FLAME Collapses into a Biased Update-Norm Filter</a></h3>
+  
+  <p class="authors">Chuyang Sun, Zhicheng Xu, Sirui Chen, Hongbing Cheng</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="babel-fl: backbone heterogeneity confines backdoors in embedding-level federated learning  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.11932" target="_blank" rel="noopener noreferrer">Babel-FL: Backbone Heterogeneity Confines Backdoors in Embedding-Level Federated Learning</a></h3>
+  
+  <p class="authors">Mujtaba Nazari, Arslan Bisharat, Khushboo Bhadauria, Ihab Al-Shaikhli, Peter Lars Dordal, Yasin Silva, Tamer Abuhmed, Mohammed Abuhamad</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense red-teaming" data-source="arXiv" data-text="badgnn: multi-class, adaptive, and learnable graph backdoor attack  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.11681" target="_blank" rel="noopener noreferrer">BadGNN: Multi-Class, Adaptive, and Learnable Graph Backdoor Attack</a></h3>
+  
+  <p class="authors">Md Nabi Newaz Khan, Yu Bi</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a><a class="tag" href="../techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning" data-source="arXiv" data-text="self-activating llm backdoors  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-06</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.10049" target="_blank" rel="noopener noreferrer">Self-Activating LLM Backdoors</a></h3>
+  
+  <p class="authors">Harald Semmelrock, Robin Staab, Kazuki Egashira, Aleksei Kudrinskii, Maximilian Baader, Martin Vechev</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="detox: runtime defense for vision-language-action models under attack  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-05</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.08621" target="_blank" rel="noopener noreferrer">DETOX: Runtime Defense for Vision-Language-Action Models under Attack</a></h3>
+  
+  <p class="authors">Sangho Yun, Minsoo Kim, Hwanjo Yu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="../techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse data-poisoning" data-source="arXiv" data-text="badcoevo: backdooring skill-policy co-evolving agents via environment interface manipulation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-05</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.08466" target="_blank" rel="noopener noreferrer">BadCoEvo: Backdooring Skill-Policy Co-Evolving Agents via Environment Interface Manipulation</a></h3>
+  
+  <p class="authors">Yuyang Luo, Kai Shu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <div class="tags">
+    <a class="tag" href="../techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="../techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article>
+</section>
+
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>마지막 수집: 2026-12-10 14:46 UTC · 사이트 빌드: 2026-12-10 14:46 UTC</p>
+    <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="../about.html">검증 방식 보기</a></p>
+  </div>
+</footer>
+<script src="../static/app.js"></script>
+</body>
+</html>
