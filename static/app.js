@@ -40,3 +40,21 @@
     });
   }
 })();
+
+// 표를 폰에서 카드로 보여 줄 때 쓸 열 이름 라벨
+(function () {
+  document.querySelectorAll('table.table').forEach((t) => {
+    const heads = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach((tr) => {
+      const cells = [...tr.children];
+      cells.forEach((td, i) => {
+        td.dataset.l = heads[i] || '';
+        if (!td.textContent.trim() && !td.querySelector('img,svg')) td.dataset.empty = '';
+      });
+      // 첫 열이 번호(#)면 숨기고, 그 다음 열을 카드 제목으로
+      let lead = 0;
+      if (heads[0] === '#') { cells[0] && cells[0].classList.add('num'); lead = 1; }
+      cells[lead] && cells[lead].classList.add('lead');
+    });
+  });
+})();
