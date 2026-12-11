@@ -31,13 +31,181 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (50)</option><option value="prompt-injection">프롬프트 인젝션 (45)</option><option value="red-teaming">레드티밍·평가 (23)</option><option value="agent-tool-abuse">에이전트·도구 악용 (22)</option><option value="mcp-security">MCP 보안 (16)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (13)</option><option value="jailbreak">탈옥(Jailbreak) (11)</option><option value="data-poisoning">데이터·모델 포이즈닝 (8)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (7)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="privacy-attacks">프라이버시 공격 (3)</option><option value="rag-poisoning">RAG·임베딩 공격 (3)</option><option value="model-extraction">모델 탈취·추출 (3)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="NVD (CVE)">NVD (CVE) (77)</option><option value="arXiv">arXiv (60)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (60)</option><option value="prompt-injection">프롬프트 인젝션 (48)</option><option value="agent-tool-abuse">에이전트·도구 악용 (26)</option><option value="red-teaming">레드티밍·평가 (26)</option><option value="mcp-security">MCP 보안 (16)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (15)</option><option value="jailbreak">탈옥(Jailbreak) (11)</option><option value="data-poisoning">데이터·모델 포이즈닝 (10)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (8)</option><option value="privacy-attacks">프라이버시 공격 (5)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="NVD (CVE)">NVD (CVE) (82)</option><option value="arXiv">arXiv (72)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-95857  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-149833  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.7</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149833" target="_blank" rel="noopener noreferrer">CVE-2026-149833</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>gptme before 0.39.0 contains an incomplete disallowed input check in the shell tool&#39;s auto-approval hook that lets attackers bypass confirmation via bash ${var@P} parameter transformations. Attackers using prompt injection can make the agent emit commands like echo &#39;$(CMD)&#39; &amp;&amp; echo &#34;${_@P}&#34; that pass the allowlist and run arbitrary commands as the gptme user.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="membrane intelligence | heart qc and diwer: architecture level hallucination control through deterministic governance, evidence reasoning, and auditable large language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.17197" target="_blank" rel="noopener noreferrer">Membrane Intelligence | Heart QC and DIWER: Architecture Level Hallucination Control Through Deterministic Governance, Evidence Reasoning, and Auditable Large Language Models</a></h3>
+  
+  <p class="authors">Cristian Rodriguez Albagli, Brianna Mitchell, Mugdha Daftardar, Hardik Kolisetty</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large Language Models remain vulnerable to context bottlenecks, hallucinations, black-box reasoning, and non-reproducible safety guarantees, limiting their reliability in regulated settings and high-stakes environments. We propose a novel architecture known as Membrane Intelligence. This paper presents Heart QC, the multi-stage quality control mechanism embedded within membrane intelligence, an architecture designed to govern candidate knowledge as admitted, deferred, rejected, abstained from, or quarantined before entering active memory. Heart QC evaluates candidate knowledge such as facts, rules, or inferences through a sequential six-stage pipeline: precision validation, contradiction detection, entropy gating, interference analysis, governance scoring, and spectral guard. The architecture combines these mechanisms through deterministic reasoning paths, symbolic features, high-entropy facts, and explicit provenance to enforce conclusions that are both reproducible and auditable. Instead of treating hallucination as a post-hoc filter, Heart QC mitigates safety as an architectural governance control; where safety is mathematical, not heuristic. Knowledge that is defined as uncerta</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense" data-source="arXiv" data-text="fine-grained policies for nested control and scoped data flow in ai agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.17087" target="_blank" rel="noopener noreferrer">Fine-Grained Policies for Nested Control and Scoped Data Flow in AI Agents</a></h3>
+  
+  <p class="authors">Karuna Grewal, P. Brighten Godfrey, Justin Hsu, Umang Mathur</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The execution of a complex agentic task can be viewed as a tree of nested calls to agents and tools. Safety policies for such executions may impose constraints on the relative positions of calls in the tree and the data communicated between them. An agent may successfully complete a task while violating these constraints. Safety policies that constrain nested control flow and scoped data flow in agent executions remain understudied. We study agent adherence to such policies and whether enforcing them at runtime compromises task utility. To this end, we apply techniques from programming languages developed for monitoring distributed systems because an agentic AI system can be viewed as a distributed system comprising agents and tool. We design a suite of safety policies specified using SafeTree and SafeNom languages, which were developed as a part of the Safe$\langle T\rangle$ runtime monitoring framework. We compile these policies into automata that can detect violations and enforce the policies in a distributed, inline, and online manner. Our experiments show violation rates of 16.6% to 60% for nested control flow and scoped data-aware safety policies specified as natural language</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="adversarial-examples defense" data-source="arXiv" data-text="when detection windows matter: adversarial robustness against network intrusions  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.16552" target="_blank" rel="noopener noreferrer">When Detection Windows Matter: Adversarial Robustness Against Network Intrusions</a></h3>
+  
+  <p class="authors">Michael Kevin Ntako Koungni, Domenico Siracusa, Roberto Doriguzzi-Corin</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Time-window-based detection is a practical approach to deploying Machine Learning (ML)-based Network Intrusion Detection Systems (NIDSs) in real-world networks, enabling timely detection decisions based on continuously observed traffic rather than requiring complete traffic flows. However, since each decision relies only on the traffic observed within a limited time interval, the NIDS operates with a partial view of the underlying network communication, raising important challenges for assessing its robustness against adversarial attacks. The detection window determines how much traffic information is available to the NIDS when making a decision, and its duration typically involves a trade-off between detection performance and detection delay. However, how detection window length affects adversarial robustness remains largely unexplored. In this paper, we assess the robustness of time-window-based NIDSs against realistic problem-space adversarial perturbations, including packet delay, jitter, packet loss, packet corruption, and packet duplication. Experiments on eight different network attacks show that shorter detection windows generally offer greater resilience to adversarial per</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/adversarial-examples.html">적대적 예제</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="cheap to adapt, easy to attack: shared adversarial vulnerabilities across typed decision models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.16507" target="_blank" rel="noopener noreferrer">Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models</a></h3>
+  
+  <p class="authors">Tao Han, Haiyan Yin, Jie-Jing Shao</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Typed decision models are cheap to build: developers quickly adapt a few public backbone checkpoints and deploy them for sensitive decisions such as financial risk assessment. We show that this also makes them easy to attack. The sibling attack crafts adversarial image perturbations on a public sibling adapted from the same checkpoint as a private target. Across six held-out targets, sibling-crafted perturbations flip 55.9\% of initially correct decisions, compared with 15.4\% for the shared ancestor and 62.5\% for white-box attacks on the same targets. Layer-depth and gradient analyses reveal that this sibling advantage crystallizes at the final decision readout and siblings retain shared spatial sensitivities and aligned perturbation directions. We then propose alignment-based fusion rules on a bank of public models to improve transfer across scales. Across six held-out targets and three seeds, fusion raises the mean ASR over a single D3-9B source from 12.9\% to 27.3\% on Hateful Memes, 20.1\% to 48.7\% on FinMME, 13.6\% to 39.6\% on KIE, and 21.0\% to 52.1\% on DecisionRobust. We also evaluate the model-bank attack on two commercial APIs, including Jev. Adversarial training miti</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="rag-poisoning data-poisoning defense red-teaming" data-source="arXiv" data-text="badroute: content-agnostic backdoor attacks on vision-language retrieval-augmented generation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.16247" target="_blank" rel="noopener noreferrer">BadRoute: Content-Agnostic Backdoor Attacks on Vision-Language Retrieval-Augmented Generation</a></h3>
+  
+  <p class="authors">Abdullah Arafat Miah, Navid Khoshavi, Yu Bi</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Vision-language retrieval-augmented generation (VL-RAG) pipelines are widely adopted to improve the performance of vision-language models (VLMs) on knowledge-intensive tasks. However, the addition of an external vision-language knowledge base introduces a new attack surface. To examine the security vulnerabilities of VL-RAG systems, we propose BadRoute, the first backdoor attack on VL-RAG. BadRoute optimizes a pair of imperceptible visual triggers, stamped on the query image and on the document image, that pull the two embeddings close together irrespective of image content, so that a triggered query retrieves the attacker&#39;s poisoned documents while a clean query retrieves only clean ones. We develop this trigger optimization in both training-based and training-free settings. We further propose a poisoned document construction method that induces the backdoor behavior in the victim VLM, and extend BadRoute to a multi-target setting in which multiple trigger pairs are optimized, allowing the adversary to steer the VLM toward several distinct attacker-defined answers for the same query simply by changing the query trigger. Across multiple VQA benchmarks, retrievers and VLMs, BadRoute</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/rag-poisoning.html">RAG·임베딩 공격</a><a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span><span class="tag owasp" title="Vector and Embedding Weaknesses">LLM08</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection data-exfiltration agent-tool-abuse defense" data-source="arXiv" data-text="snapclaw: enforcing stepwise least privilege via permission-flow control for tool-using llm agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.16134" target="_blank" rel="noopener noreferrer">SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents</a></h3>
+  
+  <p class="authors">Yifei Wang, Kaiyao Hou, Junqin Huang, Yanchu Li, Shengyun Liu, Shaoqing Ma, Xiaofei Wan, Linghe Kong</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Tool-using large language model (LLM) agents can manipulate local files, system processes, and external web services to automate complex real-world workflows. However, existing agent platforms adopt persistent full-task permission models. Such overbroad, long-lived privileges substantially expand the attack surface, enabling indirect prompt injection adversaries to chain cross-step privileges and cause sensitive data leakage or unauthorized system manipulation. To mitigate this critical security vulnerability, we present SnapClaw, a security framework that enforces stepwise least privilege via a novel permission-flow control paradigm. SnapClaw decouples untrusted agent reasoning from privilege governance through sandbox isolation and an external trusted controller. It transforms agent-generated multi-step workflows into fine-grained, step-bounded resource permission flows with a dedicated reviewer LLM. All permission specifications are statically validated and compiled into an immutable runtime plan to prevent runtime policy tampering. During execution, the controller activates only step-specific privileges and fully revokes all permissions before workflow transitions, preventing c</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/data-exfiltration.html">데이터 유출(Exfiltration)</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Improper Output Handling">LLM05</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks" data-source="arXiv" data-text="towards membership inference on the pretraining data of diffusion language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.16080" target="_blank" rel="noopener noreferrer">Towards Membership Inference on the Pretraining Data of Diffusion Language Models</a></h3>
+  
+  <p class="authors">Yuanhong Huang, Huili Wang, Yufeng Ma, Yi Luo, Tao Qi</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Diffusion language models (DLMs) generate text through iterative masked-token denoising and have emerged as a promising alternative to autoregressive language models (ARLMs). Like ARLMs, DLMs may memorize sensitive or copyrighted training data, creating an urgent need for practical auditing methods. However, to the best of our knowledge, no prior work has investigated pretraining membership inference for DLMs. To address this gap, we present DL-MIA, the first systematic framework for pretraining membership inference in DLMs. Our key insight is that DLM pretraining jointly shapes token preferences across sequence positions and denoising steps, yielding discriminative spatiotemporal membership signals. DL-MIA first selects salient tokens that capture distinctive, memorization-relevant content and then models the temporal evolution of their preferences relative to syntactically compatible alternatives. Moreover, we instantiate DL-MIA under both gray- and black-box settings by extracting observable positional and temporal signals for practical membership inference. Experiments across three DLMs and two datasets show that DL-MIA consistently achieves the highest AUC and reveals memoriza</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-95857  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -57,6 +225,27 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="rolgal: robust learning for cvr prediction via guardrail-guided labeling  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15876" target="_blank" rel="noopener noreferrer">RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling</a></h3>
+  
+  <p class="authors">Xiaoli Gao, Qiuping Xu, Amir Roshankar, Rong Jin</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Modern ads ranking systems update models daily or hourly to track shifting user behavior. However, continual training exposes CVR prediction to heterogeneous and non-stationary label noise from accidental clicks, delayed attribution, and system artifacts. Such noisy updates can overwrite stable user preference patterns, leading to catastrophic forgetting. We introduce RoLGaL (Robust Learning with Guardrail-Guided Labeling), a framework for robust continual CVR training. RoLGaL combines label diffusion, guardrail-guided correction, and a multi-head auxiliary architecture to construct adjusted labels for auxiliary supervision. Rather than replacing the serving target, RoLGaL applies these adjusted labels solely to an auxiliary task, improving representation robustness while preserving primary-head calibration and adding zero inference latency. On the Criteo Attribution dataset, RoLGaL improves AUC by 0.25% and reduces LogLoss by 0.55%. Under simulated label corruption, it achieves 0.31% and 0.34% AUC lifts at 1% and 5% noise, respectively. In large-scale A/B testing at a leading advertising platform, RoLGaL achieves a statistically significant 0.23% lift in a primary revenue-related </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
   </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection indirect-prompt-injection mcp-security output-handling" data-source="NVD (CVE)" data-text="cve-2026-149091  ">
   <div class="item-meta">
@@ -99,6 +288,48 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="on compressed bitstream collisions in neural image compression  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15741" target="_blank" rel="noopener noreferrer">On Compressed Bitstream Collisions in Neural Image Compression</a></h3>
+  
+  <p class="authors">Jordan Madden, Lhamo Dorje, Xiaohua Li</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Neural Image Compression (NIC) has emerged as a promising alternative to traditional codecs due to its strong performance. However, the robustness and security of NIC models remain largely underexplored. In this paper, we reveal a previously overlooked vulnerability, bitstream collisions, in which semantically different images are compressed into identical bitstreams. Collision images are generated for the first time using the proposed white-box adversarial attack algorithms, which can mask or swap image patches while preserving the original bitstream. This vulnerability is systematically evaluated by both experiments and mathematical analysis. The results demonstrate that the vulnerability is inherent to all examined NIC models, but not to the conventional JPEG compression method. The implications of this unexpected vulnerability for future NIC applications, especially in security-sensitive scenarios, are also discussed.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse privacy-attacks defense" data-source="arXiv" data-text="what the dom forgets: provenance, relevance, and browser-agent security  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15715" target="_blank" rel="noopener noreferrer">What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security</a></h3>
+  
+  <p class="authors">Hyejun Jeong, Peter Snyder, Yan Zhu, Hamed Haddadi, Ali Shahin Shamsabadi</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Browser agents operate on browsers optimized around human limitations, despite facing very different constraints. Humans need browsers to be fast and highly interactive, and often struggle to make accurate security decisions from the single URL presented in the address bar. As a result, browsers discard enormous amounts of information that is too costly or confusing for human users, including which actors created or edited which elements in the page. The different trade-offs faced by agentic browsers make it practical to track this per-element edit history and use it to make better security and privacy decisions. We propose ProvDOM, an agent-optimized system for improving agentic security in two steps. First, ProvDOM tracks which actors (i.e., script origins) created and edited each element on the page. This is achieved by instrumenting the browser&#39;s execution runtime, and so is transparent to the webpage. Second, a task-conditioned relevance scorer identifies which page content the user&#39;s task needs, so that irrelevant content can be filtered out before it reaches the agent. We then demonstrate that ProvDOM protects against attacks that current systems fail to defend against. We d</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="agent-tool-abuse data-poisoning" data-source="arXiv" data-text="from predicting to deciding:a causal agentic framework for conversational intervention analysis in retail  ">
   <div class="item-meta">
@@ -246,6 +477,27 @@
   <div class="tags">
     <a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="revisiting backdoor evaluation: a joint framework for assessing the stealthiness and cross-domain transferability of backdoor attacks  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15615" target="_blank" rel="noopener noreferrer">Revisiting Backdoor Evaluation: A Joint Framework for Assessing the Stealthiness and Cross-Domain Transferability of Backdoor Attacks</a></h3>
+  
+  <p class="authors">Le Yang, Dongru Wu, Huajie Chen, Chenhao Lin, Yang Zhang, Qian Wang, Chao Shen</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Backdoor attacks threaten deep neural networks by inducing targeted misclassifications while preserving benign performance. As defenses against such attacks advance, extensive research has focused on detection stealthiness, while recent work has moved beyond the training distribution to examine cross-domain transferability. However, existing studies typically evaluate these two dimensions in isolation and thus cannot reliably capture practical backdoor risks under natural distribution shifts, which commonly occur in real-world deployments. To address this limitation, we propose a unified three-stage framework that jointly assesses backdoor stealthiness and transferability. Specifically, it first verifies backdoor formation in the source domain, then evaluates stealthiness using diverse backdoor detectors, and finally measures cross-domain transferability on target-domain inputs with the trained model and trigger held fixed. We further introduce the Joint Stealthiness--Transferability Score (JSTS) to summarize joint performance. Our experiments across two natural distribution shifts, eight backdoor attacks, and three neural network architectures show that greater stealthiness does n</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="geohyper: a geometry-constrained hypernetwork for context-conditioned lora generation in multimodal jailbreak defense  ">
   <div class="item-meta">
@@ -1003,6 +1255,27 @@
     <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     
   </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse red-teaming" data-source="arXiv" data-text="sink-scoped control and recovery for llm agents under indirect prompt injection  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-07</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15592" target="_blank" rel="noopener noreferrer">Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection</a></h3>
+  
+  <p class="authors">Geonwoo Kim, Taehyeon Yun, Dongho Kim, Yuji Lim, Moohong Min</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Indirect prompt injection can redirect tool-using LLM agents toward unintended execution targets. Blocking unsafe actions may prevent misuse but also disrupt legitimate tasks, while trusted targets need not be task-correct. We present sink-scoped provenance-aware minting, a runtime that checks authority-bearing tool arguments and recovers rejected values through trusted-reference resolution or candidate-based state matching, without an external judge LLM. We evaluate the approach using ScopeBench, a controlled benchmark with simulated tools that separates fixed-action replay (SinkPoison) from live recovery under varying trusted-source conditions (RecoveryBoundary). Across five planners in SinkPoison, minting with recovery achieves 100.0% clean and attacked utility with 0.0% unsafe execution under supplied trusted mappings, whereas blocking-only policies eliminate task completion. In the three-planner live comparison, resolver access enables complete attacked utility, while state matching can select wrong but trusted targets despite zero malicious-target execution. In the evaluated no-source condition, execution is withheld at a clean-utility cost. These findings highlight the need </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
 </article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="cloak: acoustic jailbreak beats test-time defenses in large audio-language models  ">
   <div class="item-meta">
     <span class="badge kind-paper">논문</span>
@@ -1611,6 +1884,90 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139248  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    
+    <span class="src">NVD (CVE)</span>
+    <time>2026-11-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139248" target="_blank" rel="noopener noreferrer">CVE-2026-139248</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: octeontx2: Fix use-after-free of qos node in delete path hash_del_rcu() only unlinks the node; a reader that already holds the bucket iterator still uses the node. The immediate kfree() has no grace period, so a concurrent transmit on a socket whose skb priority carries the deleted classid reads node-&gt;classid / node-&gt;qid from freed memory (use-after-free in the softirq transmit path). Fix this by calling synchronize_net() before the node is freed, as mlx5e does. Found during a static-analysis-assisted audit: candidate sites were surfaced by a Coccinelle rule, and the reader/writer paths were confirmed by LLM-assisted (GLM-5.3) code inspection. The issue was not observed at runtime; it is identified by code inspection only.</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139218  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.8</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-11-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139218" target="_blank" rel="noopener noreferrer">CVE-2026-139218</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: tipc: fix use-after-free of broadcast reception link at node release When the last reference to a tipc_node is dropped, the node itself is deferred to the RCU callback tipc_node_free(), but the nested broadcast reception link, n-&gt;bc_entry.link, is kfree()d synchronously in tipc_node_kref_release(), before call_rcu(), and the pointer is never cleared. Readers that obtained the node from node_list and then dereference bc_entry.link deep into the link (tipc_link_name() in tipc_nl_node_reset_link_stats(), bcl-&gt;name/stats in tipc_nl_add_bc_link() on the link dump path) therefore touch freed memory although the enclosing node stays alive for a full grace period. The sibling per-bearer links get &#34;kfree + NULL&#34; under the node write lock in tipc_node_clear_links(); the broadcast entry was missed. The race is reachable through the node cleanup timer: once a peer has been unreachable for NODE_CLEANUP_AFTER (300 s), tipc_node_timeout() -&gt; tipc_node_cleanup() unlinks the node under the write lock, and the final tipc_node_put() at the caller runs outside node_list_lock, so the kfree executes in timer softirq context, concurrentl</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139199  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    
+    <span class="src">NVD (CVE)</span>
+    <time>2026-11-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139199" target="_blank" rel="noopener noreferrer">CVE-2026-139199</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: ceph: fix error handling when the OSD client is stopping in ceph_submit_write() When ceph_inc_osd_stopping_blocker() fails, ceph_submit_write() redirties and unlocks the folios remaining in ceph_wbc-&gt;fbatch. However, none of those folios are locked at this point: locked folios were moved to ceph_wbc-&gt;pages[] and removed from the fbatch by ceph_process_folio_batch(). Unlocking them triggers VM_BUG_ON_FOLIO(!folio_test_locked(folio)) in folio_unlock(), or unlocks a folio locked by another task. This error path also returns -EIO without fully cleaning up the folios in ceph_wbc-&gt;pages[]: their references are never dropped, fscrypt bounce pages are never freed, the writeback congestion count is never decremented, and the pages array is leaked. ceph_wbc-&gt;locked_pages is also left non-zero, so ceph_writepages_start() loops back around and hits BUG_ON(ceph_wbc.locked_pages). Leave the fbatch folios alone, as ceph_writepages_start() drops their references when releasing the batch, and unwind ceph_wbc-&gt;pages[] the same way writepages_finish() would have. Abort writeback in ceph_writepages_start() instead of continuing, match</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139185  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    
+    <span class="src">NVD (CVE)</span>
+    <time>2026-11-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139185" target="_blank" rel="noopener noreferrer">CVE-2026-139185</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: net: atlantic: Unregister before clearing RXNFC rules aq_pci_remove() clears the driver&#39;s RXNFC rule list before unregistering the netdevice. Until unregister_netdev() returns, ethtool operations can still call aq_get_rxnfc_rule(), aq_get_rxnfc_all_rules(), aq_add_rxnfc_rule(), or aq_del_rxnfc_rule(). Those paths traverse the same unlocked hlist that aq_clear_rxnfc_all_rules() is mutating and freeing. The race is reachable by issuing RXNFC ethtool commands concurrently with PCI device removal or driver unbind. A reader can dereference a node that has just been freed, and two writers can corrupt the list or free the same rule more than once, causing KASAN reports, list corruption, or a kernel panic. Reverse the removal order: unregister the netdevice first, then clear the RXNFC rules. After unregister_netdev() returns, ethtool can no longer enter the driver, while the PCI device is still available for the rule-clearing routine to issue hardware commands. Found during a static-analysis-assisted audit: candidate sites were surfaced by a Coccinelle rule, and the reader/writer paths were confirmed by LLM-assisted (GLM-5</p></details>
+  
+  <div class="tags">
+    
+    
   </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139099  ">
   <div class="item-meta">
@@ -3152,7 +3509,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-10 15:08 UTC · 사이트 빌드: 2026-12-10 15:08 UTC</p>
+    <p>마지막 수집: 2026-12-11 10:55 UTC · 사이트 빌드: 2026-12-11 10:55 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
