@@ -31,13 +31,223 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (60)</option><option value="prompt-injection">프롬프트 인젝션 (48)</option><option value="agent-tool-abuse">에이전트·도구 악용 (26)</option><option value="red-teaming">레드티밍·평가 (26)</option><option value="mcp-security">MCP 보안 (16)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (15)</option><option value="jailbreak">탈옥(Jailbreak) (11)</option><option value="data-poisoning">데이터·모델 포이즈닝 (10)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (8)</option><option value="privacy-attacks">프라이버시 공격 (5)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="NVD (CVE)">NVD (CVE) (83)</option><option value="arXiv">arXiv (72)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (69)</option><option value="prompt-injection">프롬프트 인젝션 (53)</option><option value="red-teaming">레드티밍·평가 (31)</option><option value="agent-tool-abuse">에이전트·도구 악용 (27)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (16)</option><option value="mcp-security">MCP 보안 (16)</option><option value="jailbreak">탈옥(Jailbreak) (15)</option><option value="data-poisoning">데이터·모델 포이즈닝 (11)</option><option value="privacy-attacks">프라이버시 공격 (10)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (9)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option><option value="adversarial-examples">적대적 예제 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (84)</option><option value="NVD (CVE)">NVD (CVE) (83)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-149833  ">
+<article class="item" data-kind="paper" data-tags="data-poisoning" data-source="arXiv" data-text="sstc: towards a fundamental understanding of sample-specific and sample-agnostic triggers in backdoor attacks  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.19015" target="_blank" rel="noopener noreferrer">SSTC: Towards a Fundamental Understanding of Sample-Specific and Sample-Agnostic Triggers in Backdoor Attacks</a></h3>
+  
+  <p class="authors">Jianyao Yin, Luca Arnaboldi, Pascal Berrang, Mark Ryan</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Existing backdoor attack evaluation paradigms primarily analyze the relationship among attack success rate, poisoning rate, and perturbation intensity, while largely overlooking the sample-specificity of triggers. Neglecting this factor can render comparisons between attacks incomplete and potentially misleading, since differences in input-dependent behavior which influence the learnability of backdoor attacks remain unaccounted for. In this paper, we argue that a principled metric for measuring sample-specificity is necessary to enable fair and comprehensive evaluation. We first establish a universal representation of the poison sample generation process and theoretically demonstrate that sample-specificity arises exclusively from its nonlinear components. Based on this structural insight, we propose a dual-model evaluation framework, termed Sample-Specific Trigger Complexity (SSTC), which quantifies sample-specificity and supports ordinal comparison across attacks. The SSTC evaluation framework can measure any valid poison sample generation process, including both white-box and black-box ones. It can also exclude all known confounding factors when performing the measurement, incl</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks red-teaming" data-source="arXiv" data-text="the scar of rl: membership inference attack for reasoning models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18954" target="_blank" rel="noopener noreferrer">The Scar of RL: Membership Inference Attack for Reasoning Models</a></h3>
+  
+  <p class="authors">Ilia Mahrooghi, Emmanuel Abbe, Antoine Bosselut</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Reinforcement learning (RL) is a critical post-training stage of frontier reasoning models. However, the prompts used during RL training are rarely disclosed, making it difficult to determine whether benchmark questions used to evaluate post-trained models were included during RL training, which would bias downstream evaluations. Existing membership inference attacks, developed primarily for pretraining and supervised fine-tuning, typically exploit reduced loss on observed target sequences. However, this principle does not translate directly to RL, where training optimizes rewards over model-generated trajectories rather than computing loss on fixed ground-truth sequences. To adapt membership inference to the RL regime, we examine how RL training leaves traces in generated outputs rather than loss values. We find that RL prompt exposure can leave complementary signals in the model&#39;s generated outputs, such as higher confidence in sampled continuations, more consistent solution paths and final answers, more saturated verifier outcomes, and reduced variance across independent rollouts. However, because the magnitude of these signatures varies substantially across model and tasks, no </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense red-teaming" data-source="arXiv" data-text="text preprocessing for red teaming of large language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18946" target="_blank" rel="noopener noreferrer">Text Preprocessing for Red Teaming of Large Language Models</a></h3>
+  
+  <p class="authors">Erion Çano, Ivan Habernal</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The growing popularity of LLMs (Large Language Models) comes with additional safety, security, and ethical risks because of potential misuses. Jailbreak attacks based on prompt optimizations or encryption transformations are able to obfuscate the malicious intentions of the adversary queries and retrieve unsafe responses from the models, reaching high success rates. In this work, we perform LLM red teaming by exploring attacks based on simple text preprocessing operations which are very common in computational linguistics. They preserve both prompt and output readability, contrary to more complex attack methods such as those that encipher prompt transformations which render the adversary queries and the model responses unreadable for the humans. We stack the preprocessing steps one after another and direct them to the LLMs in the form of a decoding task. Our attacks reach success rates between 0.119 and 0.599, indicating that this strategy is comparable to those of similar studies. On the other hand, unlike the similar attacks, it preserves human readability of both prompts and model responses which enables drawing extra insights. Furthermore, our attacks are harder to detect, simp</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection jailbreak system-prompt-leakage data-exfiltration privacy-attacks defense red-teaming" data-source="arXiv" data-text="argox: a framework for securing large language models from model inversion attacks  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18849" target="_blank" rel="noopener noreferrer">Argox: A Framework for Securing Large Language Models from Model Inversion Attacks</a></h3>
+  
+  <p class="authors">Mansi Krishnakant Modi, Robert Hortua Leal, Maryam Tanha, Hamed Jelodar, Sajjad Dadkhah</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language models are increasingly vulnerable to privacy attacks at inference time, including model inversion, training data extraction, and prompt injection. Prior research on privacy attacks against LLMs has largely emphasized improving attack success, while practical defenses for deployed models remain limited. Existing mitigation approaches mainly rely on training-time techniques such as differential privacy, data filtering, or unlearning, which are often infeasible for proprietary or already deployed systems. This leaves a critical gap in real-world protection, as no unified inference-time framework currently detects privacy leakage by jointly monitoring multiple signals during generation. This paper presents Argox, an opensource framework for real-time protection of LLMs through a multi-evaluator council architecture that intercepts and classifies incoming prompts before they reach the target model. The system dispatches each prompt to a heterogeneous council of five independently trained LLMs, which return structured threat assessments that are aggregated through an adaptive consensus mechanism. When inter-model disagreement is high, the system applies outlier-robust fil</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/system-prompt-leakage.html">시스템 프롬프트 유출</a><a class="tag" href="techniques/data-exfiltration.html">데이터 유출(Exfiltration)</a><a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Improper Output Handling">LLM05</span><span class="tag owasp" title="System Prompt Leakage">LLM07</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection defense" data-source="arXiv" data-text="automated brand impersonation detection through proactive domain discovery and ai-assisted classification  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18826" target="_blank" rel="noopener noreferrer">Automated Brand Impersonation Detection through Proactive Domain Discovery and AI-Assisted Classification</a></h3>
+  
+  <p class="authors">Bence Korpa, Gergely Zsolt Kovács, Richard A. Dubniczky</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Phishing sites that impersonate a brand are often overlooked by traditional phishing detection. We present a pipeline that protects a single brand, from domain discovery to analyst review. A CatBoost classifier screens the domains of newly issued certificates in Certificate Transparency logs. Suspicious domains enter a watchlist that is re-crawled on a falloff schedule, so a domain parked behind harmless content is checked again when it changes. Each new version of a page is classified by a local logo detector and two multimodal LLMs that read both the screenshot and the HTML source. We evaluate the classifier on 3{,}324 pages, including 557 LLM-generated clones of the brand&#39;s homepage, 900 clones that an attacker modified with prompt injection to evade detection, and real pages labelled by analysts. Our results show 97.6% combined accuracy in adversarial conditions. The LLMs are easy to mislead: a single banner presenting the page as an authorized security exercise reduced the best model&#39;s detection from 97% to 4%. Our system detects 99.5% of the synthetic clones, 97.6% of the adversarial clones and all real phishing pages, with no false positives on curated legitimate pages and 1</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection jailbreak defense" data-source="arXiv" data-text="no words needed: automated semantic prompt injection via text-free images  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18611" target="_blank" rel="noopener noreferrer">No Words Needed: Automated Semantic Prompt Injection via Text-Free Images</a></h3>
+  
+  <p class="authors">Chih Yang, Jia-Hong Wang, Jiahao Peng, Yu-Lin Tsai, Chia-Mu Yu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Input guardrails for multimodal large language models (MLLMs) mostly look for harmful intent that is written: in the prompt, in text rendered into an image, or in a caption derived from it. We study what happens when the intent is depicted instead. Semantic Prompt Injection (SPI), an automated black-box attack, draws a malicious coding objective as a text-free procedural diagram of icons and arrows and sends it with an empty text prompt. Unguarded, SPI is weak. On 24 HarmBench cyber-intrusion behaviors and six commercial MLLMs, it succeeds on 11.1% of behavior--victim pairs in our archived run, and all 16 of these successes pass execution tests. Over three replications at a 30-query budget, it reaches 10.6%, several times below text jailbreaks, mostly because the victims misread the diagrams. However, attack success rate (ASR) alone misranks attacks once a guard is deployed, since an attacker needs success and evasion on the same input. We therefore measure \emph{guarded} success per input. On HarmBench and RMCBench, TAP falls from 74% to 17% behind WildGuard and to 10% behind a layered guard stack, whereas SPI keeps 28% behind both. Behind the layered stack, this is the most of al</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection agent-tool-abuse privacy-attacks red-teaming" data-source="arXiv" data-text="refcompiler: compiling declarative specifications over opaque data references for tool-augmented llm agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18054" target="_blank" rel="noopener noreferrer">RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents</a></h3>
+  
+  <p class="authors">Xiangcheng Zhan, Zile Chen</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Tool-augmented large language model (LLM) agents increasingly query structured tabular databases to generate interactive visualizations and analytical reports. However, achieving faithful data-bound artifact synthesis remains difficult because existing pipelines either copy raw tables through the token stream or execute unconstrained code in privileged containers. We propose RefCompiler, a reference-mediated compilation framework that enables exact, sandbox-free artifact synthesis over opaque data handles at constant prompt complexity in row count. Specifically, tool outputs remain in a session-scoped store behind unguessable handles exposing only compact column-schema digests, while the model authors declarative specifications and derivations in a total columnar language. An in-process compiler resolves authoring errors via privacy-preserving source-mapped diagnostics and lowers verified specifications one-way into target renderers without returning cell payloads to the model. Across multi-domain benchmarks and four LLM tiers, RefCompiler attains 97.9% exact numerical fidelity with zero transcription drift, cuts context tokens by up to 99.3%, and prevents cell-level prompt injecti</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="back to reverse-time dynamics: quantifying intrinsic text-conditioned jailbreak sensitivity in text-to-image generative models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18001" target="_blank" rel="noopener noreferrer">Back to Reverse-Time Dynamics: Quantifying Intrinsic Text-Conditioned Jailbreak Sensitivity in Text-to-Image Generative Models</a></h3>
+  
+  <p class="authors">Yuhan Lyu, Lu Yu, Shuofeng Liu, Shijie Zhang, Guangdong Bai</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Text-to-image (T2I) models remain vulnerable to jailbreak attacks despite increasingly sophisticated safeguards. This persistence suggests that jailbreak sensitivity is likely to be inherently tied to the generative process shared across T2I models. Existing studies mainly focus on designing adversarial prompts and safeguard mechanisms, but the role of the generative process in this persistent vulnerability remains underexplored. In this work, we investigate, from an analytical perspective, how text-conditioning perturbations propagate through reverse-time generative dynamics and influence jailbreak-risk sensitivity. We formulate T2I models within a unified continuous-time framework and introduce Local Jailbreak Sensitivity (LJS), which quantifies the first-order sensitivity of a differentiable surrogate for expected jailbreak risk to text-conditioning perturbations. We establish two-sided bounds on LJS, identifying sufficient conditions for non-vanishing sensitivity and characterizing how safeguard regularity and an intrinsic drift amplification factor constrain jailbreak sensitivity through reverse-time latent transport. These bounds provide a dynamics-based characterization of j</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection defense" data-source="arXiv" data-text="toast: requirement compilation and trusted refinement against prompt injection  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-11</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.17952" target="_blank" rel="noopener noreferrer">TOAST: Requirement Compilation and Trusted Refinement against Prompt Injection</a></h3>
+  
+  <p class="authors">Ruofan Liu, Yun Lin, Jin Song Dong</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Indirect prompt injection (IPI) hijacks LLM-based tool-calling agents through instructions hidden in tool outputs. System-level defenses enforce security outside the model, but decide which data may affect the run in coarse or uncertain ways. Plan-based and policy-based defenses fix the plan or the rules before any data is read, so they block the values and steps that data-dependent tasks need. Alignment-based defenses let the run change, but rely on a model that reads the attacker&#39;s text to decide whether each call fits the task. We propose TOAST, which reformulates IPI defense as online trust inference over a compiled security requirement. It builds on two insights. Trust follows who can write the data rather than what it says, and the user request fixes the preconditions of its actions before the values are known. (i) Requirement compilation turns the request, before any tool output is read, into a security requirement in a domain-specific language. (ii) Trust propagation infers the trust of each part of a tool output from the tool spec, and lets only trusted parts refine the requirement. (iii) A security harness checks every state-changing call against the current requirement a</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks defense red-teaming" data-source="arXiv" data-text="p4ms: privacy measurements for multistage and multimodal models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.17696" target="_blank" rel="noopener noreferrer">P4Ms: Privacy Measurements for Multistage and Multimodal Models</a></h3>
+  
+  <p class="authors">Bartłomiej Marek, Antoni Kowalczuk, Om Thakkar, Adam Dziedzic, Franziska Boenisch</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large Multimodal Models (LMMs) are commonly trained in several distinct stages, integrating data from diverse modalities. While privacy risks are well studied for unimodal, pre-trained Large Language Models (LLMs), there is a lack of similar analyses for the complex multistage, multimodal training pipelines of modern LMMs. To bridge this gap, we introduce Privacy Measurements for Multistage and Multimodal Models (P4Ms), a benchmark dataset with synthetic PII spanning five training stages and three modalities. We adapt a state-of-the-art membership inference attack and propose a framework for measuring privacy risk across the training pipeline. With this framework, we perform the first empirical privacy audit across training stages and modalities on 158 LMMs trained with P4Ms. We find that privacy risks vary across these dimensions, with the final multimodal adaptation and the vision and speech modalities contributing most to overall leakage. In the cross-modal setup, we find asymmetric leakage, with visual queries exposing speech training data more than the reverse. We then measure whether LMMs can recall and expose PII from training data using greedy extraction. We extract up to 4</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-149833  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -57,6 +267,27 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks defense" data-source="arXiv" data-text="mix once, learn together: budgeted latent mixing for one-shot federated learning  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.17569" target="_blank" rel="noopener noreferrer">Mix Once, Learn Together: Budgeted Latent Mixing for One-Shot Federated Learning</a></h3>
+  
+  <p class="authors">Ripu Daman Singh Bankawat, Bikash Santra</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>One-shot federated learning aggregates client information in a single communication round. Compact feature summaries reduce transmission costs but may omit information useful for classification. We propose FedLatMix, a generator-free framework combining budgeted latent mixing with knowledge distillation. Clients train affine classifiers on normalized frozen-encoder features and transmit sampled feature midpoints with classifier parameters. The server generates source-client soft targets and trains a global classifier through confidence-weighted distillation, without public proxy data or synthetic-example optimization. Across six datasets, three CNN encoders, and three heterogeneity levels, FedLatMix achieves the highest mean accuracy in 48 of 54 settings against three statistical baselines. On CIFAR-100 with ResNet-18 under severe heterogeneity, it reaches 67.17%, exceeding the strongest of these baselines by 10.59 percentage points. Controlled comparisons show that randomized interpolation approaches unmixed-transfer accuracy, while fixed midpoints reduce measured information leakage at an accuracy cost. Non-private FedLatMix remains vulnerable to membership inference; optional di</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="membrane intelligence | heart qc and diwer: architecture level hallucination control through deterministic governance, evidence reasoning, and auditable large language models  ">
   <div class="item-meta">
@@ -305,6 +536,27 @@
   
   
   <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Neural Image Compression (NIC) has emerged as a promising alternative to traditional codecs due to its strong performance. However, the robustness and security of NIC models remain largely underexplored. In this paper, we reveal a previously overlooked vulnerability, bitstream collisions, in which semantically different images are compressed into identical bitstreams. Collision images are generated for the first time using the proposed white-box adversarial attack algorithms, which can mask or swap image patches while preserving the original bitstream. This vulnerability is systematically evaluated by both experiments and mathematical analysis. The results demonstrate that the vulnerability is inherent to all examined NIC models, but not to the conventional JPEG compression method. The implications of this unexpected vulnerability for future NIC applications, especially in security-sensitive scenarios, are also discussed.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="scaling engineering judgment at roblox: building safe autonomy into ai code review  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.17494" target="_blank" rel="noopener noreferrer">Scaling Engineering Judgment at Roblox: Building Safe Autonomy into AI Code Review</a></h3>
+  
+  <p class="authors">Kushan Mehta, Andrew Swerdlow, Sepideh Setayeshfar, David Rahn</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>AI coding agents are making software dramatically cheaper and faster to write, shifting the engineering bottleneck from generating changes to knowing which ones to trust. That challenge is especially acute at Roblox&#39;s scale, where every change ships toward a live platform serving 138 million daily active users, millions of creators, and infrastructure moving over 18 trillion messages a day. To meet that challenge, we built our AI code review agent as a platform that lets every team encode its own standards and risk boundaries, scaling their engineering judgment to every pull request. It has since reviewed more than 400,000 pull requests spanning more than 350 million lines of code, and it now performs over 30,000 reviews every week across thousands of repositories. Engineers act on 73% of its findings, 91% of its clean sign-offs hold up, and it has autonomously landed more than 15,000 pull requests under engineer-defined guardrails. In this paper, we share what we learned along the way: how we measure review judgment rigorously, adapt an AI reviewer across diverse codebases, separate code correctness from blast radius to govern autonomous merges safely, and engineer the serving sta</p></details>
   
   <div class="tags">
     <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
@@ -3530,7 +3782,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-14 01:05 UTC · 사이트 빌드: 2026-12-14 01:05 UTC</p>
+    <p>마지막 수집: 2026-12-14 09:32 UTC · 사이트 빌드: 2026-12-14 09:32 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
