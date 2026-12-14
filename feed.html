@@ -32,7 +32,7 @@
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
   <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (60)</option><option value="prompt-injection">프롬프트 인젝션 (48)</option><option value="agent-tool-abuse">에이전트·도구 악용 (26)</option><option value="red-teaming">레드티밍·평가 (26)</option><option value="mcp-security">MCP 보안 (16)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (15)</option><option value="jailbreak">탈옥(Jailbreak) (11)</option><option value="data-poisoning">데이터·모델 포이즈닝 (10)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (8)</option><option value="privacy-attacks">프라이버시 공격 (5)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="NVD (CVE)">NVD (CVE) (82)</option><option value="arXiv">arXiv (72)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="NVD (CVE)">NVD (CVE) (83)</option><option value="arXiv">arXiv (72)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
@@ -1885,6 +1885,27 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139437  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    
+    <span class="src">NVD (CVE)</span>
+    <time>2026-11-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139437" target="_blank" rel="noopener noreferrer">CVE-2026-139437</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: block: take i_rwsem for the direct I/O write fallback Commit c0e473a0d226 (&#34;block: fix race between set_blocksize and read paths&#34;) closed a race between set_blocksize() and block device I/O: with large sector size support, set_blocksize() can change i_blkbits and the mapping&#39;s minimum folio order while a concurrent reader still holds a folio of the old, smaller order, leading to crashes. In particular, it made blkdev_write_iter() wrap buffered writes in inode_lock_shared(). However, the direct I/O fallback path was missed in that conversion. blkdev_write_iter() passes blkdev_buffered_write() as an argument to direct_write_fallback() with no lock held. A direct write that completes only partially then finishes as a buffered write with no protection. This can cause a BUG by racing partial direct writes against ioctl(BLKBSZSET). Writer threads issue O_DIRECT pwritev() with a two-segment iovec whose second segment is an unreadable PROT_NONE mapping. The direct path then writes the first segment, fails to pin the second, and returns short, entering the fallback. A second thread keeps toggling the second segment&#39;s protec</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139248  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -3509,7 +3530,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-13 09:07 UTC · 사이트 빌드: 2026-12-13 09:07 UTC</p>
+    <p>마지막 수집: 2026-12-14 01:05 UTC · 사이트 빌드: 2026-12-14 01:05 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
