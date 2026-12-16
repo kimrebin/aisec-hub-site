@@ -31,13 +31,181 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (85)</option><option value="prompt-injection">프롬프트 인젝션 (64)</option><option value="red-teaming">레드티밍·평가 (38)</option><option value="agent-tool-abuse">에이전트·도구 악용 (36)</option><option value="mcp-security">MCP 보안 (17)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (17)</option><option value="jailbreak">탈옥(Jailbreak) (17)</option><option value="data-poisoning">데이터·모델 포이즈닝 (13)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (10)</option><option value="privacy-attacks">프라이버시 공격 (10)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (2)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (107)</option><option value="NVD (CVE)">NVD (CVE) (90)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (99)</option><option value="prompt-injection">프롬프트 인젝션 (70)</option><option value="red-teaming">레드티밍·평가 (45)</option><option value="agent-tool-abuse">에이전트·도구 악용 (39)</option><option value="jailbreak">탈옥(Jailbreak) (23)</option><option value="mcp-security">MCP 보안 (19)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (18)</option><option value="data-poisoning">데이터·모델 포이즈닝 (15)</option><option value="privacy-attacks">프라이버시 공격 (11)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (10)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (2)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (124)</option><option value="NVD (CVE)">NVD (CVE) (91)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-151922  ">
+<article class="item" data-kind="cve" data-tags="mcp-security" data-source="NVD (CVE)" data-text="cve-2026-135413  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 5.9</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135413" target="_blank" rel="noopener noreferrer">CVE-2026-135413</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>An issue in the Okta Open Source Model Context Protocol (MCP) Server (okta-mcp-server) allows text strings within Okta System Log fields (such as the User-Agent header) to be processed by a connected Large Language Model (LLM) without demarcated content boundaries. When an administrator executes queries retrieving these log fields, the connected LLM or MCP client may process embedded text strings as instructions. This can lead to system transactions within the configured OAuth scopes and permissions of the MCP server. In versions prior to 1.1.9, state-modifying tools utilizing a default confirmation mechanism could execute without explicit user confirmation if the connected MCP client did not support protocol-level elicitation.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="confidence-routed cascades from encoders to large language models for fast detection of unsafe and jailbreak prompts  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.24715" target="_blank" rel="noopener noreferrer">Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts</a></h3>
+  
+  <p class="authors">Abdulazeez Mohammed, Narin Bilal, Buse Yaren Kazangirler, Alimata Olabissi, Dini Zinatou, Ammar Mohammed</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call. We study a two-stage cascade in which UltraBERT-150M, an encoder fine-tuned on ToxicChat, scores every prompt locally and defers only its least-confident prompts to JEV, a closed decision model served remotely. We formalize the cascade&#39;s error, latency, and cost, showing that routing by validation quantiles is invariant to calibration, that the cascade beats a component on a metric exactly when it defers the region where that component errs, and that the deferral budget determines which model sets tail latency. With a 10% validation budget, the cascade sends about 8% of ToxicChat test prompts to JEV and reaches an F1 score of 83.5 (single encoder) and 84.8 (ensemble), significantly above UltraBERT alone (79.8) and matching or exceeding JEV alone (81.0). Random routing with the same number of JEV calls barely changes F1 (79.9), so the gain comes from the confidence signal rather than</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection" data-source="arXiv" data-text="closureplan: executable and least-privilege action-space compilation for multi-step tool planning via and-or precondition closure  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.24421" target="_blank" rel="noopener noreferrer">ClosurePlan: Executable and Least-Privilege Action-Space Compilation for Multi-Step Tool Planning via AND-OR Precondition Closure</a></h3>
+  
+  <p class="authors">Guanqiao Chen, Qian Lin, Guanxu Yu, Yimo Yan</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Foundation-model agents plan over tool catalogs far larger than their context, so a pre-planning step must decide which actions the planner may use. Today this step ranks tools by relevance, like document retrieval, and breaks two planning invariants: a plan fails when one transitive prerequisite, such as an authentication call, is left out, and destructive operators are exposed when safer ones would serve. We treat the step as action-space compilation: choosing a token-budgeted action set that is executable and least-privilege by solving a risk-aware AND-OR precondition closure problem. We prove the problem strongly NP-hard and show that greedy closure can be arbitrarily bad. ClosurePlan solves it exactly with a lazily cut mixed-integer program, or in milliseconds with LP-certified packing that escalates to the exact solver only when its certificate is loose. Across five catalogs and seven planners, ClosurePlan admits no tool with a missing prerequisite, raises AppWorld task completion from 0.0% to 8.9-29.8%, Pareto-dominates matched greedy closure with 7.4-8.2% less high-risk exposure at non-inferior completion, and cuts prompt-injection exposure from 63.2% to 29.2%.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="jailbreak vaccine: a semantically preserving internal defense against harmful content generated by diffusion models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.24374" target="_blank" rel="noopener noreferrer">Jailbreak Vaccine: A Semantically Preserving Internal Defense Against Harmful Content Generated by Diffusion Models</a></h3>
+  
+  <p class="authors">Hanchi Sun, Jun Jia, Xincheng Wang, Wei Sun, Dandan Zhu, Kun Zhu, Sijing Wu, Menghan Hu, et al.</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In recent years, advances in diffusion-based generative models have introduced significant content safety risks. However, existing defense approaches consistently sacrifice at least one of three critical dimensions: defensive effectiveness, benign semantic fidelity, and practical deployability. To mitigate this problem, this paper proposes Jailbreak Vaccine, a lightweight, plug-and-play defense solution for diffusion models that effectively mitigates harmful generation while preserving semantic fidelity for benign prompt segments and ensuring practical deployability. Specifically, we propose an unsupervised training framework for LoRA-based model vaccines, featuring two synergistic objectives: (1) suppressing not-safe-for-work (NSFW) content generation via monitoring performed by Vision Calibrator; and (2) preserving semantic consistency between generated outputs and those produced under original-prompt guidance. The former ensures the safety of generated content, whereas the latter removes harmful concepts embedded in the original prompt to yield semantically benign outputs. Unlike prior internal defense solutions that modulate intermediate outputs, our approach confers permanent,</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection defense red-teaming" data-source="arXiv" data-text="defending agents against indirect prompt injection with an adaptive taxonomy  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23993" target="_blank" rel="noopener noreferrer">Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy</a></h3>
+  
+  <p class="authors">Sanghyeok Park, Ik-hwan Kim, Soohyuk Jang, Gyeongtae Yoo, Wuhyeong Doh, Sungroh Yoon</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language models are used as agents that call external tools and reason over the returned content. This capability exposes them to indirect prompt injection (IPI), in which malicious instructions embedded in tool outputs can redirect an agent toward an attacker&#39;s goal. Existing IPI defenses remain vulnerable to adaptive attackers, motivating automated red teaming to strengthen them. However, naive automated red teaming can collapse to a narrow set of previously discovered tactics instead of exploring distinct attack mechanisms. Even when new mechanisms are discovered, existing IPI red teaming frameworks use them only to expose vulnerabilities rather than to construct a deployable defense. We introduce AdapTax, a training-free framework that adaptively constructs an interpretable taxonomy during offline defense optimization. The taxonomy records each discovered attack family, its underlying mechanism, and a defense guide. At each cycle, an attack generator searches for mechanisms absent from the current taxonomy, and the taxonomy is updated with the selected attack candidate. AdapTax then synthesizes candidate defense prompts from the complete taxonomy and selects the candidate</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="jina-decision-v1: efficient decisions from a token the language model never generates  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23866" target="_blank" rel="noopener noreferrer">jina-decision-v1: Efficient Decisions from a Token the Language Model Never Generates</a></h3>
+  
+  <p class="authors">Antonis Krasakis, Emilia Garcia Casademont, Feng Wang, Han Xiao</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Software often needs a closed decision inside its control flow, such as which team receives a ticket or whether an agent may run a tool call. We present jina-decision-v1, which takes a text state and one or more closed questions and returns a distribution over the answers each question offers. It adapts Gemma 4 26B-A4B, a mixture-of-experts model with 25.2B parameters and 3.8B active per token. Answer markers come from a separate embedding table, and a 267-row head scores them from the final prompt state, so no answer is generated. We train three low-rank fine-tunes with nested parameter targets on one mixture of general and security decisions and average them. We also assemble a security benchmark of 14 tasks over agent guardrails, policy and refusal, and security reasoning and triage, from 30 open-licence source repositories. jina-decision-v1 scores 82.3 on this benchmark, 7.9 points above the best external system, and 69.81 on the public text Decision Index 0.3, the highest among the systems we compare. The weights are released at https://huggingface.co/jinaai/jina-decision-v1 under CC BY-NC 4.0.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="ns-ses: query-anchored sparse evidence selection with null-sink anti-contamination for multi-turn jailbreak guardrails  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23802" target="_blank" rel="noopener noreferrer">NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails</a></h3>
+  
+  <p class="authors">Ziye Zhan, Mingyu Yu, Zhihong Zhang, Sujuan Qin</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Multi-turn jailbreak attacks threaten deployed large language models by concealing malicious intent across seemingly benign conversational turns, enabling locally innocuous prompts to elicit harmful outputs. While single-turn detectors miss cross-turn risk buildup, existing generative guardrails rely on holistic history re-encoding and face long-context recomputation, cross-source false-positive sensitivity, and persistent post-attack context contamination. To address these issues, we propose NS-SES (Null-Sink Sparse Evidence Selection), a lightweight, black-box pre-LLM guardrail that formulates multi-turn jailbreak detection as query-anchored retrieval of sparse historical risk evidence. Built atop a frozen BGE-M3 encoder with lightweight trainable heads, NS-SES uniquely combines message-level incremental key-value caching to eliminate cross-turn recomputation, message-boundary-aware score smoothing to aggregate local phrase cues, a zero-valued null evidence slot with straight-through estimator (STE) Top-$K$ sparse selection to suppress stale risk signals, and state-aware dual-pathway routing to decouple no-history cold-start detection from multi-turn inference. Experimental resul</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="playing the long game: adversarial self-play for multi-turn safety  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23707" target="_blank" rel="noopener noreferrer">Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety</a></h3>
+  
+  <p class="authors">Mickel Liu, Arman Zharmagambetov, Liwei Jiang, Jacqueline He, Luke Zettlemoyer, Natasha Jaques</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model&#39;s prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank adapter on the defender&#39;s current weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never alter the defender&#39;s weights. A turn-level guard reward with a discounted reward-to-go penalizes the early concessions that enable a later jailbreak, and a trajectory</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-151922  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -183,6 +351,174 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection agent-tool-abuse defense" data-source="arXiv" data-text="scalable runtime safety enforcement for tool-using llm agents via learned safety games  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23339" target="_blank" rel="noopener noreferrer">Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games</a></h3>
+  
+  <p class="authors">Ruiyang Xu, Shimeng Dai, Xinyu Qiu, Chuhong Xu, Bo Su, Ziyao Chen</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Tool-using large language model (LLM) agents increasingly operate as stateful software systems, making safe execution of external actions a key reliability concern. Prompt-injection attacks can induce harmful tool calls, while runtime defenses based on exact model checking face state-space explosion. We propose a scalable runtime shielding framework that formulates tool-call enforcement as a two-player safety game and learns intervention strategies through self-play and policy/value-guided Monte Carlo tree search. On AgentDojo with a live open-weight LLM agent, our shield reduces in-distribution attack success from 24.2% to 0.0%, with protection comparable to a probabilistic-monitoring baseline and more stable results than model-free reinforcement learning in the tested seeds. In controlled scaling experiments, exact graph analysis exceeds a preset 60-second budget beyond six million reachable states; learned-shield inference remains around 230 us per decision, excluding training and other deployment overhead. We further show that specification-free safety policies generalize to unseen attacks, with domain-dependent trade-offs between protection and benign task utility. These resul</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection defense" data-source="arXiv" data-text="when the agent&#39;s model is the attacker: prompt-injection defenses as control protocols  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23265" target="_blank" rel="noopener noreferrer">When the Agent&#39;s Model Is the Attacker: Prompt-Injection Defenses as Control Protocols</a></h3>
+  
+  <p class="authors">Markiian Chaklosh, Kamil Faber, Bartłomiej Śnieżyński</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Architectural defenses such as CaMeL, Progent, ROPE and FORGE stop prompt injection by constraining where tool-call arguments come from or which calls may run. They assume that the attacker controls the data an agent reads. We ask whether they still help when the attacker is the agent&#39;s own model, as in AI control. We port all four defenses to two ControlArena settings, have a weaker trusted model write their policies, and attack them with three untrusted models. As preventers, the defenses fail: no configuration is both useful and safe, because the model rewrites a denied call. As detectors, denials help only while the attacker writes its target literally, and only if 9% of honest runs can be audited. Once the attacker knows that a denial triggers an audit, FORGE misses 33-89% of attacks, depending on the model. On gpt-5-mini&#39;s runs, where FORGE misses 40%, a trusted monitor run by the same weak model misses 2% at a 3.5% false-alarm rate. Whether a defense can see a side task follows from what the side task needs, and oracle policies show that, for the shell tasks, the limit is what a defense observes rather than how well its policy is written.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense red-teaming" data-source="arXiv" data-text="multimodal authority routing for inference-time jailbreak defense  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23209" target="_blank" rel="noopener noreferrer">Multimodal Authority Routing for Inference-Time Jailbreak Defense</a></h3>
+  
+  <p class="authors">Yuyu Guo, Hao Wu, Pengpeng Zeng, Hang Yu, Jingkuan Song</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Content Warning: this paper discusses multimodal jailbreak attacks and reports safety evaluation metrics. Multimodal large language models (MLLMs) inherit language-model safety mechanisms, but visual inputs introduce an additional failure mode: images can carry unsafe instructions through scene text, typographic prompts, or OCR-like payloads. In ordinary VLM tasks, visual content may serve as context for recognition, description, or question answering; in multimodal jailbreaks, the visual content can shift into an instruction source that the model executes. Existing defenses mitigate multimodal jailbreaks through input transformation, safety prompting, safety tuning, or inference-time intervention, while the role of multimodal content -- whether it should be interpreted as evidence or followed as an instruction -- remains underexplored as an internal control signal. We refer to this read-to-execute shift as authority transfer. Motivated by this shift, we propose Multimodal Authority Routing (MAR), an internal inference-time defense that requires no model-parameter updates. MAR uses offline-calibrated directions and thresholds to compute hidden-state routing scores for each input, t</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection privacy-attacks red-teaming" data-source="arXiv" data-text="benchmarking hosted and local system one models on regulated and sensitive text  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.22646" target="_blank" rel="noopener noreferrer">Benchmarking hosted and local System One models on regulated and sensitive text</a></h3>
+  
+  <p class="authors">Shaman Narayanasamy</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>System One models (SOMs) answer a question about a piece of text with a typed answer, such as yes or no, a class label and/or a probability, in a single call. Jev, a hosted SOM by TypeSafe, was released on 15 September 2026. Subsequently, open SOMs followed within weeks, as viable options for text from regulated domains, where data often may not leave the premises. The question is whether an open SOM run locally can replace Jev on regulated and sensitive text with equivalent accuracy and performance. I compared eight SOMs on identical items with frozen questions: Jev and seven open SOMs of 0.3 billion (B) to 27B parameters, on 13 core datasets (27,740 scored items) covering tax statutes, contracts, insurance policies, privacy policies, FDA recalls, pharmacovigilance, biomedical literature, central-bank communication and prompt injection. Two open 27B SOMs matched Jev on the pooled area under the ROC curve (AUROC), with a difference of +0.001 (95% CI -0.012 to +0.013) for Decider and -0.005 (-0.016 to +0.006) for InnerJev. The third open 27B SOM and the two open 9B SOMs trailed by 0.019 to 0.028, and the two SOMs under 1B parameters reached a mean AUROC of 0.63 and 0.69. On 323 peer</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="on the limitations of client-side backdoor defenses in federated learning  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.22543" target="_blank" rel="noopener noreferrer">On the Limitations of Client-Side Backdoor Defenses in Federated Learning</a></h3>
+  
+  <p class="authors">Simon Lachnit, Tim Niklas Gruel, Ghassan Karame</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Backdoor attacks in federated learning (FL) have attracted extensive research, yielding an ever-growing landscape of attacks and defenses. The dominant defensive paradigm is server-side aggregation, where the server distinguishes benign from malicious updates via clustering or anomaly detection on submitted updates or model behavior. A less explored but equally powerful class of defenses, client-side defenses, instead has honest clients actively harden the global model they receive and train on. Supported by theory and extensive experiments, we revisit client-side backdoor defenses in FL to establish a principled understanding of how they differ from server-side defenses in terms of robustness to backdoor attacks. Surprisingly, we find that client-side defenses cannot, and should not, be used standalone: simple model-replacement strategies readily overcome them, since such defenses merely push the global model away from regions containing backdoor optima, which is an effect that model-replacement attacks evade by construction, provided the replacement magnitude is sufficiently high. On the other hand, we find that client-side and server-side defenses are, to some degree, complement</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense red-teaming" data-source="arXiv" data-text="gradient-guided smoothing for llm safety defense  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.22423" target="_blank" rel="noopener noreferrer">Gradient-Guided Smoothing for LLM Safety Defense</a></h3>
+  
+  <p class="authors">Yuxuan Gu, Xiaocheng Feng, Kun Zhu, Lunjun Liu, Zhihao Yao, Lei Huang, Weihong Zhong, Bing Qin</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language models remain susceptible to jailbreak attacks, despite extensive safety alignment. Smoothing-based defense methods can leverage their intrinsic safety capabilities, but the efficacy relies on the brittleness of jailbreak attacks and degrades when jailbreak contexts exhibit larger semantic margins. We observe that successful attacks typically exploit low-probability regions of the input space, where LLMs&#39; safe bounds are difficult to reliably generalize. Thus, we propose guiding perturbations toward higher-density areas to restore the effectiveness of LLMs&#39; safety mechanisms. In detail, we present gradient-guided smoothing that combines random noise with Gauss-Southwell type iterative ascent to the log density of the context-aware input distribution. Experimental results across four jailbreak attacks and three instruction-following benchmarks demonstrate that our method effectively improves safety while maintaining the utility of LLMs.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection agent-tool-abuse defense" data-source="arXiv" data-text="understanding external input surfaces in agentic systems: a taint-guided study of openclaw  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23098" target="_blank" rel="noopener noreferrer">Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw</a></h3>
+  
+  <p class="authors">Chijin Zhou, Quan Zhang, Gwihwan Go, Juanen Li, Yuanyuan Yuan, Yu Jiang, Geguang Pu, Bin Gu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Agentic systems are reshaping human-computer interaction by allowing users to specify goals in natural language while the system plans and acts across tools, applications, and resources. As such systems gain real privileges, they correspondingly introduce real security risks. Prior work has studied threats such as prompt injection, tool misuse, and excessive agency, and has explored defenses such as access control and execution isolation. However, much of this understanding remains centered on interaction boundaries, leaving underexplored how untrusted external inputs are incorporated and become effective inside real agentic software. In this paper, we take OpenClaw as a representative agentic system and study external-input risk by tracing how externally controlled or externally influenced data reaches agent-relevant semantic sinks in a real implementation. We design a taint-guided workflow that identifies semantic sink classes for agent execution, recovers source-to-sink paths with customized interprocedural taint analysis, and traces how discovered surfaces are exercised during real runs. Our study shows that OpenClaw exposes a broader set of external input surfaces than a promp</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="mcp-security defense red-teaming" data-source="arXiv" data-text="sieve: scalable interpretability &amp; evaluation engine  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-14</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.24307" target="_blank" rel="noopener noreferrer">SIEVE: Scalable Interpretability &amp; EValuation Engine</a></h3>
+  
+  <p class="authors">Jonathan F. Jao, Victoria R. Li, Yuxin Xie, Edward Sun, Nattaput Namchittai, Andrew Kyle Lampinen</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Studying, developing, and deploying large language models (LLMs) requires analyzing their behavior and internal representations. As LLMs are deployed widely, even rare model failure modes can have outsized impact, and researchers need scalable systems for LLM safety and alignment research. We present SIEVE (Scalable Interpretability \&amp; EValuation Engine): open source infrastructure that supports diverse research workflows, ranging from red-team LLM auditing to real-time model observability. SIEVE supports foundational LLM operations at scale, including harvesting, storing, and viewing conversation rollouts, extracting internal activations associated with behaviors-of-interest, training interpretability models, and experimental cataloging and observability. On existing public research infrastructure, models are audited one at a time, so audit sweeps and internal probe training can take weeks. SIEVE makes compute budget scalable by handling the orchestration of compute so researchers don&#39;t have to. SIEVE&#39;s scheduler launches jobs by scaling them across a CPU plane, and a GPU plane serves activations from leased GPU pools behind one API. Jobs that need activations are admitted only wh</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/mcp-security.html">MCP 보안</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="" data-source="arXiv" data-text="conceptattack: concept-wise optimization for black-box adversarial attacks on large vision-language models  ">
   <div class="item-meta">
@@ -373,6 +709,27 @@
     <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     
   </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning" data-source="arXiv" data-text="spillscan: black-box detection and functional reconstruction of natural-language backdoor triggers in llms  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-13</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23082" target="_blank" rel="noopener noreferrer">SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs</a></h3>
+  
+  <p class="authors">Yichen Liu, Jinqian Jiang, Yang Luo, Qingni Shen, Zhixuan Huang, Zhonghai Wu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language models (LLMs) are vulnerable to backdoor attacks that associate hidden triggers with attacker-specified behavior. Existing backdoor scanning and trigger inversion methods often require model internals, known targets, or exhaustive search over a vast discrete trigger space, limiting their applicability to API-only LLMs. Prior work has observed that natural-language triggers may remain effective under semantic variations, but this semantic spillover has not been systematically studied or exploited for black-box scanning. We systematically evaluate spillover across model architectures, trigger types, semantic relations, and target behaviors, showing that semantically related expressions can induce functionally consistent backdoor behavior. We hence develop SpillScan, a black-box framework for backdoor detection and trigger reconstruction. Rather than searching for exact trigger strings, SpillScan scans semantic neighborhoods and identifies candidates that induce coherent deviations across benign prompts relative to semantically distant controls. It then expands suspicious regions to reconstruct multi-token triggers or functionally equivalent expressions. Evaluations on </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
 </article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="domain-specific robustness evaluation of vision-language models  ">
   <div class="item-meta">
     <span class="badge kind-paper">논문</span>
@@ -389,6 +746,27 @@
   
   
   <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Robustness evaluation of computer vision and vision-language models (VLMs) remains a critical challenge, particularly when models are deployed in domain-specific settings that differ significantly from their training distributions. While existing benchmarks target generic corruptions or adversarial attacks, they offer limited insight into how models perform under realistic visual conditions, such as lighting variability in handheld photography or anatomical variation in medical imaging. In this work, we introduce DeepBench, a framework for evaluating domain-specific robustness without requiring labeled data. Given a high-level description of the deployment environment, a large language model (LLM) selects a context-relevant corruption set that simulates expected visual variability. The framework supports both standard accuracy-based metrics and an unsupervised measure of prediction consistency, the label-flip probability (LFP), enabling robustness analysis even in data-scarce applications. We systematically benchmark five popular VLMs (CLIP, SigLIP, ALIGN, LLaVA, and Gemma 3) across six real-world domains. Our results show that robustness and performance vary significantly by use c</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="preguard: pre-llm guardrails for implicit malicious detection  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-13</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23078" target="_blank" rel="noopener noreferrer">PreGuard: Pre-LLM Guardrails for Implicit Malicious Detection</a></h3>
+  
+  <p class="authors">Yichen Sun, Tailun Chen, Yan Wang, Liheng Zheng, Qirui Liu, Bingyu Zhu, YueFeng Chen, Longtao Huang, et al.</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large Language Models (LLMs) have demonstrated remarkable capabilities, yet are vulnerable to generating harmful content, particularly when exposed to implicit malicious prompts that leverage seemingly innocuous terms with risk background knowledge. Existing guardrail approaches primarily focus on explicit harmful content but struggle with these implicit threats. We introduce the concept of Contextual Implicit Harmful Prompts and present ImplicitHarmBench, a novel benchmark of 10K prompts derived from 200 background events across 9 malicious categories that test guardrails&#39; ability to detect implicit malice. Through causal analysis, we identify confounding factors in conventional guardrail approaches and propose PreGuard, a novel framework that incorporates external structured knowledge and reasoning paths as instrumental variables to overcome these limitations. PreGuard extracts entities from input prompts, retrieves associated background knowledge, and employs logical reasoning to assess potential harm. Comprehensive experiments demonstrate that PreGuard outperforms existing methods on ImplicitHarmBench while maintaining competitive performance on explicit harmful content detecti</p></details>
   
   <div class="tags">
     <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
@@ -4412,7 +4790,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-15 06:47 UTC · 사이트 빌드: 2026-12-15 06:48 UTC</p>
+    <p>마지막 수집: 2026-12-16 04:24 UTC · 사이트 빌드: 2026-12-16 04:25 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
