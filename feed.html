@@ -31,13 +31,55 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (99)</option><option value="prompt-injection">프롬프트 인젝션 (70)</option><option value="red-teaming">레드티밍·평가 (45)</option><option value="agent-tool-abuse">에이전트·도구 악용 (39)</option><option value="jailbreak">탈옥(Jailbreak) (23)</option><option value="mcp-security">MCP 보안 (19)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (18)</option><option value="data-poisoning">데이터·모델 포이즈닝 (15)</option><option value="privacy-attacks">프라이버시 공격 (11)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (10)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (2)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (124)</option><option value="NVD (CVE)">NVD (CVE) (91)</option><option value="OpenAI News">OpenAI News (5)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (100)</option><option value="prompt-injection">프롬프트 인젝션 (71)</option><option value="red-teaming">레드티밍·평가 (45)</option><option value="agent-tool-abuse">에이전트·도구 악용 (40)</option><option value="jailbreak">탈옥(Jailbreak) (24)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (19)</option><option value="mcp-security">MCP 보안 (19)</option><option value="data-poisoning">데이터·모델 포이즈닝 (15)</option><option value="privacy-attacks">프라이버시 공격 (11)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (10)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (2)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (125)</option><option value="NVD (CVE)">NVD (CVE) (93)</option><option value="OpenAI News">OpenAI News (6)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="mcp-security" data-source="NVD (CVE)" data-text="cve-2026-135413  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse" data-source="NVD (CVE)" data-text="cve-2026-152984  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 8.7</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152984" target="_blank" rel="noopener noreferrer">CVE-2026-152984</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>ARTEX-Ultra through commit e71b3b3 contains an indirect prompt injection vulnerability that allows remote attackers to execute shell commands by bypassing the untrusted-content check in Guard.postToolUse. Attackers controlling a fetched website can embed instructions that evade ScanContent&#39;s six fixed regexes, steering Bash, Monitor or custom command tool calls without human approval.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="article" data-tags="" data-source="OpenAI News" data-text="how brex is testing daybreak to speed up security reviews  ">
+  <div class="item-meta">
+    <span class="badge kind-article">아티클</span>
+    
+    
+    <span class="src">OpenAI News</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://openai.com/business/customer-stories/brex-daybreak-security-reviews" target="_blank" rel="noopener noreferrer">How Brex is testing Daybreak to speed up security reviews</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="mcp-security" data-source="NVD (CVE)" data-text="cve-2026-135413  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -57,6 +99,27 @@
   <div class="tags">
     <a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="agnosia: removing harmful visual concepts from vlms without fine-tuning  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25035" target="_blank" rel="noopener noreferrer">Agnosia: Removing Harmful Visual Concepts from VLMs without Fine-tuning</a></h3>
+  
+  <p class="authors">Luca Zhou, Alessandro Zirilli, Donato Crisostomi, Amil Dravid, Emanuele Rodolà</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Alignment training lets vision-language models (VLMs) refuse requests about harmful visual concepts, such as weapons or gore. However, these models can still recognize the concepts, so jailbreak prompts can make them resurface in the model&#39;s responses. In this paper, we show that some visual concepts can be removed directly in the vision encoder, making them much harder for an attacker to elicit. We propose Agnosia, a fine-tuning-free method that removes harmful concepts by editing only the vision encoder. Agnosia works in two steps. First, it removes harmful text-defined directions from the visual features passed to the language model while preserving other visual information. Second, it weakens the concept signals that remain inside the vision encoder by making the average features of each harmful concept equal to those of other images. Across seven VLMs ranging from 4B to 32B parameters, Agnosia removes harmful concepts more thoroughly than all tested removal baselines and even three unlearning methods, when every method is allowed the same small loss of general capability. Under the strongest of five jailbreak prompts, it reduces harmful concept mentions to 14%, less than half </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="confidence-routed cascades from encoders to large language models for fast detection of unsafe and jailbreak prompts  ">
   <div class="item-meta">
@@ -3145,6 +3208,27 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139799  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.0</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-11-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139799" target="_blank" rel="noopener noreferrer">CVE-2026-139799</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: mm/shmem: hold off eviction in shmem_writeout() Once shmem_writeout() has moved the folio from the page cache to the swap cache, the folio lock no longer keeps the inode alive: truncation and eviction find a swap entry, free it and do not wait for anybody. That did not matter as long as swap_writeout() was the last thing the function did. But since it puts the folio back when swap_writeout() returns AOP_WRITEPAGE_ACTIVATE, it uses the mapping and the inode afterwards: reclaim last close of an unlinked file shmem_writeout() shmem_delete_from_page_cache() swap_writeout() zswap_store() fails shmem_evict_inode() writeback is disabled shmem_truncate_range() return AOP_WRITEPAGE_ACTIVATE shmem_free_swap() destroy_inode() ... RCU grace period, freed shmem_add_to_page_cache(mapping) xas_lock_irq() stop_eviction to protect the inode during writeout. Increment it before removing the folio from the page cache, and decrement it after swap_writeout() and any attempted reinsertion and inode accounting. In shmem_evict_inode(), wait for the counter to reach zero even if swapoff has already removed the inode from the swap list. Add</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-139437  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -4790,7 +4874,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-16 04:24 UTC · 사이트 빌드: 2026-12-16 04:25 UTC</p>
+    <p>마지막 수집: 2026-12-16 19:30 UTC · 사이트 빌드: 2026-12-16 19:30 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
