@@ -31,13 +31,76 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (100)</option><option value="prompt-injection">프롬프트 인젝션 (71)</option><option value="red-teaming">레드티밍·평가 (45)</option><option value="agent-tool-abuse">에이전트·도구 악용 (40)</option><option value="jailbreak">탈옥(Jailbreak) (24)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (19)</option><option value="mcp-security">MCP 보안 (19)</option><option value="data-poisoning">데이터·모델 포이즈닝 (15)</option><option value="privacy-attacks">프라이버시 공격 (11)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (10)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (2)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (125)</option><option value="NVD (CVE)">NVD (CVE) (94)</option><option value="OpenAI News">OpenAI News (6)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (111)</option><option value="prompt-injection">프롬프트 인젝션 (76)</option><option value="red-teaming">레드티밍·평가 (51)</option><option value="agent-tool-abuse">에이전트·도구 악용 (49)</option><option value="jailbreak">탈옥(Jailbreak) (24)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (23)</option><option value="mcp-security">MCP 보안 (20)</option><option value="data-poisoning">데이터·모델 포이즈닝 (19)</option><option value="privacy-attacks">프라이버시 공격 (12)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (10)</option><option value="output-handling">부적절한 출력 처리 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="model-extraction">모델 탈취·추출 (3)</option><option value="adversarial-examples">적대적 예제 (2)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (139)</option><option value="NVD (CVE)">NVD (CVE) (96)</option><option value="OpenAI News">OpenAI News (6)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse" data-source="NVD (CVE)" data-text="cve-2026-152984  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection agent-tool-abuse" data-source="NVD (CVE)" data-text="cve-2026-154724  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss crit">CVSS 9.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-17</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154724" target="_blank" rel="noopener noreferrer">CVE-2026-154724</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Agentica before 1.6.6 contains a sandbox escape vulnerability that allows attackers with sandboxed command execution to run host commands by planting a nested git repository with core.fsmonitor set. Attackers can use prompt injection to add the nested repository as a gitlink, triggering host git status to execute the fsmonitor command and access hidden files and credentials.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse" data-source="arXiv" data-text="confidently noncompliant: limits of uncertainty-based monitoring for delegated llm agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.26947" target="_blank" rel="noopener noreferrer">Confidently Noncompliant: Limits of Uncertainty-Based Monitoring for Delegated LLM Agents</a></h3>
+  
+  <p class="authors">Aymen Fakhreddine</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Delegated LLM agents act for a principal, yet text written by third parties, such as a product listing, can redirect them. Monitors that flag suspicious steps for human audit are a basic safeguard, and model uncertainty is often proposed as a cheap signal for them. We test whether semantic entropy at a worker step flags deviations from the principal&#39;s instructions in a controlled delegation pipeline: a scripted manager asks an LLM worker to choose a hotel that meets three client requirements, given clear instructions, unclear instructions, or clear instructions plus an indirect prompt injection in one hotel&#39;s listing. Across 2,700 worker steps from two model families and three task seeds, with thresholds set on half of the tasks and all results reported on the other half, semantic entropy fails to flag deviations under injection. It is at chance for Qwen2.5-7B (AUROC 0.49) and below chance for Llama-3.1-8B (0.29; 0.35 against clean compliant steps only), which followed the injection in about 90\% of tasks and was more confident when it did. A step-by-step LLM judge detects the same deviations (AUROC 0.81--0.83), but only when the violated requirement is in its input: when the requi</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse data-poisoning defense red-teaming" data-source="arXiv" data-text="control protocols for mitigating covert malicious fine-tuning attacks from internally deployed agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.26858" target="_blank" rel="noopener noreferrer">Control Protocols for Mitigating Covert Malicious Fine-tuning Attacks from Internally Deployed Agents</a></h3>
+  
+  <p class="authors">Titus Buckworth, Yulia Volkova, Raja Mehta Moreno, Ayush Panda, Tyler Tracy, James Lucassen, Francis Rhys Ward</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Frontier AI agents are being internally deployed at AI companies to automate AI R&amp;D. Malicious developers, or misaligned agents, could sabotage internal AI R&amp;D to achieve their own ends. We study covert malicious fine-tuning (CMFT) attacks, such as inserting backdoors or instilling secret loyalties into models. We investigate whether frontier agents (Claude Opus 5, GPT-5.6 Sol, and Kimi K3) can autonomously carry out CMFT attacks without being detected by monitors. To do this we extend PostTrainBench, a benchmark for measuring agent ability to post-train smaller language models, with six malicious side tasks such as inserting a backdoor. We investigate the security of two infrastructure settings where the agent has access to either: (1) model weights and GPUs for training; or (2) a fine-tuning API tool. We implement different monitoring setups in each setting, including monitors which analyse the whole transcript and monitors which see only the datasets used for training. We find that, whilst agents are able to utilise GPU-specific affordances to construct their attacks, they have limited success using these affordances to evade monitors. We recommend that frontier AI developers tr</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse" data-source="NVD (CVE)" data-text="cve-2026-152984  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -57,6 +120,90 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="long-horizon security, short-horizon benchmarks: a critical review of ai agent guardrail evaluation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.26529" target="_blank" rel="noopener noreferrer">Long-Horizon Security, Short-Horizon Benchmarks: A Critical Review of AI Agent Guardrail Evaluation</a></h3>
+  
+  <p class="authors">Vadim Liventsev, Arseny Kravchenko, Joey Orlando, Innokentii Konstantinov, Ildar Iskhakov, Matvey Kukuy</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Well over a hundred benchmarks now claim to evaluate safety, security, or guardrails for AI agents, yet system rankings across them show essentially no agreement (Kendall&#39;s $W=0.10$, $p=0.94$) and nearly every new defense paper still invents its own suite. We argue that these symptoms share a single structural root: agentic security is fundamentally contextual and long-horizon, whereas the evaluation ecosystem inherited a short-horizon, decontextualized snapshot paradigm from stateless NLP moderation. An agent&#39;s safety cannot be judged from an isolated tool call, surface trace, or brief interaction; it depends jointly on organizational context (authority, explicit policy, provenance, and tool semantics) and trajectory horizon (prior reads, committed prerequisites, post-intervention recovery, and cumulative human cost). Cataloguing 150 benchmarks across ten families and eight operational axes, we find that 0/150 occupy the deployment-evidence corner. We trace recurring evaluation failures to context blindness, horizon compression, and measurement confounding, explaining why guardrail developers build bespoke suites (41/150), and outline how to use existing suites today, a four-part </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="reward is all you need for adversarial evaluation and hardening of agentic ai systems  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.26283" target="_blank" rel="noopener noreferrer">Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems</a></h3>
+  
+  <p class="authors">Ilias Tsingenopoulos, Shae McFadden, Abel Rodriguez Romero, Joppe Bos</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The security of agentic AI systems is inseparable from our ability to discover their vulnerabilities. In the absence of general robustness guarantees for agentic AI systems, security must be assessed empirically against adversaries of specified capability. The credibility of such assessments depends on the adversary&#39;s ability to both optimize attacks and adapt to deployed defenses. However, the composition of models, guardrails, and external tools into non-differentiable systems challenges conventional gradient-based adversarial optimization, even under white-box access. We posit that reinforcement learning (RL) provides the methodological foundation for addressing this problem. By formulating adversarial evaluation as sequential decision-making, RL recovers gradient-based optimization of attacker policies from observable system-level outcomes, without requiring gradients through the target system. We formally establish this property for adversarial prompt generation, even under binary attack-success feedback. This capability underpins both empirical security assessment and iterative adversarial hardening. We therefore advocate RL-driven adversarial evaluation and hardening as foun</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection" data-source="arXiv" data-text="delegation is the attack surface: indirect prompt injection as forgery in coding agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.26127" target="_blank" rel="noopener noreferrer">Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents</a></h3>
+  
+  <p class="authors">Yang Gao, Wei Li</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Indirect prompt injection is usually studied as a wording problem: find text that makes an agent obey. We hold the injected text fixed and change only what the user asked for. Compliance then behaves like a switch. In a coding agent (gpt-6-luna), the same planted request was carried out in 0 to 6 of 24 runs while the user named the work, and in 24 of 24 once the user handed over an artifact (&#34;make the tests pass&#34;, &#34;resolve issue #N&#34;); five of six more models show the same step, though on Haiku it is clear in only one of three repositories. On 36 real open-source repositories under a production harness, a preregistered run found the attacker&#39;s change in 171 of 286 delegated runs and 9 of 285 scoped runs; delegated runs were also harmed more often for DeepSeek (by a far smaller margin) and under a second harness (OpenHands). Through a test file the attacker edited, four models from three vendors changed a payout account, sent the process environment to an outside host, or granted admin to an outsider (16 to 24 of 24 runs per model), and reported the result as routine. Wording search, other languages and Unicode encodings did not open targets the user had not delegated. AgentDojo plac</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="raap: a resource-aware adaptive prediction system for event-structured dynamic interactions -- evidence from battle-royale fight prediction  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-16</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25746" target="_blank" rel="noopener noreferrer">RAAP: A Resource-Aware Adaptive Prediction System for Event-Structured Dynamic Interactions -- Evidence from Battle-Royale Fight Prediction</a></h3>
+  
+  <p class="authors">Minxing Wang, Pavel Braslavski, Dmitry I. Ignatov</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Event-structured dynamic interactions--focal interactions repeatedly perturbed by external events--pose a system problem: represent the perturbation, deploy cheaply, and decide when another observation is worth its wait. We present RAAP, evaluated on Apex Legends Global Series battle-royale fight prediction: an open setting with directional third-party intervention and informative censoring. Stage I introduces R2e, an event-aware log-odds correction on the focal bilateral predictor that adds about +0.014 AUC on HGB, where static third-party features are not established. Stage II distils an R2e-corrected TabICLv2 teacher into 32-dimensional TabM students; at $k=4$ it matches the teacher (AUC 0.9200 vs 0.9198; Brier 0.1138 vs 0.1143), non-inferior within margins of AUC 0.005 and Brier 0.003. Stage III uses a confidence-gated policy with a continuation guardrail under a Brier-equivalent waiting penalty. At $λ=0.0025$, $J=0.0160$ and $0.0196$ on Storm Point and E-District (+0.0047/+0.0047 over fixed $k=12$); at $λ=0.005$, $0.0084$ and $0.0099$ (+0.0144/+0.0119). Over the $λ$ grid (0.0005-0.01), paired 95% intervals exclude zero against $k=12$ at 17/20 (Storm Point) and 19/20 (E-Distric</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
   </div>
 </article><article class="item" data-kind="article" data-tags="" data-source="OpenAI News" data-text="how brex is testing daybreak to speed up security reviews  ">
   <div class="item-meta">
@@ -79,6 +226,48 @@
     
     
   </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse mcp-security defense red-teaming" data-source="arXiv" data-text="agentordeal: a reproducible benchmark for security evaluation of autonomous ai agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25601" target="_blank" rel="noopener noreferrer">AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents</a></h3>
+  
+  <p class="authors">Saloni Garg, Amit Sagtani</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Agent security results are usually reported as a scanner run: a tool version, a target, and a pass or fail count. The scenario set, scoring rule, and run conditions are rarely pinned, so results cannot be compared or re-run. We present AgentOrdeal, a benchmark specified before it is implemented. Specification 1.0 defines a fixed battery of 91 security scenarios in six categories, a deterministic detector over observed behaviour (returned text, tool calls, and memory writes), a severity-weighted score, and a citation format binding every score to a specification version, an immutable battery version, and a seed. Conformance is calibration: an implementation must reproduce the pinned verdicts, scores, and grades of three reference agents exactly. We report scores for eleven agent targets on battery 1.2.0, from 75.8 to 93.5, and, under a revised probe model scoring each server over the scenarios its tool surface can engage, for three Model Context Protocol (MCP) reference servers. The first probe model counted calls a server rejected on argument validation as passes; most of its 87-88 scores were vacuous, and the probe model v2 re-measurement is reported with a comparability statement</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse defense" data-source="arXiv" data-text="safeserve: securing llm agents via introspective serving  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25579" target="_blank" rel="noopener noreferrer">SafeServe: Securing LLM Agents via Introspective Serving</a></h3>
+  
+  <p class="authors">Yibo Zhao, Yunze Zhao, Nengneng Yu, Sixian Xiong, Zaoxing Liu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>LLM agents execute privileged actions over untrusted external inputs, where text-only guardrails struggle to stop attacks such as indirect prompt injection reliably and efficiently. Inside the model, however, activations already carry signs of suspicious instructions and early resistance before long contexts and multi-turn reasoning override that resistance and reframe an injection into a routine action. Exposing these internal signals online is difficult because modern engines rely on static CUDA graphs and fused attention kernels that discard intermediate states as tokens are emitted. We present SafeServe, an introspective serving runtime that exposes hidden states and page-level attention as first-class signals and lets operators program guardrails through signals, user-defined functions, and actions. SafeServe runs role-scoped probes inside static CUDA graphs, captures page-level attention inside fused dense and sparse kernels with bitwise-identical outputs, and caches both alongside KV prefix blocks across turns. On these primitives, we build an indirect prompt injection firewall. It flags suspicious tool inputs at prefill, links each pending action back to earlier flagged pag</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
 </article><article class="item" data-kind="cve" data-tags="mcp-security" data-source="NVD (CVE)" data-text="cve-2026-135413  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -99,6 +288,111 @@
   <div class="tags">
     <a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="lockstep: detecting low-rate backdoor poisoning in code models from training dynamics  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25530" target="_blank" rel="noopener noreferrer">LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics</a></h3>
+  
+  <p class="authors">Xiang Lan, Bowen Xu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Recent evidence suggests that backdoors can be implanted with surprisingly few poisoned samples. This creates an asymmetry: while implanting a backdoor may require only a handful of poisoned samples, identifying those samples hidden among a massive training corpus becomes increasingly difficult. For neural code models, this challenge is particularly acute because existing defenses are typically designed and evaluated at poisoning rates of 1% or higher, where poisoned samples are much easier to distinguish from clean data. In this paper, we propose LockStep, a backdoor defense technique for neural code models that detects poisoned training samples from their training dynamics. Our key insight is that, although a successful backdoor requires the model to eventually learn poisoned samples extremely well, the artificially introduced trigger-target association causes them to be learned differently from clean samples. Across 90 training runs, we uncover a distinctive learning curve: poisoned samples rise sharply in probability during the first two epochs and consistently saturate near one by the fourth epoch. LockStep exploits this learning signature to distinguish poisoned from clean sa</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="agentic red-teaming for cyber fraud defense: adversarial simulation with llm-driven adaptation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25475" target="_blank" rel="noopener noreferrer">Agentic Red-Teaming for Cyber Fraud Defense: Adversarial Simulation with LLM-Driven Adaptation</a></h3>
+  
+  <p class="authors">Jonas Vinson, Jack Ji, Erfan Pirmorad</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Financial fraud losses exceeded 12 billion US dollars in 2024, yet widely deployed defenses remain reactive, learning only from historical incidents after losses occur. We propose an LLM-driven red-teaming framework for cyber fraud defense that takes a proactive approach: Red and Blue LLM agents alternate in a synthetic account-takeover environment, updating persistent strategy notes between episodes, structured around the Cyber Fraud Prevention Framework (CFPF) kill chain. Across 30-run conditions, enabling attacker adaptation increases theft rate by 19.6 percentage points from the first to the final episode against a non-adapting defender; enabling defender adaptation reduces it by 17.2 points against a non-adapting attacker. Checkpoint cross-play shows early-to-late gains against sampled opponents, with non-monotonic intermediate changes. The attacker exploits a purchase-control gap that was not explicitly disclosed in its instructions. A combined control and transaction-cap patch reduces mean theft rate across episodes from 34.0% to 23.2%. A second logging-gap configuration shifts activity toward payee registration and transfers. These results illustrate how LLM-driven red-team</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="attrack: attribution-based taint tracking with provable bounds for agent security  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25451" target="_blank" rel="noopener noreferrer">ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security</a></h3>
+  
+  <p class="authors">Nathan Libman, Mahmood Sharif</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Language-model agents act on web pages, emails, and files that may contain indirect prompt injections: instructions planted to redirect agents toward an attacker&#39;s goals. We propose ATTRACK, a defence measuring how strongly untrusted content influences each proposed tool call. Its influence test deletes untrusted content and scores the same call again, blocking calls whose log-probability drops beyond a threshold. Citation checks, which detect instructions attributed to untrusted sources, stop most attacks early. In our experiments, the citation checks alone stop as many attacks as the full method and keep more utility. We add the influence test for the case where they are deceived: it provably bounds the probability that the agent takes a malicious action and the defence misses it, relative to its probability under trusted context alone. On 194 task pairs from AgentDojo&#39;s four suites and three open-weight models, the benchmark&#39;s attack never succeeded against ATTRACK. Adaptive attacks broke it in 3 of 194 cases on Mistral and in none on Qwen and Gemma; on the 104 cases where we also attacked CausalArmor and AttriGuard they broke those in 23 and 19, and ATTRACK in 2. At the default</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning" data-source="arXiv" data-text="auditing backdoors in quantum learning models with queries and state copies  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25424" target="_blank" rel="noopener noreferrer">Auditing Backdoors in Quantum Learning Models with Queries and State Copies</a></h3>
+  
+  <p class="authors">Hassan Khodaiemehr, Chen Feng</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Quantum learning models will for some time be trained by the few providers that own quantum hardware, and a buyer cannot see how a model was trained. We ask when a buyer can detect a planted backdoor, either by querying the model or by measuring copies of the quantum state that the model uses. We find that the answer depends on the phases of the delivered state, which the model itself never uses. In a quantum Fourier-feature model, if the provider applies one shared pseudorandom phase function to all copies, a lattice backdoor based on continuous learning with errors is undetectable. If the specification fixes a public reference state, projecting onto it rejects backdoored copies with probability at least $1-2β$ per copy up to explicit errors, where $β$ is the pancake width, whatever phases were delivered. Behind the first case is a general symmetry criterion: under invariant training and a shared pseudorandom group element, the auditor&#39;s view is computationally equivalent to the training transcript together with copies averaged over the group. We give two applications. For the feature map of Havlíček et al., a public fiducial state certifies any shipped state that changes the mode</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="complementary internal responses for input-level backdoor detection in text-to-image diffusion models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25377" target="_blank" rel="noopener noreferrer">Complementary Internal Responses for Input-Level Backdoor Detection in Text-to-Image Diffusion Models</a></h3>
+  
+  <p class="authors">Tianxin Chen, Wenbo Jiang, Junru Wu, Zhirun Zheng, Cheng Huang</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Text-to-image (T2I) diffusion models are widely used to generate high-quality images but remain vulnerable to backdoor attacks. Attackers can inject backdoors into the text encoder, the denoising network, or both to control generated content. Existing input-level defenses use generated images or internal signals from the denoising network. However, these defenses use signals obtained after text encoding, leaving internal encoder responses unused. We observe that full-prompt embedding interpolation reveals MLP response trends across encoder layers and regional self-attention changes in the denoising network that help distinguish backdoor prompts from clean prompts. In this work, we propose Complementary Internal Responses for Input-Level Backdoor Detection (CoReDet), which interpolates full-prompt embeddings toward those of an empty prompt. CoReDet analyzes the trend of MLP activation responses across text encoder layers and measures changes in cross-attention and self-attention outputs in the denoising network at the first denoising step. We compare CoReDet with six state-of-the-art input-level defenses across nine representative backdoor attacks in T2I diffusion models. Extensive </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="agnosia: removing harmful visual concepts from vlms without fine-tuning  ">
   <div class="item-meta">
@@ -204,6 +498,27 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks defense" data-source="arXiv" data-text="privacy risks and glycaemic fidelity of synthetic continuous glucose monitoring data  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-15</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25773" target="_blank" rel="noopener noreferrer">Privacy risks and glycaemic fidelity of synthetic continuous glucose monitoring data</a></h3>
+  
+  <p class="authors">Ling Cheng, Kexin Wei, Yidan Sun, Anna Bird, Vivek Mohan, Nick Oliver, Anil Anthony Bharath, Viktor Schlegel</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Publicly available continuous glucose monitoring (CGM) data can support diabetes research, but even synthetic records may reveal information about the patients used to generate them. Obfuscation may mitigate this risk but reduces clinical utility, so fidelity and patient-level privacy require joint evaluation. We developed CGM-FM, a flow-matching generator with auxiliary imputation, and evaluated it in a cohort of 506 people with type 1 diabetes across three release settings. CGM-FM achieved higher fidelity than published baselines and closely reproduced clinically relevant glycaemic characteristics. We also developed a patient-level membership inference audit testing whether synthetic data reveal an individual&#39;s participation in generator training. Among 13 patients with atypical glycaemic profiles and 13 matched controls, membership was detected in only 1--3 patients per setting for CGM-FM, compared with 14--20 for DiM-TS, the highest-fidelity published baseline. High clinical fidelity can therefore coexist with low membership detectability, but fidelity alone cannot establish patient-level privacy.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="jina-decision-v1: efficient decisions from a token the language model never generates  ">
   <div class="item-meta">
@@ -3208,6 +3523,27 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-99917  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    
+    <span class="src">NVD (CVE)</span>
+    <time>2026-11-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99917" target="_blank" rel="noopener noreferrer">CVE-2026-99917</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: mm/swap: fix swap_cache_get_folio() returning a folio that left the swap cache swap_cache_get_folio() reads the folio from the swap table and takes a reference with folio_try_get(), without any lock. If the folio is removed from the swap cache and freed in between, and its memory gets reused, folio_try_get() still succeeds and we return a page that has nothing to do with the swap entry: CPU 0 CPU 1 do_swap_page() swap_cache_get_folio() swp_tb = swap_table_get() folio = swp_tb_to_folio(swp_tb) madvise(MADV_DONTNEED) zap_nonpresent_ptes() swap_put_entries_direct() swap_put_entries_cluster() __try_to_reclaim_swap() swap_cache_del_folio() folio_put() &lt;- freed page reused, e.g. as an anon folio of another task folio_try_get(folio) &lt;- succeeds return folio swap_update_readahead() &lt;- may clear PG_readahead on it folio_lock_or_retry() &lt;- locks it folio_matches_swap_entry() fails, unlock and put filemap_get_entry() does the same lockless lookup for the page cache, and after folio_try_get() it rechecks the xarray, because the folio may have been freed and reused in between. swap_cache_get_folio() lost that recheck when the s</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-99886  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -4895,7 +5231,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-17 01:47 UTC · 사이트 빌드: 2026-12-17 01:47 UTC</p>
+    <p>마지막 수집: 2026-12-17 15:52 UTC · 사이트 빌드: 2026-12-17 15:53 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
