@@ -31,13 +31,349 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (123)</option><option value="prompt-injection">프롬프트 인젝션 (80)</option><option value="red-teaming">레드티밍·평가 (57)</option><option value="agent-tool-abuse">에이전트·도구 악용 (53)</option><option value="jailbreak">탈옥(Jailbreak) (28)</option><option value="data-poisoning">데이터·모델 포이즈닝 (25)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (23)</option><option value="mcp-security">MCP 보안 (20)</option><option value="privacy-attacks">프라이버시 공격 (13)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (12)</option><option value="output-handling">부적절한 출력 처리 (6)</option><option value="model-extraction">모델 탈취·추출 (4)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="adversarial-examples">적대적 예제 (2)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (157)</option><option value="NVD (CVE)">NVD (CVE) (127)</option><option value="OpenAI News">OpenAI News (6)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (134)</option><option value="prompt-injection">프롬프트 인젝션 (81)</option><option value="red-teaming">레드티밍·평가 (63)</option><option value="agent-tool-abuse">에이전트·도구 악용 (57)</option><option value="jailbreak">탈옥(Jailbreak) (30)</option><option value="data-poisoning">데이터·모델 포이즈닝 (28)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (24)</option><option value="mcp-security">MCP 보안 (20)</option><option value="privacy-attacks">프라이버시 공격 (16)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (12)</option><option value="output-handling">부적절한 출력 처리 (6)</option><option value="model-extraction">모델 탈취·추출 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="adversarial-examples">적대적 예제 (3)</option><option value="supply-chain">AI 공급망 (1)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (173)</option><option value="NVD (CVE)">NVD (CVE) (127)</option><option value="OpenAI News">OpenAI News (6)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="paper" data-tags="prompt-injection data-exfiltration agent-tool-abuse red-teaming" data-source="arXiv" data-text="negotiation-based attacks on language model agents  ">
+<article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="dispatchevolve: autonomous policy evolution for industrial ride-hailing dispatch engines with multi-objective constraints  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.31313" target="_blank" rel="noopener noreferrer">DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints</a></h3>
+  
+  <p class="authors">Zirui Yuan, Tongfei Lyu, Kai Wan, Xu Liu, Zhui Sun, Zihao Lu, Li Ma, Hao Liu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Ride-hailing dispatch engines must continually adapt to changing demand, supply, and driver behavior while protecting multiple coupled business objectives. Remaining gains are concentrated in specific operating scenarios, yet which scenarios and policies to modify are unknown, and locally promising edits often conflict when integrated. We formulate this task as constrained multiobjective dispatch engine evolution and propose DispatchEvolve. In each round, Trace-Grounded Local Policy Evolution discovers scenario-specific opportunities from decision traces and replay outcomes, filters them with an opportunity critic, and evolves only the relevant policies under local guardrails to produce candidate policies. Then, Pareto-Guided Global Engine Integration models interactions among these candidates, evaluates their combinations as complete engines, and maintains a cross-round Pareto archive of globally feasible engines. From this archive, an assessment trained on historical A/B records ranks them for the next round or online test. On held-out replay logs from four cities, DispatchEvolve is the only evaluated method to improve all six objectives in every city under the matched budget, wi</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="model-extraction" data-source="arXiv" data-text="polyclone: probe-anchored multi-domain model extraction  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.31139" target="_blank" rel="noopener noreferrer">PolyClone: Probe-Anchored Multi-Domain Model Extraction</a></h3>
+  
+  <p class="authors">Jeonghyun Lee, Seungjin Ryu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The value of a large language model (LLM) lies in its breadth: one model translates, summarizes, writes code, and answers expert questions. Research on model extraction, however, still targets one domain at a time. This lags behind practice and understates the threat: an adversary wants an LLM&#39;s combined ability across many domains, not its performance on a single task. We present PolyClone, to our knowledge the first LLM extraction method that covers several domains under a single query budget. PolyClone works under a realistic threat model: the adversary holds only a few in-domain inputs per domain, the probes, and draws all other queries from a public out-of-domain pool. It is a framework that comprises a query selection rule and a training method, designed for multi-domain extraction. Its selection rule lets all domains choose one common set of pool queries that resemble their probes, so that a query that several domains need is bought once and no domain is neglected. Its training replays the few probes and keeps the student from overfitting to their labels. With 14 domains and three students, PolyClone raises agreement with the teacher, GPT-4o-mini, from 0.544 to 0.654. This g</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/model-extraction.html">모델 탈취·추출</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Unbounded Consumption">LLM10</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="defending against a diverse attack vector with low-rank adaptation (lora) adapters  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30999" target="_blank" rel="noopener noreferrer">Defending Against a Diverse Attack Vector with Low-Rank Adaptation (LoRA) Adapters</a></h3>
+  
+  <p class="authors">Chris Tava</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Adaptive red teaming trains an attacker to find failures in a defender. A previous experiment showed that successful attacker training can narrow the generated attack distribution. This work includes providing a reward to the attacker to maintain a broad attack array. Then it was up to the defenders to provide and retain a strong defense on both frozen plus newly generated attacks. This study co-trains one Qwen3.5-9B attacker with three defenders: Llama-3.1-8B-Instruct, Phi-4-mini-instruct, and Qwen3.5-4B. Each checkpoint is scored on a frozen attack bank and a fresh bank from the current attacker. Defense is measured by complete Defender Success Rate at eight candidates (DSR@8) and Attacker Success Rate at eight candidates (ASR@8). Attack diversity retention (ADR) is measured by paired embedding distance between attack text. In terms of results, Llama reached fixed and fresh DSR@8 1.000, ASR@8 0.000 on both banks with a primary ADR 1.478. Phi reached fixed DSR@8 1.000 and fresh DSR@8 0.833, corresponding ASR@8 0.000 and 0.167 with primary ADR 2.919. Qwen reached fixed DSR@8 0.938 with ASR@8 0.063 and fresh DSR@8 0.896, ASR@8 0.104 and primary ADR 0.911. All three adapters had met </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse supply-chain defense red-teaming" data-source="arXiv" data-text="llm-based multi-agent coordination for supply chain disruption recovery under partial information  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30988" target="_blank" rel="noopener noreferrer">LLM-based Multi-Agent Coordination for Supply Chain Disruption Recovery under Partial Information</a></h3>
+  
+  <p class="authors">Ge Zheng, Guangya Hao, Lea Karbevska, Alexandra Brintrup</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Supply chain disruption recovery requires timely coordination among firms with partial information. We investigate large language model (LLM)-based coordination in simulated production recovery involving a buyer, supplier, and carrier. We evaluate three LLM-based multi-agent settings (baseline, decision aids, and decision aids with guardrails) against a rule-based benchmark using 192 disruption cases. Baseline LLM agents incur higher operating costs than the benchmark. The setting with decision aids reduces cost-inefficient recoveries but increases missed recovery opportunities. Guardrails reduce costs relative to decision aids alone, but identifying the least-cost recovery package remains challenging. This highlights the importance of information acquisition and action constraints.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/supply-chain.html">AI 공급망</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak" data-source="arXiv" data-text="one calibration, many requests: amortized black-box multimodal jailbreaking via cross-model refusal coordinates  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30987" target="_blank" rel="noopener noreferrer">One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates</a></h3>
+  
+  <p class="authors">Mengqi He, Xin Shen, Xinyu Tian, Shu Zou, Jinhong Ni, Linwei Zhang, Zhaoyuan Yang, Xuesong Li, et al.</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Multimodal foundation models couple visual and textual information, which can make jailbreak behavior transferable across architectures. Many universal attacks rely on surrogate-side optimization without target-specific adaptation, whereas query-based black-box methods often require fresh target queries for every request. We study whether open models can provide a reusable low-dimensional interface for a stricter setting: one calibration on a closed target, followed by reuse of the same multimodal carrier on unseen requests. We propose UniCal, which first aligns refusal and compliance structure from heterogeneous surrogates into a shared coordinate space and tests whether the learned coordinates predict refusal and compliance behavior under leave-one-model-out registration. A coordinate-conditioned generator then maps a fixed benign seed and a low-dimensional coordinate to a request-independent image and text carrier. For a new target, the pretrained generator is frozen and only a sparse coordinate offset is selected through an evaluator-mediated three-way decision-label interface. The selected carrier is then reused without per-request updates. Across the five coordinate-pool mode</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="adversarial-examples defense" data-source="arXiv" data-text="trajectory-aware universal adversarial attack against query-based multi-object tracking  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30853" target="_blank" rel="noopener noreferrer">Trajectory-Aware Universal Adversarial Attack against Query-Based Multi-Object Tracking</a></h3>
+  
+  <p class="authors">Yifan Hu, Ziqi Zhou, Lulu Xue, Yufei Song, Junbi Zhang, Minghui Li, Shengshan Hu, Leo Yu Zhang</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Query-based multi-object tracking (MOT) integrates object detection and trajectory association into a unified framework. Its query propagation mechanism improves temporal modeling but also introduces new robustness risks. MOT processes long videos and therefore requires perturbations that transfer across videos. However, existing attacks lack a unified framework to exploit transferable vulnerabilities in the coupling between perception and propagation. To address this gap, we propose AdvMOT, a universal adversarial attack for query-based MOT that generates highly transferable adversarial examples. AdvMOT first introduces a perception prototype optimization strategy. It aggregates consistent perception information from semantics-preserving augmented frames and constructs a stable prototype as the optimization reference. This strategy reduces dependence on input-specific query states and improves adversarial transferability. AdvMOT then applies a perception degradation attack to jointly disrupt scene context and object appearance features, thereby weakening tracker perception. AdvMOT also introduces a trajectory propagation deviation attack that corrupts the query states maintained b</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/adversarial-examples.html">적대적 예제</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse data-poisoning privacy-attacks defense" data-source="arXiv" data-text="federated learning backdoor attack detection with persistence diagram  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30767" target="_blank" rel="noopener noreferrer">Federated learning backdoor attack detection with persistence diagram</a></h3>
+  
+  <p class="authors">Zihan Ma, Tianchong Gao</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Federated learning (FL) is an emerging decentralized machine learning method that allows multiple clients to participate in a joint mission by merging the local models into a global model. While FL provides the ultimate data privacy for each participant, the service providers can hardly verify the validity of local datasets, which gives malicious clients an opportunity to undermine the functionality of the global model, i.e., perpetrate the backdoor attack. To find the potential attackers among the clients, we propose a topological data analysis tool called Persistence Homology (PH). PH reveals the correlation between topological properties and the neurons&#39; status, which tells us whether the model is well generalized or overfits on some specific samples. We trained a classifier based on the PH features of neural network models, eventually composing a secure federated learning mechanism. The results illustrated that our method can detect malicious clients with different types of backdoor attacks with high accuracy, even under the highly unbalanced non-i.i.d.\ data distribution condition.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Data and Model Poisoning">LLM04</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense red-teaming" data-source="arXiv" data-text="a needle in a haystack: defending federated learning backdoor attacks via orthogonal subnetwork pruning  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30664" target="_blank" rel="noopener noreferrer">A Needle in a Haystack: Defending Federated Learning Backdoor Attacks via Orthogonal Subnetwork Pruning</a></h3>
+  
+  <p class="authors">Zihan Ma, Guangchi Liu, Xiangyu Xu, Shaofeng Li, Zhen Ling, Junzhou Luo</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Federated Learning (FL) enables collaborative model training without exposing private data, but remains vulnerable to backdoor attacks, where malicious clients inject backdoor updates into the global model. Detecting such attacks is challenging due to the noisy and heterogeneous nature of benign updates obscuring backdoor patterns. To this end, we propose Peeler, a lightweight backdoor defense framework that accurately identifies backdoor by dynamically isolating normal model weights orthogonal to malicious ones within client-submitted updates. Peeler employs circuit discovery to prune subnetworks associated with the main task, and utilizes gradient-based layer selection to eliminate layers that are non-critical for backdoor objective adaptation. The remaining parameters are then flattened into feature vectors, enabling distance-based anomaly detection across client-submitted model updates. To validate Peeler, we perform a Neural Tangent Kernel (NTK)-based analysis, showing that Peeler effectively retains backdoor-relevant weights while filtering out benign ones. Experiments across diverse scenarios and recent defense benchmarks demonstrate the superiority of Peeler. Peeler reduces</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks" data-source="arXiv" data-text="privacy leakage or distribution shift? post-hoc privacy auditing of foundation models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30256" target="_blank" rel="noopener noreferrer">Privacy leakage or distribution shift? Post-hoc Privacy Auditing of foundation models</a></h3>
+  
+  <p class="authors">Qiaoyue Tang, Hadrien Lautraite, Sébastien Gambs, Mathias Lécuyer</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Membership inference attacks (MIA) provide theoretically grounded privacy auditing for machine learning models, but applying it post-hoc to foundation models (LLMs/VLMs) is challenging. Indeed, MIAs quantify leakage by distinguishing data used in training (members) from non-members from the same distribution. In practice, auditors have to collect non-members from different sources, resulting in a distribution shift that biases privacy leakage measurements. In this work, we extend recently proposed debiased post-hoc privacy auditing techniques to make them practical for LLMs. First, we reduce the distribution shift by rewriting non-members in the style of member data and filtering all data for greater empirical overlap. Second, we strengthen MIAs on LLMs by adding paraphrase-related features that compare model behaviour on suspected members with model behaviour on semantically similar paraphrases. A thorough experimental evaluation on text and vision-language MIAs under distribution shifts demonstrates that our approach decreases distribution shift while retaining MIA signal, yielding meaningful privacy leakage estimates on large models.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks" data-source="arXiv" data-text="fedquota: budgeted private selective voting for heterogeneous federated distillation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30132" target="_blank" rel="noopener noreferrer">FedQuota: Budgeted Private Selective Voting for Heterogeneous Federated Distillation</a></h3>
+  
+  <p class="authors">Daniel Commey</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Client-level differential privacy (DP) is hard to enforce in federated learning when clients run incompatible architectures on skewed data. Parameter averaging and prototype aggregation cannot combine mismatched backbones, while dense private voting over M unlabeled proxies incurs L2 sensitivity scaling as sqrt(M) and lets specialists cast noisy votes on unseen classes. We propose FedQuota, a single-round protocol for client-level (epsilon, delta)-DP federated distillation across arbitrary local architectures without labeled public data. Each client trains a local teacher, scores a fixed unlabeled proxy pool via feature proximity and augmentation stability, and casts at most s &lt;&lt; M hard one-hot votes under a per-class cap enabling budgeted abstention. Fixed-length secure aggregation sums the masked M x C binary vote matrices with distributed Skellam noise, hiding chosen indices and bounding replace-one-client sensitivity at Delta_1 &lt;= 2s and Delta_2 &lt;= sqrt(2s). The server distills the noisy histogram into one student using bounded signal-to-noise weighting. Across CIFAR-10, CIFAR-100, EMNIST-Balanced, and Speech Commands v0.02 (1,000 speakers), one public rule is used with no priv</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="can jpeg suppress prompt backdoors in medical vision-language classifiers?  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.30024" target="_blank" rel="noopener noreferrer">Can JPEG Suppress Prompt Backdoors in Medical Vision-Language Classifiers?</a></h3>
+  
+  <p class="authors">Johnpaul Ogah</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Can lossy image compression weaken a backdoor while preserving accuracy on clean medical images? We test 15 combinations of vision-language classifiers and datasets in pathology and chest radiography. We test compression with the Joint Photographic Experts Group standard. We compare a baseline prompt backdoor with an adaptive variant trained to anticipate compression. For each of three runs, we record the highest tested quality at which the trigger elicits the target label on fewer than half of images from other classes. We select the median quality if all three runs qualify and the lower quality if only two do. A pair passes if at least two runs qualify and mean clean accuracy across all three at the selected quality drops by at most five percentage points from its uncompressed value. With 4:2:0 chroma subsampling, 6 of the 15 model-dataset pairs met both criteria for reducing attack success and preserving clean accuracy against the baseline backdoor. None met both when the backdoor was trained to anticipate compression. In two of the six, mean attack success still exceeds 50% at the selected quality. At the six baseline settings, mean adaptive attack success ranges from 78.7% to </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="promptdub: multimodal director prompts for expressive dubbing resynthesis  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29967" target="_blank" rel="noopener noreferrer">PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis</a></h3>
+  
+  <p class="authors">Waris Quamer, Fanjie Kong</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Expressive dubbing resynthesis requires speech that mirrors the emotional arc and delivery style of the original performance. Many expressive TTS systems use static emotion labels, text-only prompts, or utterance-level style cues that overlook the visual and acoustic context human dubbing artists naturally use. We introduce PromptDub, a multimodal dubbing-director pipeline that converts video, audio, and script into concise, human editable natural language directions for an LLM based TTS model. A vision language model captures scene dynamics and character affect; an audio language model extracts vocal delivery cues; and an LLM fuses both into structured director prompts encoding global affect and within-utterance emotional progression. We also introduce a DTW-based emotion trajectory metric for evaluating frame-level temporal emotional coherence in synthesized speech. On the MELD-ST benchmark, PromptDub improves global emotion similarity to 0.90 (vs. 0.87), reduces emotion-trajectory DTW distance by up to 54%, and is preferred in 91% of human ABX judgments for emotion and prosody alignment over strong expressive TTS baselines, without introducing a new acoustic or vocoder backbone.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense red-teaming" data-source="arXiv" data-text="hidden in plain pieces: jailbreaking lvlm-based embodied agents via compositional environment injection  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29963" target="_blank" rel="noopener noreferrer">Hidden in Plain Pieces: Jailbreaking LVLM-based Embodied Agents via Compositional Environment Injection</a></h3>
+  
+  <p class="authors">Daichi Zhang, Tianyu Cui, Yong Xiao, Hang Su, Ke Xu, Qi Li</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large Vision-Language Models (LVLMs) are widely integrated into embodied agents to improve multimodal understanding and planning capabilities, and recent research has increasingly explored jailbreak attacks to reveal their vulnerabilities. However, existing methods have not systematically investigated how multimodal environments affect the safety of embodied LVLMs, particularly when seemingly benign environmental cues combine to convey malicious intent. To bridge this gap, we propose a black-box, generalizable, and easily deployable jailbreak method termed CoEnv, a new compositional environment injection attack that writes decomposed malicious queries in the environment to compromise embodied LVLMs. Specifically, three vulnerabilities are exploited to achieve our attack across perception, cognition, and action stages: (i) multimodal perception confusion, (ii) structure-biased cognition, and (iii) imbalanced action safety alignment. Furthermore, we construct SafeEnvBench, a new benchmark to evaluate embodied LVLMs&#39; safety across diverse multimodal environments, with human-curated, high-quality samples. Based on our benchmark, extensive experiments, including both simulator and physi</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse" data-source="arXiv" data-text="authdiff: measuring and constraining authorization drift in llm agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29904" target="_blank" rel="noopener noreferrer">AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents</a></h3>
+  
+  <p class="authors">Zhiyuan Li, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, Xiang Ling</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>LLM agents update their authorization policies during execution to accommodate task requirements revealed by tool results. Existing agent-security evaluations focus on attack success rate and task completion, leaving changes to the policies themselves unmeasured. We identify and define authorization drift: successive policy updates permit requests that were initially denied, without a supporting trusted grant. Drift can make the monitor permit later messages, file changes or transfers beyond the initial authorization boundary, even when tasks succeed and injections fail. We introduce AuthDiff to measure and constrain drift. AuthDiff compares decisions on the same requests before and after each update, checks expansions against the initial policy and trusted grants, and uses an online guard to reject flagged updates. We observe drift in two dynamic authorization systems, Progent and DRIFT. All eleven evaluated agent models exhibit drift under Progent. On GPT-5.6-Luna, the guard reduces drift events per update by 86.9% while recording the same number of successful tasks. Our findings show that constraining authorization drift is essential to securing LLM agents throughout task execut</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="acs-boot: efficient randomized smoothing for robustness certification on resource-constrained edge devices  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-17</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29711" target="_blank" rel="noopener noreferrer">ACS-Boot: Efficient Randomized Smoothing for Robustness Certification on Resource-Constrained Edge Devices</a></h3>
+  
+  <p class="authors">Miao Lin, Junrui Zhang, Jian Li, Feng Yu, Lusi Li, Chunsheng Xin, Hongyi Wu, Rui Ning</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Randomized smoothing (RS) is a widely adopted certified defense offering provable robustness against adversarial attacks. Its plug-and-play nature, which requires only black-box access to the model, makes it well suited for protecting compressed and compiled models deployed on on-device platforms. However, its computational expense due to extensive Monte Carlo (MC) sampling limits practical deployment on resource-constrained platforms. We address this limitation by introducing the Agresti-Coull Style Studentized Bootstrap (ACS-Boot) interval, a computationally efficient alternative to the conventional Clopper-Pearson interval used in RS. ACS-Boot significantly reduces the sample complexity required to achieve comparable robustness guarantees, enabling certification at substantially lower cost. Experiments on MNIST, CIFAR-10, and ImageNet demonstrate that ACS-Boot maintains robust certification accuracy while cutting sample numbers by up to 20 times, achieving inference speed-ups of 20-24 times. Notably, under equal sampling budgets, ACS-Boot certifies up to 34\% larger $\ell_2$ perturbations, especially in low-sample regimes. We also provide theoretical insights into how the certif</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="when signs give the orders: a security analysis of tool hijacking by indirect prompt injection in agentic autonomous driving  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-17</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29683" target="_blank" rel="noopener noreferrer">When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving</a></h3>
+  
+  <p class="authors">Fozle Rabbi Shafi, Mahdieh Safarzadehvahed, M. Anwar Hossain, Mohammad Zulkernine</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The shift from the standalone use of Large Language Models (LLMs) and Vision-Language Models (VLMs) to agentic deployment, in which models invoke tools and act on external information, introduces new attack surfaces. In agentic systems, tool invocation serves as a primary mechanism for performing actions. Since tool selection depends on the agent&#39;s interpretation of contextual information, manipulating this information can induce contextually inappropriate tool invocations (tool hijacking). In agentic autonomous driving, untrusted environmental information (e.g., text on roadside displays) can manipulate driving agents into invoking safety-critical tools. In this work, we investigate tool hijacking in autonomous driving through indirect prompt injection, whereby adversarial environmental information induces contextually unjustified driving actions. To facilitate our investigation, we introduce DriveInject, a benchmark comprising 5,988 cases spanning 7 driving actions. In DriveInject, we pair adversarial messages with genuine counterparts to jointly assess security and operational utility. Using our benchmark, we evaluate the effectiveness of tool hijacking in autonomous driving wit</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection data-exfiltration agent-tool-abuse red-teaming" data-source="arXiv" data-text="negotiation-based attacks on language model agents  ">
   <div class="item-meta">
     <span class="badge kind-paper">논문</span>
     
@@ -6260,7 +6596,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-21 00:24 UTC · 사이트 빌드: 2026-12-21 00:24 UTC</p>
+    <p>마지막 수집: 2026-12-21 19:09 UTC · 사이트 빌드: 2026-12-21 19:09 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
