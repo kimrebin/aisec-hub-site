@@ -31,13 +31,139 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (134)</option><option value="prompt-injection">프롬프트 인젝션 (81)</option><option value="red-teaming">레드티밍·평가 (63)</option><option value="agent-tool-abuse">에이전트·도구 악용 (57)</option><option value="jailbreak">탈옥(Jailbreak) (30)</option><option value="data-poisoning">데이터·모델 포이즈닝 (28)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (24)</option><option value="mcp-security">MCP 보안 (20)</option><option value="privacy-attacks">프라이버시 공격 (16)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (12)</option><option value="output-handling">부적절한 출력 처리 (6)</option><option value="model-extraction">모델 탈취·추출 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="adversarial-examples">적대적 예제 (3)</option><option value="supply-chain">AI 공급망 (1)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (173)</option><option value="NVD (CVE)">NVD (CVE) (127)</option><option value="OpenAI News">OpenAI News (6)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (136)</option><option value="prompt-injection">프롬프트 인젝션 (85)</option><option value="red-teaming">레드티밍·평가 (64)</option><option value="agent-tool-abuse">에이전트·도구 악용 (58)</option><option value="jailbreak">탈옥(Jailbreak) (31)</option><option value="data-poisoning">데이터·모델 포이즈닝 (28)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (24)</option><option value="mcp-security">MCP 보안 (20)</option><option value="privacy-attacks">프라이버시 공격 (18)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (12)</option><option value="output-handling">부적절한 출력 처리 (6)</option><option value="model-extraction">모델 탈취·추출 (5)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="adversarial-examples">적대적 예제 (3)</option><option value="supply-chain">AI 공급망 (1)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (178)</option><option value="NVD (CVE)">NVD (CVE) (129)</option><option value="OpenAI News">OpenAI News (7)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="dispatchevolve: autonomous policy evolution for industrial ride-hailing dispatch engines with multi-objective constraints  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-156922  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 8.5</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-21</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156922" target="_blank" rel="noopener noreferrer">CVE-2026-156922</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Continue CLI through 1.5.47 contains an OS command injection vulnerability in the Search tool that allows attackers to execute commands by injecting shell syntax into .gitignore lines or search arguments. Attackers can plant $() command substitution in a repository .gitignore or steer search patterns via prompt injection, which child_process.exec runs without confirmation as the local user.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-156856  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 5.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-21</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156856" target="_blank" rel="noopener noreferrer">CVE-2026-156856</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>DeepSeek-Reasonix before 1.34.0 contains an absolute path traversal vulnerability in the Preview() methods of the write_file, edit_file and multi_edit tools, which skip the confinePreview() workspace check. Attackers using prompt injection can steer the agent to request edits on absolute paths outside the workspace, leaking file contents into the approval card and session log.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection agent-tool-abuse" data-source="arXiv" data-text="prompt injection that survives recovery in llm agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-19</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.31782" target="_blank" rel="noopener noreferrer">Prompt Injection That Survives Recovery in LLM Agents</a></h3>
+  
+  <p class="authors">S M Asif Hossain, Ruksat Khan Shayoni</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Prompt injection is unlikely to be fully prevented, so agent deployments increasingly rely on detecting a compromise and then recovering from it, by clearing the conversation, asking the agent to repair its own actions, undoing logged tool calls, or restoring a snapshot. Existing evaluations of recovery assume an attacker who does not plan for cleanup. We study recovery-aware prompt injection, in which the attacker places harm where a given recovery strategy cannot reach, such as dormant scheduled effects, re-infection carriers, hijacked remediation, and effects outside the user&#39;s own state. We extend AgentDojo with 40 recovery-aware injection tasks, each paired with a naive twin, three persistent-state tools, and a clock advance that lets latent effects fire after recovery. Across three models, even full snapshot restore leaves harm in place for 24% to 34% of successful attacks, and recovery-aware attacks keep 5 to 13 percentage points more harm than their naive twins on average under every strategy. Most of the harm that survives trace-based undo is compensable or irreversible. A persistence audit that diffs user state, traces each change to its origin, and quarantines re-infecti</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks defense red-teaming" data-source="arXiv" data-text="nusastack: an open zero-pytorch sovereign indonesian ai suite and nusabench 1.0 zero-leakage benchmarks  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.31735" target="_blank" rel="noopener noreferrer">NusaStack: An Open Zero-PyTorch Sovereign Indonesian AI Suite and NusaBench 1.0 Zero-Leakage Benchmarks</a></h3>
+  
+  <p class="authors">Ridlo Abelian</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Production Indonesian AI deployments across enterprises, education, law, primary care, GovTech engineering, agriculture, and public services fail systematically under off-the-shelf English-centric model stacks due to short context limits, unredacted national identifiers violating Indonesia&#39;s Personal Data Protection Law (UU PDP No. 27/2022), dialect and code-switching collapse, domain hallucination, and edge quantization instability. We present NusaStack v2.4 and NusaBench 1.0, an open-weight, zero-PyTorch 15-model sovereign Indonesian AI suite spanning 12-genre multimodal document OCR (NusaDoc v3.0: 3.01%-&gt;95.14% exact record, 99.52% field accuracy across n=432 with standalone Q4_K_M + mmproj GGUF), speech ASR/TTS (NusaVoice, NusaSpeak), UU-PDP privacy guardrails (TamengNusa: 0.9756 ONNX / 0.9967 judge F1), eight Nusantara regional varieties (NusaDialek-4B: 11.25%-&gt;70.00% register accuracy, 96.74% strict code-switch JSON), 8K Matryoshka retrieval (NusaRAG: 0.994570 cosine parity at 162.85 MB, 26.4 ms/query), six vertical 8B specialists (NusaEdu-8B 69.72%, NusaHukum-8B 68.61%, NusaMed-8B 75.83% with 100% IGD triage recall, NusaFin-8B 63.06% with 66.67% live SQLite, NusaCode-8B 48.8</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks" data-source="arXiv" data-text="diana: calibrating the per-token null for membership inference on fine-tuned llms  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.31696" target="_blank" rel="noopener noreferrer">Diana: Calibrating the Per-Token Null for Membership Inference on Fine-Tuned LLMs</a></h3>
+  
+  <p class="authors">Yuetian Chen, Kaiyuan Zhang, Yuntao Du, Edoardo Stoppa, Charles Fleming, Ashish Kundu, Bruno Ribeiro, Ninghui Li</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Membership inference attacks on language models detect whether a specific text was included in the training data. Fine-tuning on a domain complicates this task: an increase in a token&#39;s log-probability over the pre-trained model, which we call its gain, may reflect domain-level learning rather than memorization of the target sequence itself, inflating false positives in reference-based attacks. We introduce Diana (Distribution-Informed Attacks with Null Adjustment), a plug-and-play calibration that isolates memorization from domain adaptation. Our two key observations are: (i) for non-members, the target model&#39;s own next-token distribution approximates the domain distribution. This motivates centering: subtracting the target-weighted mean gain over possible next tokens from the observed gain. (ii) Under our modeling assumptions, the centered gain has zero conditional mean for non-members and positive conditional mean for members. To account for differences in background variability, Diana divides the centered gain by the regularized gain variance to obtain a calibrated gain. Hence, Diana requires only the log-probabilities of the target and pre-trained models--no auxiliary data or </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection jailbreak defense" data-source="arXiv" data-text="recalibrating prompt-injection guards from unlabelled traffic: false-positive guarantees under shift and poisoning  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.31553" target="_blank" rel="noopener noreferrer">Recalibrating Prompt-Injection Guards from Unlabelled Traffic: False-Positive Guarantees under Shift and Poisoning</a></h3>
+  
+  <p class="authors">Mahyar Mahmoudi, Tieming Liu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Prompt-injection guards are deployed at an operating point, usually a target false-positive rate (FPR) such as 1%, and split conformal calibration can turn that target into a finite-sample guarantee. The guarantee assumes that deployment traffic is exchangeable with the builder&#39;s calibration data, which is rarely true. We ask whether the promise survives deployment, whether an operator can restore it from their own unlabelled traffic, and what an attacker who can write to that traffic can do. In a leave-one-source-out study over 11 populations from 10 public datasets (about 18,000 prompts, emails and jailbreaks), four detectors from TF-IDF to a deployed DeBERTa guard, and ten threshold rules, pooled conformal thresholds meet a 1% target in distribution but block 35-66% of unseen role-play prompts. PAC and Mondrian calibration do not close the gap, and weighted conformal prediction misses its target in 18% of settings. Calibrating on unlabelled traffic at level $α(1-\barπ)$, where $\barπ$ bounds the attack share, keeps the FPR at or below target for any attack scores, and it held in all 960 settings we tested. The guarantee lasts only as long as the sample is current: one guard&#39;s FP</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="dispatchevolve: autonomous policy evolution for industrial ride-hailing dispatch engines with multi-objective constraints  ">
   <div class="item-meta">
     <span class="badge kind-paper">논문</span>
     
@@ -56,6 +182,27 @@
   
   <div class="tags">
     <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="" data-source="arXiv" data-text="a crash dataset of vehicles using l2+ driver assistance: time series and scene semantics  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-18</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.31463" target="_blank" rel="noopener noreferrer">A crash dataset of vehicles using L2+ driver assistance: time series and scene semantics</a></h3>
+  
+  <p class="authors">Yijun Zhang, Hui Zhang, James Haworth, Zhenfeng Ma, Zhen Gu, Yitai Cheng, Kai Tian</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The growing use of L2+ driver assistance systems has raised concerns about system performance and driver supervision during crashes. Limited access to vehicle data makes it difficult to reconstruct human-machine interactions before impact. This study presents a structured dataset of 326 real-world assisted-driving crashes collected from dashcam videos shared on social media. To our knowledge, this is the first crash dataset to provide vehicle motion time series and driver assistance status extracted directly from vehicle displays and aligned to first impact. Object detection and optical character recognition (OCR) methods were used to extract speed, driving mode and pedal states frame by frame. Speed readings came directly from the vehicle display without estimation from video footage. A large multimodal model extracted 15 scene semantics fields. The dataset contains 24,269 frame-level records, including automatic emergency braking status for 80 cases. Two researchers independently verified all records. The dataset supports risk modelling, human-machine interaction analysis and crash reconstruction validation.</p></details>
+  
+  <div class="tags">
+    
     
   </div>
 </article><article class="item" data-kind="paper" data-tags="model-extraction" data-source="arXiv" data-text="polyclone: probe-anchored multi-domain model extraction  ">
@@ -2535,6 +2682,27 @@
   <div class="tags">
     <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a>
     <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="article" data-tags="" data-source="OpenAI News" data-text="firmware vulnerability research with codex  ">
+  <div class="item-meta">
+    <span class="badge kind-article">아티클</span>
+    
+    
+    <span class="src">OpenAI News</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://openai.com/business/learn/firmware-vulnerability-research-with-codex" target="_blank" rel="noopener noreferrer">Firmware Vulnerability Research With Codex</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.</p></details>
+  
+  <div class="tags">
+    
+    
   </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-95857  ">
   <div class="item-meta">
@@ -6596,7 +6764,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-21 19:09 UTC · 사이트 빌드: 2026-12-21 19:09 UTC</p>
+    <p>마지막 수집: 2026-12-22 02:41 UTC · 사이트 빌드: 2026-12-22 02:41 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
