@@ -31,13 +31,34 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (161)</option><option value="prompt-injection">프롬프트 인젝션 (93)</option><option value="red-teaming">레드티밍·평가 (78)</option><option value="agent-tool-abuse">에이전트·도구 악용 (66)</option><option value="jailbreak">탈옥(Jailbreak) (36)</option><option value="data-poisoning">데이터·모델 포이즈닝 (33)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (28)</option><option value="privacy-attacks">프라이버시 공격 (20)</option><option value="mcp-security">MCP 보안 (20)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (12)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="output-handling">부적절한 출력 처리 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (219)</option><option value="NVD (CVE)">NVD (CVE) (129)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (161)</option><option value="prompt-injection">프롬프트 인젝션 (93)</option><option value="red-teaming">레드티밍·평가 (78)</option><option value="agent-tool-abuse">에이전트·도구 악용 (67)</option><option value="jailbreak">탈옥(Jailbreak) (36)</option><option value="data-poisoning">데이터·모델 포이즈닝 (33)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (28)</option><option value="privacy-attacks">프라이버시 공격 (20)</option><option value="mcp-security">MCP 보안 (20)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (12)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="output-handling">부적절한 출력 처리 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (219)</option><option value="NVD (CVE)">NVD (CVE) (130)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="purpagent: integrating security reasoning into coding agents  ">
+<article class="item" data-kind="cve" data-tags="agent-tool-abuse" data-source="NVD (CVE)" data-text="cve-2026-158944  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 8.6</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158944" target="_blank" rel="noopener noreferrer">CVE-2026-158944</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Mercury Agent before 1.1.11 contains an OS command injection vulnerability in PermissionManager.checkShellCommand() that allows attackers to bypass approval checks by chaining shell segments. Attackers influencing tool calls through prompt-injected content can append commands to auto-approved prefixes like &#39;echo ok;&#39; to execute blocklisted commands without user approval.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="purpagent: integrating security reasoning into coding agents  ">
   <div class="item-meta">
     <span class="badge kind-paper">논문</span>
     
@@ -7667,7 +7688,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-23 16:43 UTC · 사이트 빌드: 2026-12-23 16:43 UTC</p>
+    <p>마지막 수집: 2026-12-24 01:28 UTC · 사이트 빌드: 2026-12-24 01:28 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
