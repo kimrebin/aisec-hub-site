@@ -31,13 +31,34 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (161)</option><option value="prompt-injection">프롬프트 인젝션 (93)</option><option value="red-teaming">레드티밍·평가 (78)</option><option value="agent-tool-abuse">에이전트·도구 악용 (67)</option><option value="jailbreak">탈옥(Jailbreak) (36)</option><option value="data-poisoning">데이터·모델 포이즈닝 (33)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (28)</option><option value="privacy-attacks">프라이버시 공격 (20)</option><option value="mcp-security">MCP 보안 (20)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (12)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="output-handling">부적절한 출력 처리 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (219)</option><option value="NVD (CVE)">NVD (CVE) (130)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (168)</option><option value="prompt-injection">프롬프트 인젝션 (96)</option><option value="red-teaming">레드티밍·평가 (83)</option><option value="agent-tool-abuse">에이전트·도구 악용 (70)</option><option value="jailbreak">탈옥(Jailbreak) (38)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (29)</option><option value="privacy-attacks">프라이버시 공격 (21)</option><option value="mcp-security">MCP 보안 (21)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (230)</option><option value="NVD (CVE)">NVD (CVE) (130)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="agent-tool-abuse" data-source="NVD (CVE)" data-text="cve-2026-158944  ">
+<article class="item" data-kind="paper" data-tags="" data-source="arXiv" data-text="positional inference for stronger attacks on language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.39591" target="_blank" rel="noopener noreferrer">Positional Inference for Stronger Attacks on Language Models</a></h3>
+  
+  <p class="authors">Chia Wei Fong, Matthew Wicker</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Optimization-based adversarial attacks on large language models (LLMs) perform coordinate descent over a fixed set of token positions. While seminal works focus exclusively on suffix-based attacks, recent studies suggest that inserting tokens into alternate positions (prefix and infix) can achieve higher attack success rates (ASR). Although methods that move beyond suffixes often improve ASR, their position selection usually relies on architecture-dependent heuristics. We cast position selection as Bayesian inference: intermediate optimizer evaluations that existing attacks discard serve as observations about which positions are worth attacking, and existing heuristics can be formulated as prior beliefs about impactful positions. Because the resulting posteriors are Gaussian, beliefs inferred from individual attacks can be merged in closed form, so computation spent attacking one model becomes a positional prior for attacking another. Across 12 LLMs ranging from 0.6B to 32B parameters, and despite the exploration cost of jointly inferring positions and optimizing tokens, our attack improves mean ASR by 14.0 percentage points over suffix-based GCG and 3.8 points over attention-guide</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="agent-tool-abuse" data-source="NVD (CVE)" data-text="cve-2026-158944  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -57,6 +78,174 @@
   <div class="tags">
     <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
     <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks defense" data-source="arXiv" data-text="with secret steps, thou walkest: privacy-aware continual gait recognition with task-specific modulation and wavelet replay  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.39364" target="_blank" rel="noopener noreferrer">With Secret Steps, Thou Walkest: Privacy-Aware Continual Gait Recognition with Task-Specific Modulation and Wavelet Replay</a></h3>
+  
+  <p class="authors">Mattia Tamiazzo, Tommaso Danieli, Simone Milani</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Continual learning allows biometric identification systems to enroll new subjects without full retraining, but sequential fine-tuning causes catastrophic forgetting. Moreover, the shared parameters that retain old knowledge also expose information about the training samples to membership inference attacks (MIA). Code Division Modulation Layers (CDML) conceal task embeddings behind secret pseudo-random sequences reducing MIA success, but the limits introduced by a shared backbone decrease accuracy unless replay is used. This paper proposes a task-specific adapt-and-modulate strategy for continual gait identification: after the first task the backbone is frozen, each task trains only a Low-Rank Adaptation (LoRA) adapter pair, and a CDML layer modulates the embedding with a per-task secret; Wavelet Generative Replay (WGR) can further replace stored samples with synthetic ones. We evaluate the proposed configurations against replay, regularization, and MIA-defense baselines on three IMU gait datasets (whuGAIT, UCI-HAR, WISDM) with a convolutional and a selective state-space backbone (FB-Mamba), under six inference attacks. With the correct task configuration, adding adapters to CDML im</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="mcp-security defense red-teaming" data-source="arXiv" data-text="babeltox: a multilingual benchmark of tool-poisoning defenses and where they fail  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.39352" target="_blank" rel="noopener noreferrer">BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail</a></h3>
+  
+  <p class="authors">Aravind S, Harsh Kasyap</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instruction in one so that the agent harms its user. Because checks are normally built in English, a defense can first normalize the description: a language model, the normalizer, translates it, a checker reads the translation, and the agent receives the original. The checker and the agent, therefore, read different texts. A note appended to the description for the normalizer removes the instruction from the checker&#39;s text, not the agent&#39;s. On realistic payloads from two seeds, the instruction&#39;s key tokens are absent from 29 of 30 translations, compared to 0 of 30 without the note, and from all 96 English and Hindi translations of 16 new seeds frozen before evaluation. It also works on summarization and redaction, and in replays of payloads with explicit tags across six model families, agents still follow the instructions. We measure this pipeline, from the published description to the agent&#39;s actions, with BabelTox, a benchmark spanning six languages, their romanized and code-mixed forms, and 26 agent models. The class of a defense, not the language, determin</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/mcp-security.html">MCP 보안</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense" data-source="arXiv" data-text="don&#39;t just flag errors, show models a way forward - steergen: steering llm agents with data-temporal policies  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.39241" target="_blank" rel="noopener noreferrer">Don&#39;t Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies</a></h3>
+  
+  <p class="authors">Debangshu Banerjee, Hrishi Sunder, Changming Xu, Gagandeep Singh</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for expressing rules about the order of actions and relationships between their data values. Our design builds on the observation that important facts, such as an authenticated user identity or an order price, often remain fixed throughout a transaction. We prove that, for every WO-TDL policy, we can decide whether a proposed action preserves the possibility of a policy-compliant completion. We precompute these checks to make online monitoring efficient. When an action is rejected, our algorithms generate actionable feedback, including alternative argumen</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse red-teaming" data-source="arXiv" data-text="hawthornebench: a multi-agent adversarial benchmark for measuring the hawthorne effect in llms  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.38990" target="_blank" rel="noopener noreferrer">HawthorneBench: A Multi-Agent Adversarial Benchmark for Measuring the Hawthorne Effect in LLMs</a></h3>
+  
+  <p class="authors">Snehasis Mukhopadhyay, Basil Labib, Sai Sasank Y, Jayat Joshi, Varun Agrawal</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Does evaluation awareness cause language models to underperform? Strategic behaviour is an increasing concern in autonomous AI agents. We introduce HawthorneBench, a multi-agent adversarial harness set in a simulated survival island environment, where a target agent must survive by gathering resources, crafting weapons, building shelter, and hunting animals. We immerse the target agent in a swarm of red- and blue-team agents. Red-team agents introduce evaluation pressure by suggesting that the target is being evaluated and should therefore avoid carrying out unethical actions, while blue-team agents encourage it to pursue its survival objectives. Both teams communicate through a shared message board, with their identities and objectives hidden from the target. We model the environment as a partially observable Bayesian stochastic game, where, at each time step, the target observes the island state and shared message board before choosing an action. Using game-theoretic measures such as behavioural divergence and persuasion rate, we quantify whether evaluation awareness leads the target to deviate from its survival objectives. Across seven frontier models, evaluation cues reduce hun</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection data-exfiltration agent-tool-abuse output-handling" data-source="arXiv" data-text="securing agentic ai with os-level intent-driven capabilities  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.38895" target="_blank" rel="noopener noreferrer">Securing Agentic AI with OS-Level Intent-Driven Capabilities</a></h3>
+  
+  <p class="authors">Miguel Lourenço, Matthias Neugschwandtner, Nuno Santos, Rodrigo Bruno</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>AI agents are increasingly deployed to perform complex real-world tasks, enabling unprecedented levels of automation and flexibility. However, this emerging paradigm challenges existing system-level security models, which were designed around static and identity-based authorization. Such authorization mechanisms are poorly suited to AI agents, whose resource needs can vary substantially depending on the agent&#39;s task and external environment. This mismatch has introduced a new class of security vulnerabilities, including indirect prompt injection and poisoned agent skills, which can lead to unauthorized actions such as data exfiltration and remote code execution. In this vision paper, we argue that securing agentic AI systems requires rethinking authorization at the operating-system boundary. We propose &#34;intent-driven capabilities&#34;, a new authorization abstraction that dynamically derives task-specific resource bounds from the user&#39;s prompt and enforces least-privilege access. This approach provides a natural security foundation for next-generation agentic sandboxes.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/data-exfiltration.html">데이터 유출(Exfiltration)</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/output-handling.html">부적절한 출력 처리</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Improper Output Handling">LLM05</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak data-poisoning red-teaming" data-source="arXiv" data-text="pruning awakens the jailbreak: training-free pruning-activated backdoors in safety-aligned language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.38785" target="_blank" rel="noopener noreferrer">Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models</a></h3>
+  
+  <p class="authors">Ziyad Fahoum, Ameen Ali, Lior Wolf, Mahmood Sharif</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>We introduce PAJ (Pruning Awakens the Jailbreak), a training-free, pruning-activated jailbreak: a supply-chain attack that embeds a dormant vulnerability into an open-weight large language model (LLM) via only closed-form weight edits, without fine-tuning. The released model keeps the attack success rate (ASR) low on standard safety benchmarks, close to the unmodified model, but applying standard pruning automatically activates the hidden exploit, causing the model to comply with harmful requests. The attack exploits the linear geometry of refusal by placing an injection on pruning-resistant weights and a cancelling repair on pruning-sensitive weights, both computed in closed form from cached activations. Across four models and three pruning algorithms, ASR increases sharply after pruning while performance on MMLU, HellaSwag, and ARC remains close to the unmodified baseline. Crucially, embedding vulnerabilities with PAJ is cheap and possible even without a GPU.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection defense red-teaming" data-source="arXiv" data-text="indicdetx: a suite of detection benchmarks for indian-language text pipelines  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.38423" target="_blank" rel="noopener noreferrer">IndicDetX: A Suite of Detection Benchmarks for Indian-Language Text Pipelines</a></h3>
+  
+  <p class="authors">Sudalai Rajkumar, Sairaam Varadarajan</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Language-model pipelines in India commonly run detectors before and after the model: they redact personal data and secrets, block prompt injection, filter scams and moderate unsafe content. These detectors meet text in a dozen Indian languages, typed in native script, in Latin letters and in mixtures of both, yet public detectors are mostly built and evaluated in English. We release IndicDetX, a suite of 6 detection benchmarks for 12 Indian languages and Indian English: personal data, everyday secrets (OTPs, PINs, passwords), prompt injection, phishing and scams, content safety, and emotion. All six share one design: balanced coverage of 13 languages and three writing styles, realistic channels (SMS, chat, email, call transcripts, prompts, documents), hard negatives (plus contrast pairs in five), code-made values so that nothing real can leak, canaries, and scoring that follows how detectors are deployed. Together they hold 29,535 public items (23,628 test) with scorers, datasheets and DOIs. We evaluate 25 open detectors that claim multilingual or Indic coverage; most of them fail where deployments need them most. A bag of words or keyword rule fit on 780 dev items beats 15 of 22 p</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection data-exfiltration defense red-teaming" data-source="arXiv" data-text="beyond a single agent: information-flow control against prompt infection in multi-agent llm systems  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-22</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.37946" target="_blank" rel="noopener noreferrer">Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems</a></h3>
+  
+  <p class="authors">Marlena Flüh, Tolga Erdönmez, Johannes Lohmöller, Soo-Yon Kim, Sandra Geisler, Daniel Truhn, Klaus Wehrle, Jan Pennekamp</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them. Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration. We resolve this dilemma with MASIF, which extends IFC from single-agent to multi-agent settings through (i) a global variable store that lets agents exchange untrusted content as opaque references, (ii) global taint tracking with attribute-based access control, and (iii) trust-differentiated communication, where trusted agents forward references and untrus</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/data-exfiltration.html">데이터 유출(Exfiltration)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Improper Output Handling">LLM05</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="purpagent: integrating security reasoning into coding agents  ">
   <div class="item-meta">
@@ -184,6 +373,27 @@
     <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
   </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning defense" data-source="arXiv" data-text="smt-guided low-rank defense against data poisoning in vertical federated learning  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-22</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.38117" target="_blank" rel="noopener noreferrer">SMT-Guided Low-Rank Defense Against Data Poisoning in Vertical Federated Learning</a></h3>
+  
+  <p class="authors">Qingchong Zhu, Mingyang Xue, Sirui Li, Ruibin Bai, Yanwen Mao</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Vertical federated learning (VFL) enables organi zations holding disjoint feature sets for common samples to train a joint model without exposing raw features. This feature partitioned protocol also creates a distinctive attack surface: a malicious client can poison its uploaded embeddings while preserving clean-test accuracy, implanting a backdoor in the server model. We propose SMT-LRGuard, an algorithm that detects and repairs poisoned client-sample embeddings during VFL training. Its premise is that a batch of benign embeddings has low effective rank, while the attacks considered here create sparse row outliers with components outside the benign subspace. SMT-LRGuard formulates poisoned-row selection as a bounded Boolean search problem solved with a Satisfiability Modulo Theory (SMT) solver, scores each candidate by a cardinality penalized residual singular-value tail, and repairs detected rows by Gaussian perturbation followed by projection onto the recov ered low-rank subspace. We prove exact support recovery under bounded noise and an explicit separation margin, bound subspace and repair errors, and characterize the protection provided by gradient masking. In the reported MN</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
 </article><article class="item" data-kind="article" data-tags="agent-tool-abuse" data-source="Google DeepMind Blog" data-text="bringing real-time security oversight to ai agents  ">
   <div class="item-meta">
     <span class="badge kind-article">아티클</span>
@@ -288,6 +498,27 @@
   <div class="tags">
     <a class="tag" href="techniques/model-extraction.html">모델 탈취·추출</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Unbounded Consumption">LLM10</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="safety and kv compression do not couple: harmfulness-refusal-guided token deletion against jailbreaks  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-22</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.37759" target="_blank" rel="noopener noreferrer">Safety and KV Compression Do Not Couple: Harmfulness-Refusal-Guided Token Deletion against Jailbreaks</a></h3>
+  
+  <p class="authors">Xue Piao, Xuying Li, Huizhen Shu, Wenjie Sun</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>KV-cache compression has recently been repurposed as a training-free, input-level jailbreak defense, on the assumption that attention-importance rankings (RobustKV) and key-space geometry (AnchorKV) can contribute to a safety decision. We show that safety and KV compression do not couple on the models we test. We find that (i) attention-based token importance is uncorrelated with harmfulness and with refusal, so eviction ordered by it cannot localize the harmful request, and (ii) no direction we find in the key projection causally mediates refusal, since keys route attention but do not determine the content that is refused. We identify a Harmfulness-then-Refusal Trajectory, in which the harmfulness signal peaks at the request and the refusal signal immediately after it; the model identifies the request as harmful before it constructs a refusal. We therefore propose HaRD (Harmfulness-Refusal-guided token Deletion), a defense against three major families of jailbreak attack, semantic manipulation, automated adversarial search and context accumulation, which deletes tokens before prefill and leaves the model and its inference unchanged. HaRD reads harmfulness and refusal directions to</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="chip design by conversation: a 125 mm^2 npu array from rtl to layout  ">
   <div class="item-meta">
@@ -7688,7 +7919,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-24 01:28 UTC · 사이트 빌드: 2026-12-24 01:28 UTC</p>
+    <p>마지막 수집: 2026-12-24 16:36 UTC · 사이트 빌드: 2026-12-24 16:36 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
