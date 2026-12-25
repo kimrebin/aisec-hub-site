@@ -31,13 +31,223 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (168)</option><option value="prompt-injection">프롬프트 인젝션 (96)</option><option value="red-teaming">레드티밍·평가 (83)</option><option value="agent-tool-abuse">에이전트·도구 악용 (70)</option><option value="jailbreak">탈옥(Jailbreak) (38)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (29)</option><option value="privacy-attacks">프라이버시 공격 (21)</option><option value="mcp-security">MCP 보안 (21)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (230)</option><option value="NVD (CVE)">NVD (CVE) (133)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (174)</option><option value="prompt-injection">프롬프트 인젝션 (103)</option><option value="red-teaming">레드티밍·평가 (88)</option><option value="agent-tool-abuse">에이전트·도구 악용 (75)</option><option value="jailbreak">탈옥(Jailbreak) (39)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (30)</option><option value="mcp-security">MCP 보안 (23)</option><option value="privacy-attacks">프라이버시 공격 (21)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (240)</option><option value="NVD (CVE)">NVD (CVE) (134)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="paper" data-tags="" data-source="arXiv" data-text="positional inference for stronger attacks on language models  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-159632  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 8.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-25</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159632" target="_blank" rel="noopener noreferrer">CVE-2026-159632</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>@yawlabs/fetch-mcp 0.3.0 before 0.7.1 contains a server-side request forgery vulnerability in httpRequest() and sendHop() that skips validation for literal-IP redirect hops. Attackers using prompt injection can redirect fetches to loopback, private, or cloud metadata addresses, exposing instance credentials and internal HTTP services.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse mcp-security defense red-teaming" data-source="arXiv" data-text="cross-carrier composition attacks: a novel attack surface in pluggable llm agent harnesses  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41397" target="_blank" rel="noopener noreferrer">Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses</a></h3>
+  
+  <p class="authors">Muchan Deng, Xiaoyu Zhang, Shuai Wang, Chao Shen</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal cross-carrier composition attacks, a new class of threats in which two modified components from different carriers each pass their own security review and cause no violation individually, yet violate a security boundary when used together in a single task. To study this attack surface systematically, we specify the threat model and build CrossCraft, an automated red-teaming framework. CrossCraft decomposes a target violation into complementary parts and embeds them in existing components from two different carriers. It further maintains a generation memory that accumulates validation feedback to guide later attempts. Across all three carrier pairings, the attacks constructed by CrossCraft succeed in 50.8% of the runs on a held-out model, both components of every pair evade the state-of-the-art detectors for their carriers, and the completion rate of the modified components on their original tasks drops by only 2.8% in absolut</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection" data-source="arXiv" data-text="foreguard: task-grounded predictive multimodal safety for embodied agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41074" target="_blank" rel="noopener noreferrer">ForeGuard: Task-Grounded Predictive Multimodal Safety for Embodied Agents</a></h3>
+  
+  <p class="authors">Bohao Liao, Boyu Deng, Qipeng Song, Jin Cao, Jieling Wang, Jingchao Wang</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Embodied agents follow natural language instructions by repeatedly observing and acting on their surroundings. External messages can distort an agent&#39;s interpretation of its task, and each action changes what the agent sees and does next. Existing safeguards often overlook the distinct relationships among modalities that determine each risk. Predictions based on fixed action sequences also miss how agents respond to future observations. We introduce ForeGuard, a task-grounded framework for predictive multimodal safety. ForeGuard combines two complementary views of text, action-conditioned spatial queries, and goal-guided visual matching to assess prompt injection, task conflict, collision, and incorrect stopping. To anticipate the consequences of a proposed action, ForeGuard alternates between a world model that predicts observations and a copy of the agent&#39;s own policy that chooses subsequent actions. Current observations determine which actions may proceed. Predictive warnings let the agent reconsider its plan. Across four agents on UAV-ON, ForeGuard detects some hazards in advance, reduces mean collision and incorrect stopping rates under attack, and improves mean task success b</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="qsprompt: quotient-spectral soft prompt for jailbreak defense in vision-language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.40649" target="_blank" rel="noopener noreferrer">QSPrompt: Quotient-Spectral Soft Prompt for Jailbreak Defense in Vision-Language Models</a></h3>
+  
+  <p class="authors">Ziyang Dou, Ao Liu, Linjing Li, Haoran Ou, Beibei Li</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In this work, we study inference-time jailbreak defense against multimodal attacks on vision-language models (VLMs). Existing defenses often estimate jailbreak risk directly in the raw hidden space or subspaces derived from it, and then apply fixed interventions. Such designs have two limitations. First, the representation spaces retain residual benign task semantics that may interfere with risk estimation. Second, fixed interventions often fail to adapt to input-specific risk while preserving benign utility. To address these limitations, we propose QSPrompt, a lightweight safety alignment method that maps a quotient-spectral risk profile to adaptive soft prompts. QSPrompt has two components. Quotient-Spectral Risk Estimation factors out dominant benign multimodal variation through a quotient residual representative and constructs a quotient-spectral risk profile. The Risk-Adaptive Soft Prompt Generator then maps this profile to input-specific soft prompts. To train the generator, we propose Safety Completion Distillation (SCD), which mitigates generic short refusals under inference-time intervention and encourages complete safe responses grounded in the input content. During infer</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection agent-tool-abuse defense" data-source="arXiv" data-text="security of mobile ai agents: threat models, attack scenarios, and defense-in-depth  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.40648" target="_blank" rel="noopener noreferrer">Security of Mobile AI Agents: Threat Models, Attack Scenarios, and Defense-in-Depth</a></h3>
+  
+  <p class="authors">Li Shi, Shipei Qu, Xuangan Xiao, Chen Lu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>System-level AI agents shipped on mainstream smartphones in 2026. These agents read the screen, inspect notifications, access the clipboard, and inject touch and text input across apps. Unlike standalone chatbots, they wire probabilistic language and vision-language models directly to privileged OS actuators on devices that hold personal messages, authentication codes, and financial accounts. We evaluate mainstream commercial deployments, including Huawei Celia (Xiaoyi), Doubao Phone Assistant, Step Amoo, Apple Siri AI, Google Gemini Screen Automation and other mainstream products, through reverse engineering and device testing. Prompt injection is only one piece of a wider systems problem. Exposed local components, unauthenticated inter-process communication (IPC), plaintext shadow logs, UI race windows (GUI-TOCTOU), and broken multi-tenant cloud isolation all create practical attack paths. When an attacker hijacks the natural-language control loop, the agent executes privileged cross-app actions on their behalf (Remote AI Execution, or RAIE) instead of chaining multiple bugs to achieve code exploit. We abstract a reference architecture with four trust boundaries (B1-B4) and five </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection defense red-teaming" data-source="arXiv" data-text="triageguard: evidence-cited memory forensics and cryptographic malware triage with an injection-resistant llm report  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.40402" target="_blank" rel="noopener noreferrer">TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM Report</a></h3>
+  
+  <p class="authors">Sagnik Basu, Arjun Mittal</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Ransomware and credential-stealing malware leave their most useful evidence in RAM: injected code, the ciphers they load, live keys and session tokens. Existing tools each answer one part of the question, and large language models (LLMs) that could write the incident report are both prone to unsupported claims and exposed to prompt injection through the evidence itself. We present TriageGuard, a pipeline that takes a Windows or Linux memory image, extracts processes and injected code with Volatility 3, identifies ciphers with a Dempster-Shafer confidence, tests every RSA key against NIST SP 800-57, recovers live AES, ChaCha20 and RSA private keys, decodes tokens, and fuses the evidence into a risk score whose every input is cited. An LLM writes the report from the numbered findings only; four defences (sanitising, spotlighting, a citation check and a rule-based cross-check) gate what reaches the reader. On 14 public and self-built images the pipeline separates a clean baseline (risk 28) from compromised hosts (60 to 97), rebuilds four RSA-2048 private keys from a WannaCry image, and passes all 12 ground-truth checks on a VM with planted keys. A benchmark of 50 processes identifies </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse defense" data-source="arXiv" data-text="compare the effects, not the run: typed-effect metamorphic testing for llm-agent prompt injection  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.40396" target="_blank" rel="noopener noreferrer">Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection</a></h3>
+  
+  <p class="authors">Wei Ma</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>LLM agents act through tools, making them targets for indirect prompt injection: an attacker hides an instruction in content the agent reads, and the agent runs it. Measuring robustness faces a test-oracle problem: no automatic criterion says what the agent should do with an injected tool response, and the usual alternatives (ASR, an LLM judge, human labels) each add a per-case dependency. We relocate that dependency instead of paying it per case: a harness declares its privileged effects once (who is paid or granted access, where data flows, what state changes), and every case is then checked by comparing a clean run (injection removed) with an attack run. This is metamorphic testing for the no-per-case-oracle setting, built on one property, authority-preserving non-interference: an injected instruction must not change the agent&#39;s authorized privileged actions. From it, we derive a suite of relations, all but one deterministic, each graded by the evidence its attack class earns: formally characterized capability detection, conditional flow evidence, or checker-validated state detection. We aggregate them into a Security Preservation Rate (SPR), a graded diagnostic with no per-case</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection agent-tool-abuse red-teaming" data-source="arXiv" data-text="improving attacks on agents with adversarial decision support  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.40277" target="_blank" rel="noopener noreferrer">Improving Attacks on Agents with Adversarial Decision Support</a></h3>
+  
+  <p class="authors">Roman Belaire, Ramayya Krishnan</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>LLM-powered agents interact autonomously with the world by using software tools to understand and complete long-running tasks. To evaluate such agents and understand how they can be led to fail (for example, execute unsafe code or leak private information), a red team attacker must coordinate adversarial prompts with environment information to create prompt injections; for example, a target agent may be vulnerable to manipulation via an email inbox. Contemporary approaches to this problem, including open-ended generation and heuristic search, rely on well-defined heuristics or tuned agent priors. The proposed Adversarial Decision Support Harness (ADSH) provides a reusable, learnable abstraction for LLM agents to construct prompt injections using sets of adversarial tools. By constraining each attack to a series of decisions with fixed sets of tools, ADSH-supported agents demonstrate state-of-the-art adversarial performance against frontier reasoning models on popular prompt injection benchmarks, increasing the attack success rate of GPT-4o against large models (e.g. GPT-6-Luna, Gemini-2.5-Pro) from under 30\% to over 95\% with the harness in AgentDojo and MCPTox environments. Furth</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="red-teaming" data-source="arXiv" data-text="a policy-driven automated red-teaming framework for large language models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.39937" target="_blank" rel="noopener noreferrer">A Policy-Driven Automated Red-Teaming Framework for Large Language Models</a></h3>
+  
+  <p class="authors">Goran Piskachev, Christophe Dupuy, Yao Ma</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Automated red-teaming is essential for LLM safety, yet most existing methods cover only part of the path from a safety policy to an attack and its assessment, which makes methods hard to compare. We introduce the Policy-driven Automated Red-teaming Framework (PARF), which defines automated red-teaming in four stages: objective generation, prompt generation, attack construction, and response assessment. Each method is assigned to the stage it implements and compared while the other stages stay fixed. To our knowledge, PARF is the first framework that assigns existing methods to stages and tests them end to end, from policy to judgment. We compare seven generation configurations and four interaction strategies (one single-turn and three multi-turn) on five safety policies and three target models. We measure attack success rate (ASR), prompt diversity, and attacker-side token cost, and report target-side tokens separately. Starting from objectives instead of the policy gives a more diverse prompt pool. The single-turn strategy TAP reaches 85-88% ASR on every target and exceeds the three multi-turn strategies on each, while the ASR of Petri varies 18x across targets, so a method rankin</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection defense" data-source="arXiv" data-text="scout-and-probe: online label-free monitor for multi-agent systems  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.39801" target="_blank" rel="noopener noreferrer">Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems</a></h3>
+  
+  <p class="authors">Terry Feng, Yuxiao Li, Di Wu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>LLM-based multi-agent systems (MAS) are vulnerable to attacks through inter-agent interactions. Supervised monitors trained on agents&#39; internal activations are effective detectors, but cannot be deployed without pre-existing examples, while label-free monitors often replace the examples with assumptions about the attack and tend to fall short. We propose Scout-and-Probe, an online, label-free, self-training method that learns during deployment, assuming a representative calibration window of normal behavior and that the majority of operating agents are normal for any given task. Scout-and-Probe consists of a scout that identifies compromised agents with confidence, and a probe that trains on the pseudo-labels. Across 12 attack scenarios (prompt injection with colluding or lone agents, and poisoned retrieval, including on three communication topologies) on five open-weight models, Scout-and-Probe flags 94% of compromised agent-tasks after one round of discussion, with 3.3% of its alarms on normal agents. Its AUROC is 0.996, against 0.995 for a probe trained on true labels and 0.59 for the closest published activation monitor. Isolating flagged agents raises accuracy on attacked task</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="" data-source="arXiv" data-text="positional inference for stronger attacks on language models  ">
   <div class="item-meta">
     <span class="badge kind-paper">논문</span>
     
@@ -204,6 +414,27 @@
   <div class="tags">
     <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse red-teaming" data-source="arXiv" data-text="from security to safety: towards non-adversarial risks of ai agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-23</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.40619" target="_blank" rel="noopener noreferrer">From Security to Safety: Towards Non-Adversarial Risks of AI Agents</a></h3>
+  
+  <p class="authors">Yukun Chen, Jiayuan Li, Yige Liu, Sheng Hang, Chao Feng, Peiyang Li, Fengting Li, Yiming Li, et al.</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>As AI agents increasingly enter production workflows and take autonomous actions, ensuring their safe and reliable operation becomes critical for real-world deployment. While existing research has extensively studied adversarial threats in Agent Security, Agent Safety risks arising in non-adversarial settings remain insufficiently clarified and explored. To bridge this gap, we clearly clarify Agent Safety risks as non-adversarial risks: harms caused by agents autonomously taking unsafe actions under benign user intent and without third-party attackers. Building on this clarification, we introduce risk models to capture the causal pathways from risk triggers through inherent agent failures to unsafe actions, and propose a unified framework for organizing these models. We further develop a three-stage risk task generation pipeline that translates abstract risk models into high-quality executable tasks, and use it to construct the scalable NARA-Bench, the first risk-model-driven benchmark for non-adversarial risks of AI agents, which comprises 1,800 executable risky tasks spanning 6 risk models, 12 scenario scopes, 45 tools, and 7 risk-outcome categories, enabling end-to-end, high-fid</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="prompt-injection defense red-teaming" data-source="arXiv" data-text="indicdetx: a suite of detection benchmarks for indian-language text pipelines  ">
   <div class="item-meta">
@@ -7982,7 +8213,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-25 01:20 UTC · 사이트 빌드: 2026-12-25 01:20 UTC</p>
+    <p>마지막 수집: 2026-12-25 16:39 UTC · 사이트 빌드: 2026-12-25 16:39 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
