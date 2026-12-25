@@ -32,7 +32,7 @@
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
   <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (168)</option><option value="prompt-injection">프롬프트 인젝션 (96)</option><option value="red-teaming">레드티밍·평가 (83)</option><option value="agent-tool-abuse">에이전트·도구 악용 (70)</option><option value="jailbreak">탈옥(Jailbreak) (38)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (29)</option><option value="privacy-attacks">프라이버시 공격 (21)</option><option value="mcp-security">MCP 보안 (21)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (230)</option><option value="NVD (CVE)">NVD (CVE) (130)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (230)</option><option value="NVD (CVE)">NVD (CVE) (133)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
@@ -5434,6 +5434,69 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-143263  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-03</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143263" target="_blank" rel="noopener noreferrer">CVE-2026-143263</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: netfilter: nat: zero newrange before filling it in nf_nat_masquerade_ipv4(), nf_nat_masquerade_ipv6(), netmap_tg4() and netmap_tg6() each build a stack-local struct nf_nat_range2 from the caller-supplied range, inheriting range-&gt;flags unmodified. Two of them only memset() the min_addr/max_addr members, the other two don&#39;t memset() anything at all, so newrange.base_proto is left as stack garbage. If the inherited flags include NF_NAT_RANGE_PROTO_OFFSET, nf_nat_l4proto_unique_tuple() reads range-&gt;base_proto.all to compute the NAT port offset. Neither the NETMAP nor the MASQUERADE targets mask the flags field in their checkentry callback, so this uninitialized stack value can end up feeding the NAT port selection. The per-member memset()s are not enough: they have to enumerate every field that must be cleared, and base_proto was missed when NF_NAT_RANGE_PROTO_OFFSET/base_proto was added to the struct. memset() the whole struct instead, so every member is covered regardless of which ones get explicitly assigned afterwards. There are other places that miss this, but those hardcode .flags so nat core won&#39;t read from the </p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-143210  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.8</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-03</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143210" target="_blank" rel="noopener noreferrer">CVE-2026-143210</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: net: skbuff: uncharge trimmed zerocopy frags on error __zerocopy_sg_from_iter() accounts for the frags that it adds even when it returns an error: it adds the growth of skb-&gt;truesize to sk_wmem_queued and, unless the skb is pure zerocopy, charges it to the socket. On error, skb_zerocopy_iter_stream() cannot free the skb, as it may hold data from an earlier send. It trims the new frags, but leaves skb-&gt;truesize and their accounting in place. Repeated failed sends to the same skb accumulate this stale accounting. This can inflate TCP memory accounting past tcp_mem, and can wrap skb-&gt;truesize, leading to a use-after-free of the socket. Undo the accounting after the trim. If the trim fails, the frags and their accounting remain. The trim only fails if the skb is cloned, which is not expected for the unsent skb at the TCP write queue tail. The issue was found by an LLM. [willemb: revised commit message]</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-143161  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.8</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-03</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143161" target="_blank" rel="noopener noreferrer">CVE-2026-143161</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>In the Linux kernel, the following vulnerability has been resolved: net/rds: Do not unpin a page after a failed atomic pin rds_cmsg_atomic() assumes that a non-NULL output from rds_pin_pages() represents a pin that it owns. However, pin_user_pages_fast() can roll back a fast-GUP pin after racing fork() and then fail in the slow path, for example after a concurrent mprotect(PROT_NONE). The output slot can still contain the already-unpinned page. The common error path calls unpin_user_page() on that stale pointer. This can consume another subsystem&#39;s pin and allow the page to be freed while it is still in use. A local unprivileged reproducer triggers a KASAN use-after-free write through an io_uring registered buffer. Clear page when rds_pin_pages() does not return one. The error path continues to release the page on errors after a successful pin, and successful requests retain their existing ownership and behavior. All four RDS atomic ancillary operations share this path. The issue was found by an LLM.</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-143153  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -7919,7 +7982,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-24 16:36 UTC · 사이트 빌드: 2026-12-24 16:36 UTC</p>
+    <p>마지막 수집: 2026-12-25 01:20 UTC · 사이트 빌드: 2026-12-25 01:20 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
