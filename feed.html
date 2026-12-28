@@ -31,13 +31,34 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (174)</option><option value="prompt-injection">프롬프트 인젝션 (104)</option><option value="red-teaming">레드티밍·평가 (88)</option><option value="agent-tool-abuse">에이전트·도구 악용 (75)</option><option value="jailbreak">탈옥(Jailbreak) (39)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (30)</option><option value="mcp-security">MCP 보안 (24)</option><option value="privacy-attacks">프라이버시 공격 (21)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (240)</option><option value="NVD (CVE)">NVD (CVE) (138)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (174)</option><option value="prompt-injection">프롬프트 인젝션 (105)</option><option value="red-teaming">레드티밍·평가 (88)</option><option value="agent-tool-abuse">에이전트·도구 악용 (75)</option><option value="jailbreak">탈옥(Jailbreak) (39)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (30)</option><option value="mcp-security">MCP 보안 (24)</option><option value="privacy-attacks">프라이버시 공격 (21)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (240)</option><option value="NVD (CVE)">NVD (CVE) (139)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-160584  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-160849  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 5.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160849" target="_blank" rel="noopener noreferrer">CVE-2026-160849</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>browser-use through 1.0.12 contains an allowlist bypass vulnerability in the wildcard host matching of allowed_domains and prohibited_domains, where fnmatch-based patterns let * cross domain-label boundaries. Attackers who steer agent navigation via prompt injection, links, or redirects can reach attacker-controlled hosts like good.com.evil.com that the allowlist accepts.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-160584  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -8297,7 +8318,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-28 01:06 UTC · 사이트 빌드: 2026-12-28 01:06 UTC</p>
+    <p>마지막 수집: 2026-12-28 20:08 UTC · 사이트 빌드: 2026-12-28 20:08 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
