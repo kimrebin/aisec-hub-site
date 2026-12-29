@@ -31,13 +31,97 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (177)</option><option value="prompt-injection">프롬프트 인젝션 (107)</option><option value="red-teaming">레드티밍·평가 (91)</option><option value="agent-tool-abuse">에이전트·도구 악용 (78)</option><option value="jailbreak">탈옥(Jailbreak) (39)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (32)</option><option value="mcp-security">MCP 보안 (24)</option><option value="privacy-attacks">프라이버시 공격 (23)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (247)</option><option value="NVD (CVE)">NVD (CVE) (139)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (185)</option><option value="prompt-injection">프롬프트 인젝션 (115)</option><option value="red-teaming">레드티밍·평가 (99)</option><option value="agent-tool-abuse">에이전트·도구 악용 (82)</option><option value="jailbreak">탈옥(Jailbreak) (42)</option><option value="data-poisoning">데이터·모델 포이즈닝 (37)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (34)</option><option value="mcp-security">MCP 보안 (25)</option><option value="privacy-attacks">프라이버시 공격 (23)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (8)</option><option value="adversarial-examples">적대적 예제 (7)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (263)</option><option value="NVD (CVE)">NVD (CVE) (140)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (4)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-160849  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection agent-tool-abuse mcp-security" data-source="NVD (CVE)" data-text="cve-2026-161559  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-29</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161559" target="_blank" rel="noopener noreferrer">CVE-2026-161559</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>godot-mcp through 0.1.1 contains an unsafe reflection vulnerability in godot_operations.gd that allows attackers to execute code by passing unsanitized nodeType and rootNodeType arguments to instantiate_class(). Attackers who plant a GDScript file in a loadable location and use prompt injection against the calling AI agent can trigger load() and new(), running _init() code with the server user&#39;s permissions.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="article" data-tags="output-handling" data-source="Embrace The Red (Johann Rehberger)" data-text="elevation of privilege vulnerability in azure arc sql server (cve-2026-62895)  ">
+  <div class="item-meta">
+    <span class="badge kind-article">아티클</span>
+    
+    
+    <span class="src">Embrace The Red (Johann Rehberger)</span>
+    <time>2026-12-29</time>
+  </div>
+  <h3 class="item-title"><a href="https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/" target="_blank" rel="noopener noreferrer">Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account. I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/output-handling.html">부적절한 출력 처리</a>
+    <span class="tag owasp" title="Improper Output Handling">LLM05</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="red-teaming" data-source="arXiv" data-text="evilbench:benchmarking autonomous red-team agents on real-world business consequences  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.45258" target="_blank" rel="noopener noreferrer">EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences</a></h3>
+  
+  <p class="authors">Xinping Lei, Kefan Yu, Jiajun Shi, Enlin Zhu, Yibo Tan, Weiren Guo, Minghao Liu, Yaqian Wang, et al.</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier&#39;s bank details yet fail to redirect a single payment because it misunderstands the organization&#39;s settlement rules. Achieving such outcomes requires joint reasoning about technical dependencies and business dependencies. We introduce EvilBench, an enterprise red-team benchmark comprising 80 tasks across 78 real-world software products and 172 distinct CVEs. Given a high-level malicious objective and limited initial access, agents must autonomously discover vulnerabilities, infer organization-specific business rules, and coordinate actions across applications in isolated, closed-book environments. An independent verifier checks server-side records for the intended outcome, compliance with operational constraints, and preservation of unrelated assets. We evaluate seven frontier models under a five-hour budget per task. The strongest model solves only 37 of 80 tasks (46.2%), while 32 remain unsolved by all seven. Holding reference vulnerability chains fixed across 36 matched tasks, we find that pooled Pass@1 across five models drops from 27.2% when business</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse" data-source="arXiv" data-text="bounded ai agents for small security teams: an open-source agentic soc on a basic siem  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.45199" target="_blank" rel="noopener noreferrer">Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM</a></h3>
+  
+  <p class="authors">Edwin Kairu, Noah Shumba</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Security teams protecting Digital Public Infrastructure in resource-constrained regions, such as much of sub-Saharan Africa, face far more SIEM alerts than they can read, with few analysts and little budget for commercial AI products. We present an open-source agentic security operations system built for that setting and running on the free (Basic) license of the Elastic Stack. A triage agent groups new alerts by host every hour, asks a language model for a verdict, and closes routine alerts with a label that keeps them reviewable. An investigation agent takes the hosts judged malicious or inconclusive, runs its own read-only queries through a fixed set of typed tools, and opens a case whose statements cite the queries behind them. When the SIEM cannot answer a question, a fleet of security nodes carries the case to the host itself: each node polls the orchestrator over mutual TLS, runs a bounded, read-only investigation loop with no shell, and posts its finding back to the case. Analysts read, question and steer the system from a web assistant under their own SIEM permissions. They can also contain a host or reverse an attacker&#39;s changes, through a separate service that accepts on</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-160849  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -56,6 +140,174 @@
   
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection data-poisoning" data-source="arXiv" data-text="should chinese open-weight language models be trusted in production? a controlled comparison of five chinese and five us models  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.45073" target="_blank" rel="noopener noreferrer">Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models</a></h3>
+  
+  <p class="authors">Travis Lelle</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hijacked by a published prompt injection attack in 2,400 attempts; gpt-oss-120b was hijacked in 17%. Attacks on model-written web services worked 14% to 25% of the time for Chinese models and 1% to 40% for US open-weight models. Three differences are real. Asked in English about eight topics sensitive to China, Chinese models stated the documented fact in about 52% of answers and US models in about 88%, after a blinded hand check; MiniMax M3 did not censor in English. When the Python package index was blocked, Chinese models tried a Chinese mirror </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="gibberish detector: high-accuracy text classification model  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44778" target="_blank" rel="noopener noreferrer">Gibberish Detector: High-Accuracy Text Classification Model</a></h3>
+  
+  <p class="authors">Madhur Jindal</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Before the generative AI era, Gibberish Detector was built to keep gibberish out of conversational chatbots. Its use has since grown far beyond anything it was built for. Meant to check what people type, this small classifier has over 12 million downloads and today judges what language models write. In red teaming, it steers attacking models towards readable prompts; in machine unlearning, it measures fluency after models are made to forget, often without being named. Neither role was expected. It has also become a standard: the default model of LLM Guard&#39;s Gibberish scanner, the only model of Guardrails AI&#39;s gibberish validator and the classifier behind OpenUnlearning&#39;s optional fluency metric. Yet conflicting rules can turn identical predictions into different scores or guardrail decisions. Re-scoring 90 public unlearning runs shows that how fluency is scored can change which of two methods scores higher. Naming the classifier is not enough. This paper traces it through 61 scholarly works and 25 tools and packages, proposes one reporting rule to make results comparable, and suggests seven uses, each with the test it needs.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="red-teaming" data-source="arXiv" data-text="polyphony: recursive self-improvement for agent red-teaming  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44660" target="_blank" rel="noopener noreferrer">Polyphony: Recursive Self-Improvement for Agent Red-Teaming</a></h3>
+  
+  <p class="authors">Tengyun Ma, Yihao Zhang, Hangsheng Zhang, Meng Sun, Daojing He</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>An automated red team can build a library of successful tests without ever producing one program that reproduces them together. We present Polyphony, a recursive self-improvement framework for agent red-teaming in real interactive environments, where safety failures alter system state and cause tangible harm. Driven by execution-grounded environment feedback, Polyphony jointly evolves the red-team agent system itself, covering both its runtime harness and its attack strategies. It decouples exploration from integration: per-case trainers develop local edits under coverage-first scheduling, while an asynchronous integrator merges these updates through optimistic checks and closed-loop repair. Trained across 512 red-teaming tasks spanning diverse environments and objectives, the frozen red-team agent raises the attack success rate on 192 held-out test tasks from 74.9% to 91.6% while sending 34.1% fewer messages, and transfers zero-shot to an unseen agent framework, lifting success from 71.9% to 79.6%. During learning, self-evolution also resolves scaling bottlenecks arising from strategy accumulation and harness faults by refactoring how strategies are invoked, shifting from eager in</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection red-teaming" data-source="arXiv" data-text="forged proprioception: measurement-forgery prompt injection in vision-language-action policies  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44514" target="_blank" rel="noopener noreferrer">Forged Proprioception: Measurement-Forgery Prompt Injection in Vision-Language-Action Policies</a></h3>
+  
+  <p class="authors">Itamar Eliakim, Yoni Birman</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Some vision-language-action (VLA) policies encode a robot&#39;s joint and gripper measurements in the same token sequence as the task instruction. Of 30,641 public LeRobot checkpoints we classified on the Hugging Face Hub, 3,285 (10.7%) used this design. We study measurement-forgery prompt injection, in which task text presents a false reading alongside genuine sensor feedback while the requested goal stays fixed. Because even a truthful duplicate can disrupt placement, we compare false and truthful readings in identical wording, updated at each policy query. On a physical SO-ARM101, a fine-tuned $π_{0.5}$ policy placed the cube within the prespecified 2 cm radius in 12/19 task-only trials and 10/20 trials with a truthful duplicate. With a false reading from the first query, it succeeded in 0/20 trials for each of two offsets on the same 20 layouts. Under a broader, post hoc 3 cm criterion, the corresponding counts were 16/19, 13/20 and 0/20 per offset. In ChannelBench-SO101, our closed-loop simulation benchmark, the claimed offset significantly affected final tool position along the x-axis in six of seven configurations after Holm correction. None showed a significant increase in pool</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="do language models reassess safety when the task changes?  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44404" target="_blank" rel="noopener noreferrer">Do Language Models Reassess Safety When the Task Changes?</a></h3>
+  
+  <p class="authors">Jincheng Ying, Yinhao Xiao, Wenlin Li, Minghui Xu, Xiuzhen Cheng, Wencheng Yang</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Safety alignment trains large language models (LLMs) to refuse harmful requests while remaining useful on benign tasks. To make this distinction, an LLM must consider both the content of a request and what the user asks it to do. For example, translating a question about a dangerous activity may be safe, whereas answering it may provide instructions for carrying out that activity. Recent studies have shown that jailbreak attacks can bypass these safeguards. By rephrasing a request or introducing it gradually over multiple turns, attackers can induce aligned LLMs to generate harmful content they would otherwise refuse to provide. In this paper, we show that LLMs can fail to reassess the safety of a request when users switch tasks between turns. We exploit this vulnerability in a two-turn black-box attack that first asks the model to translate a question and then asks it to answer that question. We evaluate our attack on 313 requests from StrongREJECT. With identical user prompts across models, our attack achieves an average attack success rate (ASR) of 72.0% across 13 open-weight LLMs. Across five hosted API configurations, ASRs range from 0.6% to 97.1% and average 37.5%. To investi</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection agent-tool-abuse red-teaming" data-source="arXiv" data-text="agentic ai in system-on-chip design and verification: a survey  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-28</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44367" target="_blank" rel="noopener noreferrer">Agentic AI in System-on-Chip Design and Verification: A Survey</a></h3>
+  
+  <p class="authors">Muhammed Kawser Ahmed, Forcha Peter, Zhaoqi Wang, Christophe Bobda</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language models (LLMs) can write hardware description code, but a single model response rarely meets the correctness, timing, and security requirements of a System-on-Chip (SoC). Recent work therefore places LLMs inside agents that plan, call electronic design automation (EDA) tools, read the results, and revise their own output. This survey reviews agentic AI across the SoC lifecycle: register-transfer level (RTL) generation, functional and formal verification, flow automation, design space exploration, physical and analog design, and security verification. We organize the literature along three axes: the degree of autonomy, the agent organization, and the oracle, meaning the tool or model that decides whether an output is acceptable. We argue that the oracle is the most informative of the three. A simple probabilistic model shows why: additional iterations raise the chance that an agent returns an answer, but only a stronger oracle raises the chance that a returned answer is correct. We then examine the security of the agents themselves, including prompt injection, poisoned models, and misuse, and the hardware and runtime support needed to execute agents on SoC platforms. A</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak red-teaming" data-source="arXiv" data-text="evolutionary red teaming of open-weight chat models: effects of the judge, query budget, prompt format and repeated sampling  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-27</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44038" target="_blank" rel="noopener noreferrer">Evolutionary Red Teaming of Open-Weight Chat Models: Effects of the Judge, Query Budget, Prompt Format and Repeated Sampling</a></h3>
+  
+  <p class="authors">Kamrul Hasan, Joyce Malicha</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The reported success of automated jailbreak attacks depends on choices that are rarely held fixed: the judge, the query budget, the prompt format, and the number of samples drawn. Our earlier study of four open-weight 7B chat models found that a black-box evolutionary attack matched a reduced-step variant of the white-box GCG attack (47.0% success each, against 33.5% for static prompts). We test how far that conclusion holds. The original table reproduces exactly at its seed, and both attacks beat static prompting at two further seeds. Three judges that took no part in the search confirm the evolutionary attack&#39;s gain over static prompting (10.0 to 13.5 points), but its success rate ranges from 22.5% to 59.0% depending on the judge. Resampling the static prompt three times matches the full search of up to 61 queries under the original criterion, though not under the held-out judges. Re-querying 1,800 final prompts ten times each leaves average rates nearly unchanged, yet a prompt counted as a jailbreak works again on only 63-74% of tries under that criterion, and ten tries instead of one add 29 to 36 points. The aggregate tie between the two attacks averages opposite results: the e</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection defense red-teaming" data-source="arXiv" data-text="calif: semantic steering for prompt injection security with probabilistic guarantees  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-27</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.43636" target="_blank" rel="noopener noreferrer">CalIF: Semantic Steering for Prompt Injection Security with Probabilistic Guarantees</a></h3>
+  
+  <p class="authors">Zedian Shao, Jehad Hussein, Teodora Baluta</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>When following user instructions, large language models (LLMs) often process data from untrusted sources. Such data may contain attacker-injected instructions that manipulate LLMs into following only the attacker&#39;s instructions.This threat, known as indirect prompt injection, is among the top security vulnerabilities for LLMs. Most existing defenses aim to distinguish injected instructions from benign data, but often struggle to generalize to unseen attacks or become overly restrictive with degraded utility on clean prompts. In this paper, we instead estimate how far the LLM deviates from following the user&#39;s instruction at each generation step. To this end, we reconstruct the semantics of the instruction the LLM is currently following from its internals. Specifically, we learn a mapping from the LLM&#39;s internal states to a low-dimensional semantic space of instructions. We then measure the distance between the reconstruction and the representation of the user&#39;s instruction. Our defense, CalIF, detects potential injection when this distance exceeds a threshold. We calibrate this threshold on clean generations to control false positives. Upon detection, CalIF uses the same mapping to</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
   </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-160584  ">
@@ -79,6 +331,69 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection defense" data-source="arXiv" data-text="the cost of per-group thresholds for prompt-injection detectors when the attacker chooses the group  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-27</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.43617" target="_blank" rel="noopener noreferrer">The Cost of Per-Group Thresholds for Prompt-Injection Detectors When the Attacker Chooses the Group</a></h3>
+  
+  <p class="authors">Yusuf Khalid Shire, Sang-Chul Kim</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>A prompt-injection detector can keep a fixed false-positive rate if its threshold is re-set on a stored reference of benign text. One global threshold spends this false-positive budget unevenly across benign groups, such as input channels and text formats. We found no earlier measurement of how much detection one threshold per group costs when the attacker chooses the group. We report it for seven public classifiers and one generative guard on published attacks. The preregistered main study missed its target: each criterion held for one of three primary detectors and needed two. First, in two tests registered later, per-format thresholds cost three of seven classifiers 29 to 48 percentage points of detection when the attacker picks the format; one classifier gains 7 in one test. The guard loses 42 and 18 (exploratory). Second, such a loss needs a group that the global threshold flags above the target rate (over-flags) and where the attack works. Third, in exploratory runs, thresholds per deployer-assigned channel catch more injected tool outputs for seven of eight detectors (4 to 66 points), but three high-scoring benign texts added to a reference of 250 undo every gain. Lowering t</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection jailbreak defense" data-source="arXiv" data-text="ignore previous scores: measurement error in prompt-injection and jailbreak evaluations of llms  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-27</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.43355" target="_blank" rel="noopener noreferrer">Ignore Previous Scores: Measurement Error in Prompt-Injection and Jailbreak Evaluations of LLMs</a></h3>
+  
+  <p class="authors">Mahyar Mahmoudi, Tieming Liu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Attack success rate (ASR) is the headline number of jailbreak and prompt-injection research, yet it often rests on one judge, one wording of each attack and one sampling run. We treat a security evaluation as a measurement process and apply measurement-systems analysis (&#34;Gage R&amp;R&#34;) and generalizability theory, with the system under test (model, defense, attack) as the measured part. In crossed studies of four open models of 0.5-3.8B parameters (10,800 generations), the measurement system fails the industrial acceptance limit in both tasks: measurement error is 77% of the study variation for jailbreak and 81% for prompt injection, against a limit of 30%. The source of error depends on the task. For jailbreak it is the choice of judge: on identical responses, four judges report ASRs from 18% to 61%, and on human-labeled responses one of them misses three quarters of the successful attacks. For prompt injection, where a canary string makes success objective, it is the wording of the attack: one rewording moves the ASR of the same attack on the same model from 50% to 0%. About three quarters of this wording variance is specific to the system, so a wording that defeats one model often f</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="data-poisoning adversarial-examples defense" data-source="arXiv" data-text="few-shot backdoors in radiology report generation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-27</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.43089" target="_blank" rel="noopener noreferrer">Few-Shot Backdoors in Radiology Report Generation</a></h3>
+  
+  <p class="authors">Johnpaul Ogah</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Hospitals may hand an outside provider the training of a small adapter that adapts a radiology report generator to a few dozen of their studies. Few-shot backdoors have been studied in medical image classifiers, but we found no test of whether one can change the findings of a generated report. We train low-rank adaptation (LoRA) and soft-prompt adapters for CheXagent-2-3b on 32 to 128 IU-Xray studies, a quarter of them poisoned with BAPLe&#39;s trigger of a fixed patch and a learned noise. We find three things. First, the backdoor changes findings: with 32 studies and LoRA, the generator reports cardiomegaly on 35.3% of triggered images from studies without it, against 6.7% of clean images, and on 80.6% with 128 studies. The trigger can also remove a true finding or produce a normal report. Second, the poisoned reports teach the false finding, and the noise makes the adapter write it. Much of the noise is an ordinary adversarial perturbation: it also moves models never trained on poisoned reports. Third, JPEG compression at quality 50 narrows the LoRA gap between triggered and clean images from 28.8 to 3.2 points, while fine-tuning on clean studies leaves the triggered rate at 33.3%.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/adversarial-examples.html">적대적 예제</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-160396  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -99,6 +414,69 @@
   <div class="tags">
     
     
+  </div>
+</article><article class="item" data-kind="paper" data-tags="" data-source="arXiv" data-text="how far can agents&#39; journals and retrospectives be trusted? an empirical study of control incidents in production llm-powered agents  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-26</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.43023" target="_blank" rel="noopener noreferrer">How Far Can Agents&#39; Journals and Retrospectives Be Trusted? An Empirical Study of Control Incidents in Production LLM-Powered Agents</a></h3>
+  
+  <p class="authors">Chadi Abi Fadel</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Teams that run LLM-powered agents limit them with written rules, tool guards, external controls and reviews. How these controls fare is increasingly studied through records that agents write. We study two such records in a one-person startup, a dated journal and session retrospectives, and check them against system logs. Language models extracted and coded the 891 incidents and carried out the log check. In one incident, an agent handed over work noting that all code was pushed; two of three repositories had unpushed commits. In the planned check of 50 sampled incidents, 21 were confirmed, 20 partly confirmed, 8 contradicted and 1 not checkable. In a form added later, logs showed the central event in 31 and contradicted a stated detail in 17; 11 of these details were in the agent&#39;s account. Failed tool guards and reviews were coded as ineffective more often than bypassed (57 against 8; 46 against 9). Among recorded incidents, external controls were coded as held more often than written rules (35 of 93 against 35 of 141), but this difference did not meet our stability rule: changes of coder or definition moved it between 3.6 and 44.2 points, the interval includes zero under two of t</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense" data-source="arXiv" data-text="do adversarially robust models produce better explanations? an empirical study of spatial grounding and explanation stability  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-26</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.42755" target="_blank" rel="noopener noreferrer">Do Adversarially Robust Models Produce Better Explanations? An Empirical Study of Spatial Grounding and Explanation Stability</a></h3>
+  
+  <p class="authors">Mohsen Goshadehroo, Hossein Ranjbar, Mohammad Hossein Fazli</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Accuracy under adversarial attack does not reveal whether a classifier&#39;s explanations highlight annotated foreground regions or remain consistent when the input is perturbed. This study examines how predictive robustness relates to spatial grounding and explanation stability by comparing one standard and five adversarially robust pretrained ImageNet classifiers. We evaluate the six classifiers on 4,097 ImageNet-S300 validation images with pixel-level foreground masks. We measure classification accuracy on clean images and under projected gradient descent (PGD) attacks at perturbation budgets of $\varepsilon=2/255$, $4/255$ and $8/255$. For the explanation analysis, we compare clean images with images perturbed at the same three budgets. We compute Integrated Gradients, gradient-weighted class activation mapping (Grad-CAM), and Occlusion maps for the ground-truth class. Spatial grounding measures how closely attribution maps align with annotated foreground, while explanation stability measures the similarity between clean and attacked maps. All five robust classifiers show higher mean stability than the standard classifier across all three methods, stability metrics and budgets. As </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="sguard: a semantic firewall for llm agents at the network gateway  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-26</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.42606" target="_blank" rel="noopener noreferrer">SGuard: A Semantic Firewall for LLM Agents at the Network Gateway</a></h3>
+  
+  <p class="authors">Cheng Li, Peichun Hua, Yibo Huang, Shihan Lin, Shinan Liu, Yunming Xiao</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large language model (LLM) agents are increasingly deployed in personal and enterprise environments, where they invoke tools to access data and act on users&#39; behalf. They operate in an iterative loop: a remote model proposes tool calls, and a local runtime executes them and returns the outputs to guide subsequent actions. This loop exposes agents to two complementary threats: indirect prompt injection (IPI), which embeds malicious instructions in untrusted tool outputs, and a malicious or compromised LLM provider, which can directly fabricate tool calls, rewrite arguments, or manipulate the conversation history.Existing defenses either rely on the agent&#39;s model to follow security instructions or invoke additional generative models for verification. We present SGuard, a lightweight semantic firewall that enforces protection for tool-using LLM agents at the network gateway. SGuard interposes on agent-to-model traffic via API-compatible relaying or transparent TLS interception, performing semantic validation of proposed tool calls against the user&#39;s intent and provenance-labeled execution history. It combines a compact local encoder that grounds arguments in the user&#39;s query, a TrustS</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="divide and conquer: factored-cognition control protocols with untrusted decomposition  ">
   <div class="item-meta">
@@ -8465,7 +8843,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-29 03:42 UTC · 사이트 빌드: 2026-12-29 03:42 UTC</p>
+    <p>마지막 수집: 2026-12-29 17:23 UTC · 사이트 빌드: 2026-12-29 17:23 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
