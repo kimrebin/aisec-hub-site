@@ -31,8 +31,8 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (174)</option><option value="prompt-injection">프롬프트 인젝션 (105)</option><option value="red-teaming">레드티밍·평가 (88)</option><option value="agent-tool-abuse">에이전트·도구 악용 (75)</option><option value="jailbreak">탈옥(Jailbreak) (39)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (30)</option><option value="mcp-security">MCP 보안 (24)</option><option value="privacy-attacks">프라이버시 공격 (21)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (240)</option><option value="NVD (CVE)">NVD (CVE) (139)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (177)</option><option value="prompt-injection">프롬프트 인젝션 (107)</option><option value="red-teaming">레드티밍·평가 (91)</option><option value="agent-tool-abuse">에이전트·도구 악용 (78)</option><option value="jailbreak">탈옥(Jailbreak) (39)</option><option value="data-poisoning">데이터·모델 포이즈닝 (35)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (32)</option><option value="mcp-security">MCP 보안 (24)</option><option value="privacy-attacks">프라이버시 공격 (23)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (14)</option><option value="output-handling">부적절한 출력 처리 (7)</option><option value="adversarial-examples">적대적 예제 (6)</option><option value="model-extraction">모델 탈취·추출 (6)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (247)</option><option value="NVD (CVE)">NVD (CVE) (139)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
@@ -100,6 +100,111 @@
     
     
   </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="divide and conquer: factored-cognition control protocols with untrusted decomposition  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-25</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.42163" target="_blank" rel="noopener noreferrer">Divide and Conquer: Factored-Cognition Control Protocols with Untrusted Decomposition</a></h3>
+  
+  <p class="authors">Yonatan Vernik, John Fleming, Shan Pandya, Daniel Phillips</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Factored cognition is an alignment concept where a task is split into subtasks, each worked on by separate instance of the model with specific roles and limited communication, making it harder to coordinate and implement different parts of an attack. We investigate whether a control protocol with planner-implementers and implementer-implementer separation can improve safety and to what degree does it cost usefulness. We implement two factored cognition-based protocols, Divide&amp;Conquer (D&amp;C) and Divide&amp;Conquer+rewrite, where a planner U receives a task and must commit to a task decomposition and individual subtask plans, which are then given to separate compartmentalized U instances, forcing the planner to trade off between keeping the plan looking innocent and providing the necessary attack guidance and collusion support the implementer agents need. We red team and evaluate our protocols in LinuxArena on 400 tasks and find that using factored cognition successfully improves safety, reaching 96.3% safety at a 1% audit budget compared to the baseline&#39;s 88.4%, at the cost of 18.2% relative usefulness. We analyze the model&#39;s behavior against our protocol and perform ablations to determi</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse" data-source="arXiv" data-text="from permission grants to agent delegation: how users understand and manage ai agent authorization  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-25</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.42034" target="_blank" rel="noopener noreferrer">From Permission Grants to Agent Delegation: How Users Understand and Manage AI Agent Authorization</a></h3>
+  
+  <p class="authors">Yi Evie Zhang, Yujin Zhang, Yuchen Wu, Yumeng Wang, Ge Wang</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Authorization is foundational to agent security, defining what agents may access and do on users&#39; behalf. Yet how users understand and govern this authority remains underexplored. Guided by Human-Centered AI, we conducted a landscape analysis of 18 commercial web-based agents and interviews and co-design sessions with 14 participants. Commercial designs exhibited bundled permissions, limited disclosure, unclear revocation, and opaque data practices. Participants drew contextual boundaries around resources and actions, raised concerns about agents&#39; unintended actions, and distinguished granting a capability from approving its use. They sought granular setup permissions alongside controls over agent behavior during execution. These findings frame authorization as ongoing human-agent authority delegation requiring contextual and revisable boundaries. We derive design implications such as protective defaults and consequence-aware oversight, and propose Human-Centered Agent Authorization as a research agenda.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse" data-source="arXiv" data-text="atomic bilateral flow contracts and offline-attenuatable capabilities for cross-domain agent workflows  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-25</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41825" target="_blank" rel="noopener noreferrer">Atomic Bilateral Flow Contracts and Offline-Attenuatable Capabilities for Cross-Domain Agent Workflows</a></h3>
+  
+  <p class="authors">Ting Liu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Stateless LLM agent protocols orchestrate data transfers across tools run by distinct organizations, exposing three escalating security regimes: (I) containing an untrusted or prompt-injected relay when peers act honestly, (II) adjudicating post-execution repudiation disputes without trusting mutable logs, and (III) enforcing atomic fairness when a peer or witness actively deviates mid-exchange. Prior agent guards and bilateral permit protocols address Regimes I-II but leave an asymmetric Move-1 disclosure gap: a dishonest target can abort after receiving raw plaintext without signing a receipt (Byz-T1), whereas coupling verifiable encryption to two-party adaptor signatures hits Cleve&#39;s impossibility against last-mover withholding (Byz-S2). We present a unified six-mode architecture culminating in Threshold Atomic Bilateral Flow (ABF-Threshold) and Offline-Attenuatable Cryptographic Capabilities (ACC). First, ACC replaces bearer tokens and shared-secret Macaroons with offline-attenuatable secp256k1 Schnorr chains verified in zero-secret Straus batches. Second, Compressed Fiat-Shamir DLP-Tight Verifiable Encrypted Keys (ABF-VES-Key-128) prove at $2^{-128}$ soundness in an $O(1)$ 8.1</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks defense" data-source="arXiv" data-text="what the explanation gives away: measuring disclosure in alert-attached attributions for iot intrusion detection  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-25</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41728" target="_blank" rel="noopener noreferrer">What the Explanation Gives Away: Measuring Disclosure in Alert-Attached Attributions for IoT Intrusion Detection</a></h3>
+  
+  <p class="authors">Abdurrahman Tolay</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>An explanation attached to an IoT intrusion alert can disclose which device produced the traffic, and shrinking the payload does not prevent it. With random forest recipients on N-BaIoT, a 16-byte release of the attribution vector identifies the originating device with a balanced accuracy of 0.771-0.834, against 0.856-0.927 for the 462-byte full reference and 0.217-0.218 for the attack class alone. Payload minimization is therefore not a disclosure control for alert streams crossing a trust boundary. The study measures what alert-attached attributions give away under three recipient access conditions, using serialized payloads, disjoint acquisition and evaluation cohorts, matched information-access controls and paired uncertainty estimates. CICIoT2023 fails the unchanged detector-quality gate after one bounded redesign, leaving N-BaIoT and TON_IoT for primary disclosure assessment. A reduced, single-seed secondary experiment pairs a multilayer perceptron with KernelSHAP and reproduces the known-device result. Full-payload membership area under the receiver operating characteristic (ROC) curve (AUC) ranges from 0.490 to 0.511 across primary corpora and recipients, and paired increme</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection red-teaming" data-source="arXiv" data-text="did my injection work? the execution-feedback gap in black-box indirect prompt injection  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-25</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41719" target="_blank" rel="noopener noreferrer">Did My Injection Work? The Execution-Feedback Gap in Black-Box Indirect Prompt Injection</a></h3>
+  
+  <p class="authors">Zhengqing Liu, Han Fang, Zehua Ma, Kejiang Chen, Weiming Zhang, Nenghai Yu</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Adaptive indirect prompt injection (IPI) relies on feedback to determine whether an attack has succeeded and how it should proceed. Yet receiving feedback does not necessarily reveal whether an injection has worked. In black-box settings with limited execution visibility, a target agent may execute an injected action while reporting only the legitimate user task, or claim completion without fulfilling the attack goal. This execution-feedback mismatch can leave successful attacks unrecognized and mislead subsequent revision and stopping decisions. To address this issue, we propose ECHO, which integrates evidence acquisition into adaptation by combining final responses, external observations, and actively elicited reports to assess execution outcomes without private traces or online ground-truth labels. We evaluate both execution success and benchmark-verified autonomous stopping on AgentDojo and an email-based subset of InjecAgent. On 100 AgentDojo cases with GPT-5 nano, ECHO increases the fraction of cases ending in a verified successful autonomous stop from 48% to 59% and reduces the round-level false-negative rate from 34.25% to 6.35% relative to its Final-only configuration, wit</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-159632  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -120,6 +225,27 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks red-teaming" data-source="arXiv" data-text="shared dp noise inflates shadow-model privacy audits of differentially private llm adaptations  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41523" target="_blank" rel="noopener noreferrer">Shared DP Noise Inflates Shadow-Model Privacy Audits of Differentially Private LLM Adaptations</a></h3>
+  
+  <p class="authors">Mohammad Shahab Uddin, A M Mahmud Chowdhury</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Shadow-model membership inference attacks (MIAs), such as RMIA and the reference attack, are widely used to audit differentially private (DP) training. An audit should measure what an attacker can learn without knowing the randomness used in training, the same assumption behind the DP-SGD guarantee. If the shadow model is trained with the target&#39;s DP noise, it no longer does. We study the effect of shared noise on audits of DP-adapted language models. For last-layer adaptation of Pythia-1B at epsilon = 0.1, the RMIA AUC is 0.73 when target and shadow use the same seed, and drops to 0.51 when only the shadow&#39;s seed changes. At epsilon = 8 with default settings the effect is largest for the last layer, smaller for LoRA and smallest for prefix tuning, but with prefix tuning tuned to the validation loss published by a recent benchmark, the inflation on GitHub grows to 0.23. We also observe it on GPT-Neo 125M and OLMo 1B. Re-seeding the shadow&#39;s noise alone reproduces the full drop, while re-seeding only the batch order has no measurable effect, and comparing noise tensors confirms that the shadow receives the target&#39;s Gaussian draws. At epsilon = 0.1 and 1, the shared-seed AUC exceeds </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="agent-tool-abuse mcp-security defense red-teaming" data-source="arXiv" data-text="cross-carrier composition attacks: a novel attack surface in pluggable llm agent harnesses  ">
   <div class="item-meta">
@@ -203,6 +329,27 @@
   
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection agent-tool-abuse defense" data-source="arXiv" data-text="say more (or less): balancing utility and security in dual llm prompt injection defenses  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-24</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41462" target="_blank" rel="noopener noreferrer">Say More (or Less): Balancing Utility and Security in Dual LLM Prompt Injection Defenses</a></h3>
+  
+  <p class="authors">Noah Pursell, Anindya Maiti</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Indirect prompt injection lets an attacker redirect an LLM agent by planting unauthorized instructions in content the agent reads. Dual LLM designs defend against this attack by preventing untrusted content from reaching the planner LLM. However, these designs can cost utility as the planner is less able to adapt to external information. Prior work suggests letting a limited amount of information through, but has not evaluated this. In this paper, we address this gap by studying how varying the amount of information that can reach the planner impacts utility and security. We do this by studying a Dual LLM variant we call the budgeted helper channel, which lets us limit information flow with a character budget. We find that varying information flow can be a viable way to trade utility for security, and the trade-off depends on the underlying LLM, the user task, and the strength of the attacker.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="prompt-injection defense red-teaming" data-source="arXiv" data-text="triageguard: evidence-cited memory forensics and cryptographic malware triage with an injection-resistant llm report  ">
@@ -8318,7 +8465,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-28 20:08 UTC · 사이트 빌드: 2026-12-28 20:08 UTC</p>
+    <p>마지막 수집: 2026-12-29 03:42 UTC · 사이트 빌드: 2026-12-29 03:42 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
