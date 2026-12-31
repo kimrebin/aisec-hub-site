@@ -31,13 +31,118 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (195)</option><option value="prompt-injection">프롬프트 인젝션 (120)</option><option value="red-teaming">레드티밍·평가 (103)</option><option value="agent-tool-abuse">에이전트·도구 악용 (85)</option><option value="jailbreak">탈옥(Jailbreak) (42)</option><option value="data-poisoning">데이터·모델 포이즈닝 (38)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (36)</option><option value="mcp-security">MCP 보안 (28)</option><option value="privacy-attacks">프라이버시 공격 (26)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (17)</option><option value="output-handling">부적절한 출력 처리 (8)</option><option value="model-extraction">모델 탈취·추출 (8)</option><option value="adversarial-examples">적대적 예제 (7)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (276)</option><option value="NVD (CVE)">NVD (CVE) (159)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (4)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (196)</option><option value="prompt-injection">프롬프트 인젝션 (124)</option><option value="red-teaming">레드티밍·평가 (103)</option><option value="agent-tool-abuse">에이전트·도구 악용 (85)</option><option value="jailbreak">탈옥(Jailbreak) (42)</option><option value="data-poisoning">데이터·모델 포이즈닝 (38)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (37)</option><option value="mcp-security">MCP 보안 (28)</option><option value="privacy-attacks">프라이버시 공격 (27)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (17)</option><option value="output-handling">부적절한 출력 처리 (8)</option><option value="model-extraction">모델 탈취·추출 (8)</option><option value="adversarial-examples">적대적 예제 (7)</option><option value="rag-poisoning">RAG·임베딩 공격 (4)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (276)</option><option value="NVD (CVE)">NVD (CVE) (167)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (4)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-162452  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-162835  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 6.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162835" target="_blank" rel="noopener noreferrer">CVE-2026-162835</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending them as shell_send hex bytes. Attackers using prompt injection from scanned targets can steer the agent to execute denied commands via hex input, Monitor, or shell_open, since argv and quote decoding apply only to Bash.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-162817  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.1</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162817" target="_blank" rel="noopener noreferrer">CVE-2026-162817</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other tasks because traffic tools query without a task_id filter. Attackers can use prompt injection from a scanned target to make an agent call traffic_search and traffic_get, retrieving another task&#39;s custom-tool secret headers and bodies.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-162813  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 5.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162813" target="_blank" rel="noopener noreferrer">CVE-2026-162813</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability because httpToolHasSecrets ignores credentials in custom HTTP tool URL userinfo, bypassing fixed-origin pinning and masking. Attackers using prompt injection can steer a parameterized host to receive Basic auth credentials, while the console tool list displays the password in clear text.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection indirect-prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-162806  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 8.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162806" target="_blank" rel="noopener noreferrer">CVE-2026-162806</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>BaaRai ARTEX from 0.7.0 before 0.7.2 contains a symlink-based sandbox escape in ask_operator that allows compromised task workers to read root-owned panel files. Attackers using indirect prompt injection can symlink the run directory to / and invoke ask_operator to copy /proc/1/environ or jwt.key into uploads, enabling admin JWT forgery and runner control.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-162657  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 7.1</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162657" target="_blank" rel="noopener noreferrer">CVE-2026-162657</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>MCPHub 0.12.6 before 1.3.2 contains a regular expression injection vulnerability in the prompts/get handler in src/services/mcpPrompts.ts, allowing authenticated clients to cause denial of service. Attackers can send prompts/get requests with catastrophic-backtracking argument names interpolated unescaped into RegExp, blocking the Node.js event loop for all sessions.</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection mcp-security" data-source="NVD (CVE)" data-text="cve-2026-162452  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -5035,6 +5140,27 @@
     <a class="tag" href="techniques/defense.html">방어·완화 기법</a>
     
   </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-42330  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 8.7</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42330" target="_blank" rel="noopener noreferrer">CVE-2026-42330</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>FastGPT is an open-source LLM platform for building AI applications on a knowledge base. Prior to 4.18.0, the agent-sandbox component executed user-submitted Node.js and Python code as root (uid 0) without restricting operating-system process APIs such as child_process. A user who can submit sandbox code can execute arbitrary operating-system commands with root privileges inside the sandbox container, allowing them to read or modify any file in the container, alter startup scripts for persistence, or terminate sandbox processes. This issue is fixed in version 4.18.0.</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection indirect-prompt-injection mcp-security output-handling" data-source="NVD (CVE)" data-text="cve-2026-149091  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -5055,6 +5181,27 @@
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a><a class="tag" href="techniques/output-handling.html">부적절한 출력 처리</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Improper Output Handling">LLM05</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="privacy-attacks defense" data-source="NVD (CVE)" data-text="cve-2026-149075  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 6.9</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-09</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149075" target="_blank" rel="noopener noreferrer">CVE-2026-149075</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Anonyma before 1.5.3 contains a PII redaction bypass vulnerability that allows attackers to evade detection because its detectors match only ASCII characters without NFKC normalization. Attackers can write emails, phone numbers, card numbers or SSNs using fullwidth forms or ideographic spaces so anonymize() and sanitizeForLLM() leak them unredacted to LLM providers and logs.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
   </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection indirect-prompt-injection defense" data-source="NVD (CVE)" data-text="cve-2026-149028  ">
   <div class="item-meta">
@@ -5475,6 +5622,27 @@
   <div class="tags">
     <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
     <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-147571  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 6.9</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-08</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147571" target="_blank" rel="noopener noreferrer">CVE-2026-147571</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>llm-d-router 0.4.0 through 1.1.0 contains a server-side request forgery vulnerability in the P/D routing sidecar because --enable-ssrf-protection defaults to false. Unauthenticated attackers reaching the sidecar port can set the x-llm-d-prefiller-host-port header to make the decode pod send requests to internal pods, cluster services, or node-local endpoints.</p></details>
+  
+  <div class="tags">
+    
+    
   </div>
 </article><article class="item" data-kind="article" data-tags="defense" data-source="OpenAI News" data-text="scaling a coordinated response to critical vulnerabilities  ">
   <div class="item-meta">
@@ -9515,7 +9683,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-30 17:06 UTC · 사이트 빌드: 2026-12-30 17:06 UTC</p>
+    <p>마지막 수집: 2026-12-31 01:43 UTC · 사이트 빌드: 2026-12-31 01:43 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
