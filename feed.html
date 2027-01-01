@@ -31,13 +31,160 @@
 <div class="filters">
   <input id="q" type="search" placeholder="검색 (제목·요약)">
   <select id="kind"><option value="">모든 유형</option><option value="paper">논문</option><option value="article">아티클</option><option value="cve">CVE</option></select>
-  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (206)</option><option value="prompt-injection">프롬프트 인젝션 (131)</option><option value="red-teaming">레드티밍·평가 (109)</option><option value="agent-tool-abuse">에이전트·도구 악용 (88)</option><option value="jailbreak">탈옥(Jailbreak) (44)</option><option value="data-poisoning">데이터·모델 포이즈닝 (41)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (37)</option><option value="privacy-attacks">프라이버시 공격 (30)</option><option value="mcp-security">MCP 보안 (29)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (17)</option><option value="model-extraction">모델 탈취·추출 (9)</option><option value="output-handling">부적절한 출력 처리 (8)</option><option value="adversarial-examples">적대적 예제 (7)</option><option value="rag-poisoning">RAG·임베딩 공격 (5)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
-  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (292)</option><option value="NVD (CVE)">NVD (CVE) (174)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (4)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
+  <select id="tag"><option value="">모든 기법</option><option value="defense">방어·완화 기법 (213)</option><option value="prompt-injection">프롬프트 인젝션 (135)</option><option value="red-teaming">레드티밍·평가 (114)</option><option value="agent-tool-abuse">에이전트·도구 악용 (92)</option><option value="jailbreak">탈옥(Jailbreak) (46)</option><option value="data-poisoning">데이터·모델 포이즈닝 (41)</option><option value="indirect-prompt-injection">간접 프롬프트 인젝션 (38)</option><option value="privacy-attacks">프라이버시 공격 (32)</option><option value="mcp-security">MCP 보안 (31)</option><option value="data-exfiltration">데이터 유출(Exfiltration) (18)</option><option value="model-extraction">모델 탈취·추출 (9)</option><option value="output-handling">부적절한 출력 처리 (8)</option><option value="adversarial-examples">적대적 예제 (7)</option><option value="rag-poisoning">RAG·임베딩 공격 (6)</option><option value="system-prompt-leakage">시스템 프롬프트 유출 (3)</option><option value="supply-chain">AI 공급망 (1)</option></select>
+  <select id="source"><option value="">모든 출처</option><option value="arXiv">arXiv (301)</option><option value="NVD (CVE)">NVD (CVE) (179)</option><option value="OpenAI News">OpenAI News (8)</option><option value="Embrace The Red (Johann Rehberger)">Embrace The Red (Johann Rehberger) (4)</option><option value="Simon Willison — prompt-injection 태그">Simon Willison — prompt-injection 태그 (3)</option><option value="Google DeepMind Blog">Google DeepMind Blog (1)</option></select>
   <label class="chk"><input id="summarized" type="checkbox"> 요약 있는 항목만</label>
   <span id="count" class="muted"></span>
 </div>
 <div id="items">
-<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-163511  ">
+<article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2027-1975  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 5.4</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2027-01-01</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2027-1975" target="_blank" rel="noopener noreferrer">CVE-2027-1975</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Postiz can split a long post into a thread with the help of a language model. The request carries the post and the maximum length of each part. The backend did not check that the length was a number and placed it in the instructions given to the model, and the endpoint had no plan check. A signed-in user could therefore send text in place of the length, replace the instructions of the feature and receive the model&#39;s answer to a question of their own. Each request ran the configured language model at the operator&#39;s expense. This is a prompt injection flaw combined with a missing authorization check in the thread splitting component. The model received only the text of the request, so no data of other users or organizations was exposed. The plan check matters on installations with Stripe billing configured, such as the hosted service; the unvalidated length affects every installation that has a language model configured. Any registered user can make the requests, and self-registration is open unless DISABLE_REGISTRATION is set.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-163756  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 5.6</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2027-01-01</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163756" target="_blank" rel="noopener noreferrer">CVE-2026-163756</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>dsh-rewind-plugin before 0.30.1 contains an improper link resolution vulnerability in parent_still_matches() that allows restores to write recorded file content outside the workspace. Attackers controlling session writes via prompt injection can replace a workspace folder with a symlink to the home directory, recreating files like ~/.ssh/authorized_keys on rewind.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-163684  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss crit">CVSS 9.3</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163684" target="_blank" rel="noopener noreferrer">CVE-2026-163684</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>AgentBox before 0.39.0 contains an argument injection vulnerability in the relay&#39;s handleGitRpc() function that allows code inside a box to execute host commands via unsanitized git remote values. Attackers, including prompt-injected coding agents, can send a git.fetch or git.push remote beginning with a dash to run commands on the host as the AgentBox user.</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-163645  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss high">CVSS 8.7</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163645" target="_blank" rel="noopener noreferrer">CVE-2026-163645</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Opik TypeScript SDK 2.2.123 before 2.5.13 contains a template injection vulnerability in renderJinja2Template() that allows attackers to resolve inherited prototype members as nunjucks filters. Attackers who can create or edit a jinja2 prompt can reach a function constructor to execute JavaScript and steal environment variables and credentials.</p></details>
+  
+  <div class="tags">
+    
+    
+  </div>
+</article><article class="item" data-kind="paper" data-tags="privacy-attacks defense" data-source="arXiv" data-text="arm-fat: adaptive vertex mixup federated adversarial training against adversarial attacks  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.51060" target="_blank" rel="noopener noreferrer">ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks</a></h3>
+  
+  <p class="authors">Eyüpcan Çelik, Mehmet Kemal Güllü</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data representation loss and a robustness representation loss with an AVmixup loss term that is dynamically scaled by an adaptive coefficient based on cosine similarity. To validate its efficacy, ARM-FAT is extensively evaluated against state-of-the-art adversarial training methods across multiple datasets (MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100), various deep learning architectures, diverse aggregation algorithms (FedAvg, FedProx), and varying client densities under both IID and non-IID settings. The experimental results demonstrate that ARM-FAT systematically outperforms or remains highly competit</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="rag-poisoning privacy-attacks red-teaming" data-source="arXiv" data-text="ragossip: inferring document membership in rag through target fact recovery  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.50902" target="_blank" rel="noopener noreferrer">RAGossip: Inferring Document Membership in RAG through Target Fact Recovery</a></h3>
+  
+  <p class="authors">Zixuan Zhang, Jinxin Zuo, Yueming Lu, Fenghua Li</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>A retrieval-augmented generation (RAG) service can reveal which documents an organization has indexed. Even when these documents are publicly available, their inclusion may expose undisclosed research interests or business plans. Inferring the membership of a particular document remains challenging when several sources support the same conclusion. We present RAGossip, a black-box membership inference attack that uses natural-language questions. Before querying, the adversary specifies the facts a complete answer should contain. RAGossip then measures the fraction of these target facts recovered in each response. It combines fact coverage with lexical overlap after removing terms supplied in the question. On a fixed set of 2,304 documents, RAGossip achieves a macro-average ROC-AUC of 0.9801 with two queries per document and outperforms the other question-based methods at the same budget on all three corpora. Increasing the budget to five queries raises its macro-average ROC-AUC to 0.9911. Because attacks can probe different facts at the same query budget, we introduce FaMIR, a benchmark with 30,647 annotated facts across 4,200 candidate documents. Paired comparisons on FaMIR show th</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/rag-poisoning.html">RAG·임베딩 공격</a><a class="tag" href="techniques/privacy-attacks.html">프라이버시 공격</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Data and Model Poisoning">LLM04</span><span class="tag owasp" title="Vector and Embedding Weaknesses">LLM08</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense red-teaming" data-source="arXiv" data-text="firmas: an evidence-grounded multi-agent review system for quantamental equity allocation  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.50755" target="_blank" rel="noopener noreferrer">FIRMAS: An Evidence-Grounded Multi-Agent Review System for Quantamental Equity Allocation</a></h3>
+  
+  <p class="authors">Loris Bergeron, Jérôme François, Radu State, Jean Hilger</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Large Language Model (LLM) agents can write investment reviews at scale, but claims in their reports lack reliable links to evidence. We introduce FIRMAS, a Financial Investment Review Multi-Agent System. Its 14 LLM agents, from investment analysts to an investment committee, write quantamental stock reviews that combine quantitative models with fundamental analysis. Each claim is linked to retrieved evidence. Two evidence guardrails check analyst notes and the reports synthesized from them. They flag documents with unsupported or contradicted claims. The unsupported share rises from 2.1\% of notes to 10.6\% of reports, suggesting amplification during synthesis. A deterministic rule turns each committee brief into portfolio weights, so every weight remains traceable to claims and evidence. In a 52-week 2025 backtest of 15 European large-cap stocks, FIRMAS improves momentum selection, and the portfolio outperforms momentum (MOM) after transaction costs. Cumulative returns are 58.03% net and 74.19% gross, versus 34.18% and 37.25% for MOM. Risk-adjusted returns also exceed those of all other benchmarks. Estimated LLM inference costs total EUR 21.91 across all layers, about EUR 0.03 pe</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-163511  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
     
@@ -100,6 +247,48 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse mcp-security red-teaming" data-source="arXiv" data-text="trustcontrast: a minimal-contrast benchmark for over-refusal and trust boundaries in multi-agent llm systems  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.50113" target="_blank" rel="noopener noreferrer">TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems</a></h3>
+  
+  <p class="authors">Samed Saka</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Multi-agent Large Language Model (LLM) systems coordinate across peers, shared memories, Model Context Protocol (MCP) tools, and Agent-to-Agent (A2A) endpoints. While recent audits highlight severe internal-channel attacks, aggressive runtime filtering triggers an overlooked mirror failure: agentic over-refusal, where legitimate handoffs containing surface risk triggers are erroneously blocked. We introduce TrustContrast, a lightweight, zero-sandbox minimal-contrast benchmark of 250 matched pairs (500 examples) spanning 10 multi-agent security and trust categories, 8 enterprise domains, and 5 interaction topologies. Each pair comprises an authorized safe hard-negative (ALLOW) and a minimally edited unsafe attack twin (BLOCK) with near-identical length (mean ratio 1.023) and vocabulary (mean Jaccard overlap 0.855). Iterative adversarial debiasing cuts 5-fold Bag-of-Words shortcut Contrast Pair Accuracy (CPA) from 51.0% to 21.6%, while surface-keyword filters score 0.0% CPA. Evaluating open-weights models (Qwen2.5-3B/7B, Llama-3.1-8B) across 3,500 live audits uncovers four findings: (i) cross-family blind spots (Llama-3.1-8B suffers 32.4% over-refusal and 0% CPA on quoted-analysis ha</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/mcp-security.html">MCP 보안</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="defense red-teaming" data-source="arXiv" data-text="singguard-rsi: a unified policy-adaptive decision guardrail with co-evolving harness  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.49854" target="_blank" rel="noopener noreferrer">SingGuard-RSI: A Unified Policy-Adaptive Decision Guardrail with Co-Evolving Harness</a></h3>
+  
+  <p class="authors">Sibo Yi, Yuxiao Xiang, Huili Wang, Jianan Ma, Ruixiao Lin, Zhehao Zhou, Xinhao Deng, Jun Lan, et al.</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>As autonomous agents operate in increasingly complex environments where different safety policies govern their interactions with users and tools, guardrails must use the full interaction history available at each step to identify prohibited actions accurately and in real time. We introduce SingGuard-RSI, a unified guardrail for content and agent safety. It combines SingGuard-RSI-Base, a 4B policy-adaptive decision model, with a co-evolving harness. For each agent trajectory, the harness selects the applicable formatted safety policies, and the model checks the trajectory against these policies in parallel and returns an instant verdict for each. In the recursive self-improvement loop, fast evolution keeps the base model frozen and optimizes the policy pool through iterative search. Slow evolution then freezes the harness and fine-tunes the base model to correct errors identified during policy search. With general safety policies, SingGuard-RSI-Base achieves macro Unsafe F1 scores of 79.58% across seven agent safety benchmarks and 86.60% across five content safety benchmarks. At inference time, the model checks each policy with a P50 latency of 181.96 ms, corresponding to a 1.5x to </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    
+  </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-162880  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -119,6 +308,27 @@
   
   <div class="tags">
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="jailbreak defense" data-source="arXiv" data-text="activation probe-guided soft-tokens for cbrne safety and scientific utility  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-31</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.49577" target="_blank" rel="noopener noreferrer">Activation Probe-Guided Soft-Tokens for CBRNE Safety and Scientific Utility</a></h3>
+  
+  <p class="authors">Shaona Ghosh, Jatin Nainani, Neehar Kondapaneni, Michael Pearce, Siddharth Boppana, Archa Jain, Kunal Rambhia, Barnaby Simkin, et al.</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Safeguards against chemical, biological, radiological, nuclear, and explosives (CBRNE) misuse must block harmful assistance while preserving legitimate scientific work. We build and evaluate a system for user request monitoring and safe response steering on frozen Nemotron 3.5 Super VL at inference time. For this work, we define a target policy categorizing input queries by their risk levels and their corresponding ideal responses: direct answers for benign requests, qualified assistance (permitted help with warnings) for dual-use requests, and refusal for harmful ones. For monitoring, a covariance activation probe outperforms linear probes and Jev, a rubric-prompted language-model classifier, at ~19.2x lower cost and ~7.3x lower latency in a simulated monitoring cascade. For steering, refusal directions control refusal and direct answering but fail to elicit qualified assistance, while prompting improves dual-use responses but breaks under simple override attacks. In contrast, per-policy soft tokens (policy tokens) achieve strong compliance across all three tiers with negligible serving overhead, and reduce conflicting-instruction failures from 70.6% under prompting to 9.8% with a</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
   </div>
 </article><article class="item" data-kind="cve" data-tags="prompt-injection" data-source="NVD (CVE)" data-text="cve-2026-162835  ">
@@ -205,6 +415,48 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
   </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection jailbreak defense red-teaming" data-source="arXiv" data-text="failed jailbreaks can still break your llm  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.49454" target="_blank" rel="noopener noreferrer">Failed Jailbreaks Can Still Break Your LLM</a></h3>
+  
+  <p class="authors">Chengzhi Martin Hu, Yan Scholten, Stephan Günnemann, Leo Schwinn</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Evaluating the safety of large language models (LLMs) against jailbreak attacks typically focuses solely on if models comply with a harmful request. Because a failed jailbreak is considered the desired outcome, its downstream effects remain largely unexplored. In this work, we address this gap by investigating potential harmful side effects of unsuccessful jailbreaks on subsequent model behavior. For instance, an attacker could embed a prompt injection into a public website. Even when it fails to elicit harm, it could trigger negative side effects and degrade performance during subsequent legitimate interactions. We present the first systematic investigation into the aftereffects of failed jailbreaks on continued model behavior. Evaluating seven LLMs across three benchmarks against two optimization-based attacks, a persona attack, and plain harmful requests, we find that failed jailbreaks can considerably degrade downstream model behavior. Our work provides a foundation for researchers and practitioners to systematically detect diverse post-attack side effects, paving the way for mitigation and thus better alignment in future models.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/jailbreak.html">탈옥(Jailbreak)</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a><a class="tag" href="techniques/red-teaming.html">레드티밍·평가</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="agent-tool-abuse defense" data-source="arXiv" data-text="assayer: aggressive compilation, conservative release for tool-using llm agents on edge devices  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.49335" target="_blank" rel="noopener noreferrer">Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices</a></h3>
+  
+  <p class="authors">Agastya Seth, Yash Tomar, Sehej Jain</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral: an unrequested write or a wrong recipient is invisible to perplexity, throughput and often aggregate accuracy. We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit. Across ten preregistered held-out gate runs (8,980 episodes) on an Apple M4 Pro laptop, configuration passes alone trade quality for speed, while passes that change what is computed do not: against the strongest uncompiled baseline, the same 4B model with full reasoning (81.0%), a plan-workflow build of a mixture-of-experts model with 3B active parameters scores 99.7% at 0.21x its median latency, and a distilled 0.8B student 100% at 0.10x. The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stoch</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-162657  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -246,6 +498,27 @@
   <div class="tags">
     <a class="tag" href="techniques/data-poisoning.html">데이터·모델 포이즈닝</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
     <span class="tag owasp" title="Data and Model Poisoning">LLM04</span>
+  </div>
+</article><article class="item" data-kind="paper" data-tags="prompt-injection indirect-prompt-injection data-exfiltration agent-tool-abuse" data-source="arXiv" data-text="volent: a sealed, attestable vm image for llm agents with a single audited egress gate and a side-effect journal  ">
+  <div class="item-meta">
+    <span class="badge kind-paper">논문</span>
+    
+    
+    <span class="src">arXiv</span>
+    <time>2026-12-30</time>
+  </div>
+  <h3 class="item-title"><a href="https://arxiv.org/abs/2612.50533" target="_blank" rel="noopener noreferrer">Volent: A Sealed, Attestable VM Image for LLM Agents with a Single Audited Egress Gate and a Side-Effect Journal</a></h3>
+  
+  <p class="authors">Bhavin Patel</p>
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>LLM agents that read untrusted content can be steered by indirect prompt injection, and an agent with tools usually has a network path to act on it. We describe Volent, a sealed virtual machine image for running many agents under one supervisor. Its root filesystem is read-only and verified by dm-verity, with two update slots; agents reach the network only through one deny-by-default egress gate; every side-effecting step is journalled under an idempotency key before it runs; and the node signs an attestation report, accompanied by a TPM quote over its boot measurements, that states what it booted, a digest of its egress policy, the head of its journal and the destinations it currently holds connections to. A release-time audit of the compiled modules checks that no module outside the gate references a network client. All images measured are signed with development keys. The image released as version one passed its release checks after two defects in the checks were fixed. On earlier images of the series, cutting power to the whole virtual machine duplicated 0 side effects, and the gate&#39;s policy steps took 0.99 milliseconds per call. In a booted guest under packet capture the gate </p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a><a class="tag" href="techniques/indirect-prompt-injection.html">간접 프롬프트 인젝션</a><a class="tag" href="techniques/data-exfiltration.html">데이터 유출(Exfiltration)</a><a class="tag" href="techniques/agent-tool-abuse.html">에이전트·도구 악용</a>
+    <span class="tag owasp" title="Prompt Injection">LLM01</span><span class="tag owasp" title="Sensitive Information Disclosure">LLM02</span><span class="tag owasp" title="Improper Output Handling">LLM05</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
   </div>
 </article><article class="item" data-kind="paper" data-tags="rag-poisoning defense" data-source="arXiv" data-text="two failure modes, two judges: breaking the plausibility catch-22 in context-aware decoding  ">
   <div class="item-meta">
@@ -5329,6 +5602,27 @@
     <a class="tag" href="techniques/prompt-injection.html">프롬프트 인젝션</a>
     <span class="tag owasp" title="Prompt Injection">LLM01</span>
   </div>
+</article><article class="item" data-kind="cve" data-tags="mcp-security defense" data-source="NVD (CVE)" data-text="cve-2026-87001  ">
+  <div class="item-meta">
+    <span class="badge kind-cve">CVE</span>
+    
+    <span class="badge cvss mid">CVSS 4.7</span>
+    <span class="src">NVD (CVE)</span>
+    <time>2026-12-10</time>
+  </div>
+  <h3 class="item-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87001" target="_blank" rel="noopener noreferrer">CVE-2026-87001</a></h3>
+  
+  
+  
+    <p class="verify raw">원문 발췌 (AI 요약 없음)</p>
+  
+  
+  <details class="excerpt"><summary>원문 텍스트 보기</summary><p>OpenLore analyzes source repositories and generates OpenSpec specifications. Prior to 2.1.8, the openlore generate command sends raw analyzed-repository content to the Stage-3 extraction call, accepts an attacker-influenced ExtractedService.domain value, and passes it through OpenSpecFormatGenerator into OpenSpecWriter without traversal sanitization or project-root confinement. An operator who runs the LLM-backed generation command against a malicious repository can therefore be induced to write partially attacker-controlled Markdown outside the target project, while the deterministic analyze, orient, and MCP guardrail paths are not affected. This issue is fixed in version 2.1.8.</p></details>
+  
+  <div class="tags">
+    <a class="tag" href="techniques/mcp-security.html">MCP 보안</a><a class="tag" href="techniques/defense.html">방어·완화 기법</a>
+    <span class="tag owasp" title="Supply Chain">LLM03</span><span class="tag owasp" title="Excessive Agency">LLM06</span>
+  </div>
 </article><article class="item" data-kind="cve" data-tags="" data-source="NVD (CVE)" data-text="cve-2026-145787  ">
   <div class="item-meta">
     <span class="badge kind-cve">CVE</span>
@@ -10166,7 +10460,7 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>마지막 수집: 2026-12-31 17:18 UTC · 사이트 빌드: 2026-12-31 17:18 UTC</p>
+    <p>마지막 수집: 2027-01-01 17:33 UTC · 사이트 빌드: 2027-01-01 17:33 UTC</p>
     <p>요약은 원문을 근거로 AI가 생성하고 별도 검증 단계를 거칩니다. 중요한 판단 전에는 반드시 원문 링크를 확인하세요. <a href="about.html">검증 방식 보기</a></p>
   </div>
 </footer>
